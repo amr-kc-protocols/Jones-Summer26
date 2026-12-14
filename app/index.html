@@ -298,6 +298,15 @@ body[data-tab="today"] .timer-fab{display:flex;}
 .undotoast button{background:none;border:none;color:#c2391f;font:inherit;font-weight:800;cursor:pointer;padding:2px 0;}
 :focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
 h1,h2,h3{color:var(--ink);}
+/* Dec–Jan block */
+.presc{font-size:13.5px;font-weight:700;margin:6px 0 8px;font-variant-numeric:tabular-nums;}
+.adj{font-size:12px;margin-top:7px;}
+.adj:empty{display:none;}
+.adj .up{color:var(--good);font-weight:600;}
+.adj .down{color:var(--accent);font-weight:600;}
+.seg-sub{display:block;font-size:10px;font-weight:600;color:var(--faint);margin-top:1px;letter-spacing:.3px;}
+.seg button.active .seg-sub{color:var(--dim);}
+.weekstrip .strip-date{flex:none;align-self:center;margin-left:auto;padding:0 4px 0 10px;font-size:11px;color:var(--faint);font-weight:600;white-space:nowrap;}
 </style>
 </head>
 <body>
@@ -305,7 +314,7 @@ h1,h2,h3{color:var(--ink);}
 <div class="header">
   <div class="header-row">
     <div>
-      <div class="header-title">Hypertrophy II</div>
+      <div class="header-title" id="headerTitle">Hypertrophy II</div>
       <div class="header-sub" id="headerSub">Full body · 10 weeks</div>
     </div>
     <button class="week-pill" id="weekPill" onclick="jumpTo('today')">Wk —</button>
@@ -358,6 +367,7 @@ const RPE_PCT = {"6.0":[0.864,0.837,0.811,0.787,0.762,0.74,0.707,0.681,0.654,0.6
 const SLOTS = [{"key":"squat","day":"A","label":"Main Squat","sub":"Squat"},{"key":"press2","day":"A","label":"Press","sub":"Chest"},{"key":"suppRow2","day":"A","label":"Row","sub":"Back"},{"key":"calves","day":"A","label":"Calves","sub":"Isolation"},{"key":"trunkGPP","day":"A","label":"Trunk","sub":"GPP"},{"key":"press","day":"B","label":"Main Press","sub":"Bench"},{"key":"suppHinge","day":"B","label":"Hinge Accessory","sub":"Glutes"},{"key":"row2","day":"B","label":"Row","sub":"Back"},{"key":"chestAcc","day":"B","label":"Chest Isolation","sub":"Chest"},{"key":"bi1","day":"B","label":"Biceps","sub":"GPP"},{"key":"hinge","day":"C","label":"Main Hinge","sub":"Deadlift"},{"key":"suppPress2","day":"C","label":"Incline Press","sub":"Press"},{"key":"hamstrings","day":"C","label":"Hamstring Isolation","sub":"Hamstrings"},{"key":"trunk","day":"C","label":"Lower Back / Trunk","sub":"Trunk"},{"key":"tri1","day":"C","label":"Triceps","sub":"GPP"},{"key":"bi2","day":"C","label":"Biceps","sub":"GPP"},{"key":"row","day":"D","label":"Main Pull","sub":"Vertical Pull"},{"key":"suppSquat","day":"D","label":"Squat Accessory","sub":"Quads"},{"key":"quad","day":"D","label":"Quad Isolation","sub":"Quads"},{"key":"backAcc","day":"D","label":"Shoulders / Upper Back","sub":"Delts"},{"key":"tri2","day":"D","label":"Triceps","sub":"GPP"}];
 const EXERCISE_OPTIONS = {"squat":["2-Count Paused Squat","High Bar Squat","Low Bar Squat","Front Squat","Safety Bar Squat","3-Count Paused Squat","Pin Squat","Tempo Squat (3-0-3)","Box Squat","Hatfield Squat","Hack Squat","Leg Press","Belt Squat Machine"],"press":["1-Count Paused Bench","Touch and Go Bench","3-Count Paused Bench","Close Grip Bench Press","Larsen Bench","Low Incline Bench (15\u00b0)","High Incline Bench (45\u00b0)","Pin Press","Feet-Up Bench Press","Swiss Bar Bench","Overhead Press","Machine Chest Press","Dumbbell Bench Press"],"row":["Chin-Up","Weighted Chin-Up","Pull-Up","Weighted Pull-Up","Neutral Grip Pull-Up","Lat Pull Down","High Handle Pull Down","V-Grip Pulldown"],"quad":["Leg Extensions","Bulgarian Split Squats","Split Squats","Box Step Ups","Walking Lunges","Front Squat","Goblet Squat","Cannonball Squats","Leg Press"],"chestAcc":["Dumbbell Flye (Incline)","Dumbbell Flye (Flat)","Cable Flye","Pec Dec Flye","Push-Ups","Deficit Push-Ups","Dumbbell Pullover"],"hinge":["Romanian Deadlift","Conventional Deadlift","Sumo Deadlift","Stiff-Legged Deadlift","2-Count Paused Deadlift","2\" Deficit Deadlift","Mid-Shin Block Pull","Trap Bar Deadlift","Hip Thrust"],"press2":["Machine Chest Press","Close Grip Bench Press","Dumbbell Bench Press","Larsen Bench","Feet-Up Close Grip Bench","Swiss Bar Bench","Decline Bench Press","Low Incline Bench Press","Dumbbell Incline Bench","Overhead Press","Dumbbell OH Press","Dips"],"row2":["Chest-Supported Row","Pendlay Row","Bent Over Row","T-Bar Row","Seal Row","Seated Row","1-Arm DB Row","Head Supported DB Row","1-Arm Cable Row"],"hamstrings":["Lying Hamstring Curl","Seated Hamstring Curl","Nordic Hamstring Curls","Razor Curls","Good Morning","Single-Leg RDL","Dumbbell Stiff-Legged Deadlift","Glute Ham Raises"],"trunk":["Back Extensions","Good Morning","Glute Ham Raises","Cable Pull Throughs","Hip Extensions","Situps","Leg Raises","Ab Wheel Roll Out","Palloff Press","Cable Chop","V-Ups","Cable Crunch"],"suppHinge":["Hip Thrust","Barbell Glute Bridge","Good Morning","Conventional Deadlift","Romanian Deadlift","Stiff-Legged Deadlift","Mid-Shin Block Pull","Trap Bar Deadlift","Cable Pull Throughs","Back Extensions"],"suppSquat":["Hack Squat","High Bar Squat","Safety Bar Squat","2-Count Paused Squat","Front Squat","Box Squat","Hatfield Squat","Belt Squat Machine","Leg Press","Pendulum Squat"],"suppPress2":["High Incline Bench","Low Incline Bench Press","Overhead Press","Push Press","Close Grip Incline Bench Press","Dumbbell OH Press","Dumbbell Incline Bench","Larsen Bench","Dips"],"suppRow2":["Seated Row","Chest-Supported Row","Bent Over Row","Pendlay Row","T-Bar Row","Seal Row","Lat Pull Down","V-Grip Pulldown","Chin-Up","Pull-Up","1-Arm DB Row","1-Arm Cable Row"],"calves":["Standing Calf Raise","Seated Calf Raise","Calf Raise on Leg Press","1-Leg DB Calf Raise","Smith Machine Calf Raise"],"backAcc":["Lateral Raises","1-Arm Cable Lateral Raises","Bent Over Reverse Flye","Rear Pec Dec Flye","Facepulls","Barbell Shrugs","Dumbbell Shrugs","Upright Rows"],"trunkGPP":["Knee Raises","Hanging Leg Raises","Leg Raises","Situps","V-Ups","Ab Wheel Roll Out","Palloff Press","Cable Chop","Cable Crunch","Back Extensions"],"tri1":["V-Grip Press Down","Rope Press Down","1-Arm Press Down","Overhead Cable Triceps Extension","JM Press","Close Grip Bench Press","Lying Triceps Extension (EZ Bar)","Lying Triceps Extension (Dumbbells)","Machine Overhead Triceps Extension","French Press","Dips","Close Grip Push-Ups"],"tri2":["Overhead Cable Triceps Extension","V-Grip Press Down","Rope Press Down","1-Arm Press Down","JM Press","Close Grip Bench Press","Lying Triceps Extension (EZ Bar)","Lying Triceps Extension (Dumbbells)","Machine Overhead Triceps Extension","French Press","Dips","Triceps Kickbacks"],"bi1":["Incline Dumbbell Curl","Barbell Curl","EZ-Bar Curl","Dumbbell Curl","Hammer Curl","Preacher Curl","Spider Curl","Concentration Curl","Cable Curl"],"bi2":["Cable Curl","Barbell Curl","EZ-Bar Curl","Dumbbell Curl","Hammer Curl","Preacher Curl","Spider Curl","Concentration Curl","Incline Dumbbell Curl"]};
 
+const B1 = {"start":"2026-12-14","label":"Dec 14 – Jan 22","weekStarts":["Dec 14","Dec 21","Dec 28","Jan 4","Jan 11","Jan 18"],"phase":["Build","Build","Build","Build","Top sets + back-offs","Lighter week · test singles"],"holidays":{"2026-12-25":"Christmas","2027-01-01":"New Year's Day"},"lifts":[{"k":"sq","short":"Paused squat","name":"Paused squat (1-count, high bar)","e1rm":440,"basis":"Singles 385 @7 ≈ 432; back-offs 315×7 and 330×6 @6 ≈ 446"},{"k":"dl","short":"Deadlift","name":"Deadlift (conventional, beltless)","e1rm":500,"basis":"Back-offs 335–350 × 7–8 @6–7 ≈ 495; likely conservative"},{"k":"pdl","short":"Paused deadlift","name":"Paused deadlift (below knee, beltless)","e1rm":490,"basis":"455×1 @8, 425×1 @6, 405×4 @7 ≈ 485–500"},{"k":"cgb","short":"Close-grip bench","name":"Close-grip bench","e1rm":335,"basis":"295×1 @6–7, 245×7 @6, 245×6 @6 ≈ 330–345"},{"k":"lib","short":"Low incline bench","name":"Low incline bench","e1rm":300,"basis":"275×1 @7, 265×1 @6, 225×6 @6 ≈ 295–308"}],"howto":["Days: Mon A, Tue B, Thu D, Fri C (same slots as your app). Keep runs off Mon and Thu.","Loads are estimates. If the first work set lands 1+ RPE under target, add 5–10 lb (5 on presses) for the rest. If it lands 1+ over, drop about 5%.","If a lift is off by 1+ RPE two sessions in a row, change its e1RM above instead; the rest of the block updates.","Squats: 1-count pause, high bar. Deadlifts: beltless. Tuesday pulls pause 1–2 s just below the knee.","Accessories: 3 sets in the rep range at RPE 8–9. When every set hits the top of the range, add 5–10 lb the next week.","Rest 3–4 min on main lifts. Pair accessories (row + calves, triceps + curl) to keep sessions near an hour.","Week 6 is lighter. On heavy days, work up to one single at RPE 8; new e1RM ≈ that single ÷ 0.92. Use it for the next block.","Christmas and New Year's Day fall on Fridays (weeks 2–3). Move C to the weekend rather than skip it; don't stack two days."],"why":[{"t":"Main lifts drop to 3–5 reps. Heavier loads gave larger 1RM gains, with similar hypertrophy across loads when sets were hard.","cite":"Schoenfeld 2017 meta-analysis"},{"t":"Lower reps should also sharpen your RPE calls. Lifters underpredicted reps to failure by about 1 on average, and were slightly more accurate in sets of 12 or fewer and near failure.","cite":"Halperin 2022 meta-analysis"},{"t":"Accessories run at RPE 8–9 because growth tended to rise as sets got closer to failure, while strength depended on it much less. RIR was estimated after the fact, so certainty is moderate at best.","cite":"Robinson 2024 meta-regressions"},{"t":"Your running stays on separate days. Across 43 studies, concurrent training did not blunt hypertrophy or max strength; explosive strength suffered, mostly with both in one session.","cite":"Schumann 2022 meta-analysis"},{"t":"The lighter week 6 is for fatigue and re-testing. Evidence on planned deloads is thin, so it's a practical call more than an evidence-based one."}],"weeks":[[{"id":"A-paused-squat","d":"A","ex":"Paused squat","sr":"4 × 5","sets":4,"reps":"5","lo":5,"hi":5,"rpe":"7","rlo":7,"rhi":7,"lift":"sq","pct":0.77,"note":"1-count pause, high bar. Rest 3–4 min"},{"id":"A-close-grip-bench","d":"A","ex":"Close-grip bench","sr":"4 × 5","sets":4,"reps":"5","lo":5,"hi":5,"rpe":"7","rlo":7,"rhi":7,"lift":"cgb","pct":0.77},{"id":"A-row-your-a-day-row","d":"A","ex":"Row (your A-day row)","slot":"suppRow2","tag":"A-day row","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":170},{"id":"A-calf-raise","d":"A","ex":"Calf raise","slot":"calves","tag":"Calves","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":400,"note":"1-s pause in the stretch"},{"id":"A-trunk-bodyweight","d":"A","ex":"Trunk (bodyweight)","slot":"trunkGPP","tag":"Trunk · bodyweight","sr":"3 × 10–15","sets":3,"reps":"10–15","lo":10,"hi":15,"rpe":"8–9","rlo":8,"rhi":9,"load":"BW"},{"id":"B-low-incline-bench-15","d":"B","ex":"Low incline bench (15°)","sr":"4 × 5","sets":4,"reps":"5","lo":5,"hi":5,"rpe":"7","rlo":7,"rhi":7,"lift":"lib","pct":0.77},{"id":"B-paused-deadlift-below-knee","d":"B","ex":"Paused deadlift (below knee)","sr":"3 × 4","sets":3,"reps":"4","lo":4,"hi":4,"rpe":"6","rlo":6,"rhi":6,"lift":"pdl","pct":0.77,"note":"1–2 s pause just below the knee, beltless"},{"id":"B-hip-thrust","d":"B","ex":"Hip thrust","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":425,"note":"1-s squeeze at the top"},{"id":"B-pec-deck-reverse-fly","d":"B","ex":"Pec deck reverse fly","sr":"3 × 10–15","sets":3,"reps":"10–15","lo":10,"hi":15,"rpe":"8–9","rlo":8,"rhi":9,"load":125},{"id":"B-ez-bar-curl","d":"B","ex":"EZ-bar curl","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":115},{"id":"D-weighted-pull-up","d":"D","ex":"Weighted pull-up","sr":"4 × 5","sets":4,"reps":"5","lo":5,"hi":5,"rpe":"7–8","rlo":7,"rhi":8,"load":"+40","note":"Added weight. Dead hang to chin over bar"},{"id":"D-paused-squat","d":"D","ex":"Paused squat","sr":"3 × 8","sets":3,"reps":"8","lo":8,"hi":8,"rpe":"7","rlo":7,"rhi":7,"lift":"sq","pct":0.7,"note":"1-count pause, high bar"},{"id":"D-quad-accessory-your-d-day","d":"D","ex":"Quad accessory (your D-day)","slot":"quad","tag":"D-day quad","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":180},{"id":"D-close-grip-bench","d":"D","ex":"Close-grip bench","sr":"3 × 8","sets":3,"reps":"8","lo":8,"hi":8,"rpe":"7","rlo":7,"rhi":7,"lift":"cgb","pct":0.7},{"id":"D-calf-raise","d":"D","ex":"Calf raise","slot":"calves","tag":"Calves","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":400},{"id":"C-deadlift","d":"C","ex":"Deadlift","sr":"3 × 5","sets":3,"reps":"5","lo":5,"hi":5,"rpe":"7","rlo":7,"rhi":7,"lift":"dl","pct":0.77,"note":"Beltless. Paused over-warm-up is optional, RPE 7 max"},{"id":"C-low-incline-bench","d":"C","ex":"Low incline bench","sr":"3 × 8","sets":3,"reps":"8","lo":8,"hi":8,"rpe":"7","rlo":7,"rhi":7,"lift":"lib","pct":0.7},{"id":"C-seated-hamstring-curl","d":"C","ex":"Seated hamstring curl","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":130},{"id":"C-weighted-trunk-your-c-day","d":"C","ex":"Weighted trunk (your C-day)","slot":"trunk","tag":"C-day trunk","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":45},{"id":"C-triceps-your-c-day","d":"C","ex":"Triceps (your C-day)","slot":"tri1","tag":"C-day triceps","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":90,"note":"Superset with the curl"},{"id":"C-curl-your-c-day","d":"C","ex":"Curl (your C-day)","slot":"bi2","tag":"C-day curl","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":110}],[{"id":"A-paused-squat","d":"A","ex":"Paused squat","sr":"4 × 5","sets":4,"reps":"5","lo":5,"hi":5,"rpe":"7–8","rlo":7,"rhi":8,"lift":"sq","pct":0.8},{"id":"A-close-grip-bench","d":"A","ex":"Close-grip bench","sr":"4 × 5","sets":4,"reps":"5","lo":5,"hi":5,"rpe":"7–8","rlo":7,"rhi":8,"lift":"cgb","pct":0.8},{"id":"A-row-your-a-day-row","d":"A","ex":"Row (your A-day row)","slot":"suppRow2","tag":"A-day row","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"A-calf-raise","d":"A","ex":"Calf raise","slot":"calves","tag":"Calves","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"A-trunk-bodyweight","d":"A","ex":"Trunk (bodyweight)","slot":"trunkGPP","tag":"Trunk · bodyweight","sr":"3 × 10–15","sets":3,"reps":"10–15","lo":10,"hi":15,"rpe":"8–9","rlo":8,"rhi":9,"load":"BW"},{"id":"B-low-incline-bench-15","d":"B","ex":"Low incline bench (15°)","sr":"4 × 5","sets":4,"reps":"5","lo":5,"hi":5,"rpe":"7–8","rlo":7,"rhi":8,"lift":"lib","pct":0.8},{"id":"B-paused-deadlift-below-knee","d":"B","ex":"Paused deadlift (below knee)","sr":"3 × 4","sets":3,"reps":"4","lo":4,"hi":4,"rpe":"6–7","rlo":6,"rhi":7,"lift":"pdl","pct":0.79},{"id":"B-hip-thrust","d":"B","ex":"Hip thrust","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"B-pec-deck-reverse-fly","d":"B","ex":"Pec deck reverse fly","sr":"3 × 10–15","sets":3,"reps":"10–15","lo":10,"hi":15,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"B-ez-bar-curl","d":"B","ex":"EZ-bar curl","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"D-weighted-pull-up","d":"D","ex":"Weighted pull-up","sr":"4 × 5","sets":4,"reps":"5","lo":5,"hi":5,"rpe":"8","rlo":8,"rhi":8,"load":"+45"},{"id":"D-paused-squat","d":"D","ex":"Paused squat","sr":"3 × 8","sets":3,"reps":"8","lo":8,"hi":8,"rpe":"7–8","rlo":7,"rhi":8,"lift":"sq","pct":0.72},{"id":"D-quad-accessory-your-d-day","d":"D","ex":"Quad accessory (your D-day)","slot":"quad","tag":"D-day quad","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"D-close-grip-bench","d":"D","ex":"Close-grip bench","sr":"3 × 8","sets":3,"reps":"8","lo":8,"hi":8,"rpe":"7–8","rlo":7,"rhi":8,"lift":"cgb","pct":0.72},{"id":"D-calf-raise","d":"D","ex":"Calf raise","slot":"calves","tag":"Calves","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"C-deadlift","d":"C","ex":"Deadlift","sr":"3 × 5","sets":3,"reps":"5","lo":5,"hi":5,"rpe":"7–8","rlo":7,"rhi":8,"lift":"dl","pct":0.8},{"id":"C-low-incline-bench","d":"C","ex":"Low incline bench","sr":"3 × 8","sets":3,"reps":"8","lo":8,"hi":8,"rpe":"7–8","rlo":7,"rhi":8,"lift":"lib","pct":0.72},{"id":"C-seated-hamstring-curl","d":"C","ex":"Seated hamstring curl","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"C-weighted-trunk-your-c-day","d":"C","ex":"Weighted trunk (your C-day)","slot":"trunk","tag":"C-day trunk","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"C-triceps-your-c-day","d":"C","ex":"Triceps (your C-day)","slot":"tri1","tag":"C-day triceps","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"C-curl-your-c-day","d":"C","ex":"Curl (your C-day)","slot":"bi2","tag":"C-day curl","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"}],[{"id":"A-paused-squat","d":"A","ex":"Paused squat","sr":"4 × 4","sets":4,"reps":"4","lo":4,"hi":4,"rpe":"8","rlo":8,"rhi":8,"lift":"sq","pct":0.83},{"id":"A-close-grip-bench","d":"A","ex":"Close-grip bench","sr":"4 × 4","sets":4,"reps":"4","lo":4,"hi":4,"rpe":"8","rlo":8,"rhi":8,"lift":"cgb","pct":0.83},{"id":"A-row-your-a-day-row","d":"A","ex":"Row (your A-day row)","slot":"suppRow2","tag":"A-day row","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"A-calf-raise","d":"A","ex":"Calf raise","slot":"calves","tag":"Calves","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"A-trunk-bodyweight","d":"A","ex":"Trunk (bodyweight)","slot":"trunkGPP","tag":"Trunk · bodyweight","sr":"3 × 10–15","sets":3,"reps":"10–15","lo":10,"hi":15,"rpe":"8–9","rlo":8,"rhi":9,"load":"BW"},{"id":"B-low-incline-bench-15","d":"B","ex":"Low incline bench (15°)","sr":"4 × 4","sets":4,"reps":"4","lo":4,"hi":4,"rpe":"8","rlo":8,"rhi":8,"lift":"lib","pct":0.83},{"id":"B-paused-deadlift-below-knee","d":"B","ex":"Paused deadlift (below knee)","sr":"3 × 3","sets":3,"reps":"3","lo":3,"hi":3,"rpe":"7","rlo":7,"rhi":7,"lift":"pdl","pct":0.82},{"id":"B-hip-thrust","d":"B","ex":"Hip thrust","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"B-pec-deck-reverse-fly","d":"B","ex":"Pec deck reverse fly","sr":"3 × 10–15","sets":3,"reps":"10–15","lo":10,"hi":15,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"B-ez-bar-curl","d":"B","ex":"EZ-bar curl","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"D-weighted-pull-up","d":"D","ex":"Weighted pull-up","sr":"4 × 4","sets":4,"reps":"4","lo":4,"hi":4,"rpe":"8","rlo":8,"rhi":8,"load":"+50"},{"id":"D-paused-squat","d":"D","ex":"Paused squat","sr":"3 × 7","sets":3,"reps":"7","lo":7,"hi":7,"rpe":"7–8","rlo":7,"rhi":8,"lift":"sq","pct":0.74},{"id":"D-quad-accessory-your-d-day","d":"D","ex":"Quad accessory (your D-day)","slot":"quad","tag":"D-day quad","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"D-close-grip-bench","d":"D","ex":"Close-grip bench","sr":"3 × 7","sets":3,"reps":"7","lo":7,"hi":7,"rpe":"7–8","rlo":7,"rhi":8,"lift":"cgb","pct":0.74},{"id":"D-calf-raise","d":"D","ex":"Calf raise","slot":"calves","tag":"Calves","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"C-deadlift","d":"C","ex":"Deadlift","sr":"3 × 4","sets":3,"reps":"4","lo":4,"hi":4,"rpe":"8","rlo":8,"rhi":8,"lift":"dl","pct":0.83},{"id":"C-low-incline-bench","d":"C","ex":"Low incline bench","sr":"3 × 7","sets":3,"reps":"7","lo":7,"hi":7,"rpe":"7–8","rlo":7,"rhi":8,"lift":"lib","pct":0.74},{"id":"C-seated-hamstring-curl","d":"C","ex":"Seated hamstring curl","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"C-weighted-trunk-your-c-day","d":"C","ex":"Weighted trunk (your C-day)","slot":"trunk","tag":"C-day trunk","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"C-triceps-your-c-day","d":"C","ex":"Triceps (your C-day)","slot":"tri1","tag":"C-day triceps","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"C-curl-your-c-day","d":"C","ex":"Curl (your C-day)","slot":"bi2","tag":"C-day curl","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"}],[{"id":"A-paused-squat","d":"A","ex":"Paused squat","sr":"4 × 3","sets":4,"reps":"3","lo":3,"hi":3,"rpe":"8","rlo":8,"rhi":8,"lift":"sq","pct":0.86},{"id":"A-close-grip-bench","d":"A","ex":"Close-grip bench","sr":"4 × 3","sets":4,"reps":"3","lo":3,"hi":3,"rpe":"8","rlo":8,"rhi":8,"lift":"cgb","pct":0.86},{"id":"A-row-your-a-day-row","d":"A","ex":"Row (your A-day row)","slot":"suppRow2","tag":"A-day row","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"A-calf-raise","d":"A","ex":"Calf raise","slot":"calves","tag":"Calves","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"A-trunk-bodyweight","d":"A","ex":"Trunk (bodyweight)","slot":"trunkGPP","tag":"Trunk · bodyweight","sr":"3 × 10–15","sets":3,"reps":"10–15","lo":10,"hi":15,"rpe":"8–9","rlo":8,"rhi":9,"load":"BW"},{"id":"B-low-incline-bench-15","d":"B","ex":"Low incline bench (15°)","sr":"4 × 3","sets":4,"reps":"3","lo":3,"hi":3,"rpe":"8","rlo":8,"rhi":8,"lift":"lib","pct":0.86},{"id":"B-paused-deadlift-below-knee","d":"B","ex":"Paused deadlift (below knee)","sr":"3 × 3","sets":3,"reps":"3","lo":3,"hi":3,"rpe":"7","rlo":7,"rhi":7,"lift":"pdl","pct":0.84},{"id":"B-hip-thrust","d":"B","ex":"Hip thrust","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"B-pec-deck-reverse-fly","d":"B","ex":"Pec deck reverse fly","sr":"3 × 10–15","sets":3,"reps":"10–15","lo":10,"hi":15,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"B-ez-bar-curl","d":"B","ex":"EZ-bar curl","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"D-weighted-pull-up","d":"D","ex":"Weighted pull-up","sr":"4 × 4","sets":4,"reps":"4","lo":4,"hi":4,"rpe":"8","rlo":8,"rhi":8,"load":"+55"},{"id":"D-paused-squat","d":"D","ex":"Paused squat","sr":"3 × 6","sets":3,"reps":"6","lo":6,"hi":6,"rpe":"7–8","rlo":7,"rhi":8,"lift":"sq","pct":0.76},{"id":"D-quad-accessory-your-d-day","d":"D","ex":"Quad accessory (your D-day)","slot":"quad","tag":"D-day quad","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"D-close-grip-bench","d":"D","ex":"Close-grip bench","sr":"3 × 6","sets":3,"reps":"6","lo":6,"hi":6,"rpe":"7–8","rlo":7,"rhi":8,"lift":"cgb","pct":0.76},{"id":"D-calf-raise","d":"D","ex":"Calf raise","slot":"calves","tag":"Calves","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"C-deadlift","d":"C","ex":"Deadlift","sr":"3 × 3","sets":3,"reps":"3","lo":3,"hi":3,"rpe":"8","rlo":8,"rhi":8,"lift":"dl","pct":0.86},{"id":"C-low-incline-bench","d":"C","ex":"Low incline bench","sr":"3 × 6","sets":3,"reps":"6","lo":6,"hi":6,"rpe":"7–8","rlo":7,"rhi":8,"lift":"lib","pct":0.76},{"id":"C-seated-hamstring-curl","d":"C","ex":"Seated hamstring curl","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"C-weighted-trunk-your-c-day","d":"C","ex":"Weighted trunk (your C-day)","slot":"trunk","tag":"C-day trunk","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"C-triceps-your-c-day","d":"C","ex":"Triceps (your C-day)","slot":"tri1","tag":"C-day triceps","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"C-curl-your-c-day","d":"C","ex":"Curl (your C-day)","slot":"bi2","tag":"C-day curl","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"}],[{"id":"A-paused-squat-top-set","d":"A","ex":"Paused squat","part":"Top set","sr":"1 × 2","sets":1,"reps":"2","lo":2,"hi":2,"rpe":"8–8.5","rlo":8,"rhi":8.5,"lift":"sq","pct":0.9,"note":"Then back-offs below"},{"id":"A-paused-squat-back-offs","d":"A","ex":"Paused squat","part":"Back-offs","sr":"3 × 3","sets":3,"reps":"3","lo":3,"hi":3,"rpe":"7–8","rlo":7,"rhi":8,"lift":"sq","pct":0.84},{"id":"A-close-grip-bench-top-set","d":"A","ex":"Close-grip bench","part":"Top set","sr":"1 × 2","sets":1,"reps":"2","lo":2,"hi":2,"rpe":"8–8.5","rlo":8,"rhi":8.5,"lift":"cgb","pct":0.9,"note":"Then back-offs below"},{"id":"A-close-grip-bench-back-offs","d":"A","ex":"Close-grip bench","part":"Back-offs","sr":"3 × 3","sets":3,"reps":"3","lo":3,"hi":3,"rpe":"7–8","rlo":7,"rhi":8,"lift":"cgb","pct":0.84},{"id":"A-row-your-a-day-row","d":"A","ex":"Row (your A-day row)","slot":"suppRow2","tag":"A-day row","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"A-calf-raise","d":"A","ex":"Calf raise","slot":"calves","tag":"Calves","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"A-trunk-bodyweight","d":"A","ex":"Trunk (bodyweight)","slot":"trunkGPP","tag":"Trunk · bodyweight","sr":"3 × 10–15","sets":3,"reps":"10–15","lo":10,"hi":15,"rpe":"8–9","rlo":8,"rhi":9,"load":"BW"},{"id":"B-low-incline-bench-15-top-set","d":"B","ex":"Low incline bench (15°)","part":"Top set","sr":"1 × 2","sets":1,"reps":"2","lo":2,"hi":2,"rpe":"8–8.5","rlo":8,"rhi":8.5,"lift":"lib","pct":0.9,"note":"Then back-offs below"},{"id":"B-low-incline-bench-15-back-offs","d":"B","ex":"Low incline bench (15°)","part":"Back-offs","sr":"3 × 3","sets":3,"reps":"3","lo":3,"hi":3,"rpe":"7–8","rlo":7,"rhi":8,"lift":"lib","pct":0.84},{"id":"B-paused-deadlift-below-knee","d":"B","ex":"Paused deadlift (below knee)","sr":"3 × 2","sets":3,"reps":"2","lo":2,"hi":2,"rpe":"7","rlo":7,"rhi":7,"lift":"pdl","pct":0.87},{"id":"B-hip-thrust","d":"B","ex":"Hip thrust","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"B-pec-deck-reverse-fly","d":"B","ex":"Pec deck reverse fly","sr":"3 × 10–15","sets":3,"reps":"10–15","lo":10,"hi":15,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"B-ez-bar-curl","d":"B","ex":"EZ-bar curl","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"D-weighted-pull-up","d":"D","ex":"Weighted pull-up","sr":"4 × 3","sets":4,"reps":"3","lo":3,"hi":3,"rpe":"8","rlo":8,"rhi":8,"load":"+60"},{"id":"D-paused-squat","d":"D","ex":"Paused squat","sr":"3 × 6","sets":3,"reps":"6","lo":6,"hi":6,"rpe":"8","rlo":8,"rhi":8,"lift":"sq","pct":0.78},{"id":"D-quad-accessory-your-d-day","d":"D","ex":"Quad accessory (your D-day)","slot":"quad","tag":"D-day quad","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"D-close-grip-bench","d":"D","ex":"Close-grip bench","sr":"3 × 6","sets":3,"reps":"6","lo":6,"hi":6,"rpe":"8","rlo":8,"rhi":8,"lift":"cgb","pct":0.78},{"id":"D-calf-raise","d":"D","ex":"Calf raise","slot":"calves","tag":"Calves","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"C-deadlift-top-set","d":"C","ex":"Deadlift","part":"Top set","sr":"1 × 2","sets":1,"reps":"2","lo":2,"hi":2,"rpe":"8–8.5","rlo":8,"rhi":8.5,"lift":"dl","pct":0.9,"note":"Then back-offs below"},{"id":"C-deadlift-back-offs","d":"C","ex":"Deadlift","part":"Back-offs","sr":"2 × 3","sets":2,"reps":"3","lo":3,"hi":3,"rpe":"7–8","rlo":7,"rhi":8,"lift":"dl","pct":0.84},{"id":"C-low-incline-bench","d":"C","ex":"Low incline bench","sr":"3 × 6","sets":3,"reps":"6","lo":6,"hi":6,"rpe":"8","rlo":8,"rhi":8,"lift":"lib","pct":0.78},{"id":"C-seated-hamstring-curl","d":"C","ex":"Seated hamstring curl","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"C-weighted-trunk-your-c-day","d":"C","ex":"Weighted trunk (your C-day)","slot":"trunk","tag":"C-day trunk","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"C-triceps-your-c-day","d":"C","ex":"Triceps (your C-day)","slot":"tri1","tag":"C-day triceps","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"},{"id":"C-curl-your-c-day","d":"C","ex":"Curl (your C-day)","slot":"bi2","tag":"C-day curl","sr":"3 × 8–12","sets":3,"reps":"8–12","lo":8,"hi":12,"rpe":"8–9","rlo":8,"rhi":9,"load":"earned"}],[{"id":"A-paused-squat-single","d":"A","ex":"Paused squat","part":"Single","sr":"Work up to 1","sets":1,"reps":"1","lo":1,"hi":1,"rpe":"8","rlo":8,"rhi":8,"lift":"sq","pct":0.92,"note":"Estimated load: go by RPE. Write the single down"},{"id":"A-paused-squat-back-offs","d":"A","ex":"Paused squat","part":"Back-offs","sr":"2 × 3","sets":2,"reps":"3","lo":3,"hi":3,"rpe":"6","rlo":6,"rhi":6,"lift":"sq","pct":0.77},{"id":"A-close-grip-bench-single","d":"A","ex":"Close-grip bench","part":"Single","sr":"Work up to 1","sets":1,"reps":"1","lo":1,"hi":1,"rpe":"8","rlo":8,"rhi":8,"lift":"cgb","pct":0.92,"note":"Estimated load: go by RPE. Write the single down"},{"id":"A-close-grip-bench-back-offs","d":"A","ex":"Close-grip bench","part":"Back-offs","sr":"2 × 3","sets":2,"reps":"3","lo":3,"hi":3,"rpe":"6","rlo":6,"rhi":6,"lift":"cgb","pct":0.77},{"id":"A-row-your-a-day-row","d":"A","ex":"Row (your A-day row)","slot":"suppRow2","tag":"A-day row","sr":"2 × 8–12","sets":2,"reps":"8–12","lo":8,"hi":12,"rpe":"7","rlo":7,"rhi":7,"load":"wk5"},{"id":"A-calf-raise","d":"A","ex":"Calf raise","slot":"calves","tag":"Calves","sr":"2 × 8–12","sets":2,"reps":"8–12","lo":8,"hi":12,"rpe":"7","rlo":7,"rhi":7,"load":"wk5"},{"id":"A-trunk-bodyweight","d":"A","ex":"Trunk (bodyweight)","slot":"trunkGPP","tag":"Trunk · bodyweight","sr":"2 × 10–15","sets":2,"reps":"10–15","lo":10,"hi":15,"rpe":"7","rlo":7,"rhi":7,"load":"BW"},{"id":"B-low-incline-bench-15-single","d":"B","ex":"Low incline bench (15°)","part":"Single","sr":"Work up to 1","sets":1,"reps":"1","lo":1,"hi":1,"rpe":"8","rlo":8,"rhi":8,"lift":"lib","pct":0.92,"note":"Estimated load: go by RPE. Write the single down"},{"id":"B-low-incline-bench-15-back-offs","d":"B","ex":"Low incline bench (15°)","part":"Back-offs","sr":"2 × 3","sets":2,"reps":"3","lo":3,"hi":3,"rpe":"6","rlo":6,"rhi":6,"lift":"lib","pct":0.77},{"id":"B-paused-deadlift-below-knee","d":"B","ex":"Paused deadlift (below knee)","sr":"2 × 3","sets":2,"reps":"3","lo":3,"hi":3,"rpe":"6","rlo":6,"rhi":6,"lift":"pdl","pct":0.72},{"id":"B-hip-thrust","d":"B","ex":"Hip thrust","sr":"2 × 8–12","sets":2,"reps":"8–12","lo":8,"hi":12,"rpe":"7","rlo":7,"rhi":7,"load":"wk5"},{"id":"B-pec-deck-reverse-fly","d":"B","ex":"Pec deck reverse fly","sr":"2 × 10–15","sets":2,"reps":"10–15","lo":10,"hi":15,"rpe":"7","rlo":7,"rhi":7,"load":"wk5"},{"id":"B-ez-bar-curl","d":"B","ex":"EZ-bar curl","sr":"2 × 8–12","sets":2,"reps":"8–12","lo":8,"hi":12,"rpe":"7","rlo":7,"rhi":7,"load":"wk5"},{"id":"D-weighted-pull-up","d":"D","ex":"Weighted pull-up","sr":"2 × 5","sets":2,"reps":"5","lo":5,"hi":5,"rpe":"6–7","rlo":6,"rhi":7,"load":"+40"},{"id":"D-paused-squat","d":"D","ex":"Paused squat","sr":"2 × 6","sets":2,"reps":"6","lo":6,"hi":6,"rpe":"6","rlo":6,"rhi":6,"lift":"sq","pct":0.7},{"id":"D-quad-accessory-your-d-day","d":"D","ex":"Quad accessory (your D-day)","slot":"quad","tag":"D-day quad","sr":"2 × 8–12","sets":2,"reps":"8–12","lo":8,"hi":12,"rpe":"7","rlo":7,"rhi":7,"load":"wk5"},{"id":"D-close-grip-bench","d":"D","ex":"Close-grip bench","sr":"2 × 6","sets":2,"reps":"6","lo":6,"hi":6,"rpe":"6","rlo":6,"rhi":6,"lift":"cgb","pct":0.7},{"id":"D-calf-raise","d":"D","ex":"Calf raise","slot":"calves","tag":"Calves","sr":"2 × 8–12","sets":2,"reps":"8–12","lo":8,"hi":12,"rpe":"7","rlo":7,"rhi":7,"load":"wk5"},{"id":"C-deadlift-single","d":"C","ex":"Deadlift","part":"Single","sr":"Work up to 1","sets":1,"reps":"1","lo":1,"hi":1,"rpe":"8","rlo":8,"rhi":8,"lift":"dl","pct":0.92,"note":"Estimated load: go by RPE. Write the single down"},{"id":"C-deadlift-back-offs","d":"C","ex":"Deadlift","part":"Back-offs","sr":"1 × 3","sets":1,"reps":"3","lo":3,"hi":3,"rpe":"6","rlo":6,"rhi":6,"lift":"dl","pct":0.77},{"id":"C-low-incline-bench","d":"C","ex":"Low incline bench","sr":"2 × 6","sets":2,"reps":"6","lo":6,"hi":6,"rpe":"6","rlo":6,"rhi":6,"lift":"lib","pct":0.7},{"id":"C-seated-hamstring-curl","d":"C","ex":"Seated hamstring curl","sr":"2 × 8–12","sets":2,"reps":"8–12","lo":8,"hi":12,"rpe":"7","rlo":7,"rhi":7,"load":"wk5"},{"id":"C-weighted-trunk-your-c-day","d":"C","ex":"Weighted trunk (your C-day)","slot":"trunk","tag":"C-day trunk","sr":"2 × 8–12","sets":2,"reps":"8–12","lo":8,"hi":12,"rpe":"7","rlo":7,"rhi":7,"load":"wk5"},{"id":"C-triceps-your-c-day","d":"C","ex":"Triceps (your C-day)","slot":"tri1","tag":"C-day triceps","sr":"2 × 8–12","sets":2,"reps":"8–12","lo":8,"hi":12,"rpe":"7","rlo":7,"rhi":7,"load":"wk5"},{"id":"C-curl-your-c-day","d":"C","ex":"Curl (your C-day)","slot":"bi2","tag":"C-day curl","sr":"2 × 8–12","sets":2,"reps":"8–12","lo":8,"hi":12,"rpe":"7","rlo":7,"rhi":7,"load":"wk5"}]]};
 </script>
 <script>
 /* ---------- State ---------- */
@@ -380,7 +390,9 @@ function defaultState(){
     conditioningLogs:[],// [{week,date,zone,duration,hr,notes}]
     daysDone:{},       // "<week>_<day>" -> ISO timestamp the day was ticked off
     ui:{ day:'A' },
-    currentWeek: 1
+    currentWeek: 1,
+    program: 'b1',     // 'b1' = Dec–Jan block, 'hyp2' = Hypertrophy II
+    b1:{ startDate:B1.start, e1rm:{}, trainDays:[1,2,4,5], dayOrder:['A','B','D','C'], week:1, day:'A' }
   };
 }
 /* Repair anything a stored or imported blob is missing. Restoring a backup is
@@ -388,7 +400,8 @@ function defaultState(){
 function normalizeState(parsed){
     const st = Object.assign(defaultState(), parsed, {
       meta: Object.assign(defaultState().meta, parsed.meta||{}),
-      ui: Object.assign(defaultState().ui, parsed.ui||{})
+      ui: Object.assign(defaultState().ui, parsed.ui||{}),
+      b1: Object.assign(defaultState().b1, parsed.b1||{})
     });
     if(!st.meta.startE1RM || typeof st.meta.startE1RM !== 'object') st.meta.startE1RM = {};
     if(!Array.isArray(st.meta.trainDays) || st.meta.trainDays.length!==4) st.meta.trainDays = [1,2,4,5];
@@ -399,6 +412,15 @@ function normalizeState(parsed){
     if(!Array.isArray(st.conditioningLogs)) st.conditioningLogs = [];
     if(!st.daysDone || typeof st.daysDone !== 'object') st.daysDone = {};
     if(!(st.currentWeek>=1 && st.currentWeek<=10)) st.currentWeek = 1;
+    // the Dec–Jan block is the current program unless Hypertrophy II was picked in Settings
+    st.program = parsed.program === 'hyp2' ? 'hyp2' : 'b1';
+    const b = st.b1;
+    if(!b.e1rm || typeof b.e1rm !== 'object') b.e1rm = {};
+    if(!Array.isArray(b.trainDays) || b.trainDays.length!==4) b.trainDays = [1,2,4,5];
+    if(!Array.isArray(b.dayOrder) || [...b.dayOrder].sort().join('')!=='ABCD') b.dayOrder = ['A','B','D','C'];
+    if(!(b.week>=1 && b.week<=B1.weeks.length)) b.week = 1;
+    if(!['A','B','C','D'].includes(b.day)) b.day = 'A';
+    if(typeof b.startDate !== 'string') b.startDate = B1.start;
     return st;
 }
 function loadState(){
@@ -505,8 +527,9 @@ function exerciseStats(key){
 
 /* ---------- "What do I do today?" ---------- */
 function todayInfo(){
-  if(!STATE.meta.startDate) return null;
-  const start = new Date(STATE.meta.startDate+'T00:00:00');
+  const sd = isB1() ? STATE.b1.startDate : STATE.meta.startDate;
+  if(!sd) return null;
+  const start = new Date(sd+'T00:00:00');
   if(isNaN(start)) return null;
   const now = new Date(); now.setHours(0,0,0,0);
   // Rounded, not floored: across the spring clock change a day is 23 hours,
@@ -514,11 +537,20 @@ function todayInfo(){
   const diffDays = Math.round((now - start)/86400000);
   if(diffDays < 0) return {status:'notstarted', daysUntil:-diffDays};
   const week = Math.floor(diffDays/7)+1;
-  if(week > 10) return {status:'finished'};
+  if(week > nWeeks()) return {status:'finished'};
   const dow = now.getDay();
-  const days = STATE.meta.trainDays;
-  const order = STATE.meta.dayOrder;
+  const days = sched().trainDays;
+  const order = sched().dayOrder;
   const idx = days.indexOf(dow);
+  if(isB1()){
+    // a lifting day on a holiday moves to that week's weekend
+    const hol = B1.holidays[localYmd(now)];
+    if(idx !== -1 && hol) return {status:'holiday', week, day:order[idx], name:hol};
+    if(idx === -1){
+      const mv = b1MovedDay(now, week);
+      if(mv) return {status:'train', week, day:mv.day, dow, movedFrom:mv.name};
+    }
+  }
   if(idx !== -1) return {status:'train', week, day:order[idx], dow};
   // rest day: find the next scheduled lifting day
   for(let i=1;i<=7;i++){
@@ -531,22 +563,25 @@ function todayInfo(){
 function goToToday(){
   const ti = todayInfo();
   if(!ti) return;
-  if(ti.status==='train'){ STATE.currentWeek=ti.week; STATE.ui.day=ti.day; }
-  else if(ti.status==='rest'){ STATE.currentWeek=ti.week; }
+  syncToToday(ti);
   save(true);
   renderToday();
 }
 function todayBannerHtml(){
   const ti = todayInfo();
+  const meta = dayMeta();
   if(!ti) return `<div class="today-line dim">Set a start date in Settings to open each day's session automatically.</div>`;
   if(ti.status==='notstarted') return `<div class="today-line dim">Starts in <b>&nbsp;${ti.daysUntil} day${ti.daysUntil>1?'s':''}</b>&nbsp;— first up: Week 1 · Day A.</div>`;
-  if(ti.status==='finished') return `<div class="today-line"><span class="dot rest"></span>All 10 weeks complete — see Progress.</div>`;
+  if(ti.status==='finished') return `<div class="today-line"><span class="dot rest"></span>All ${nWeeks()} weeks complete — see Stats.</div>`;
+  if(ti.status==='holiday') return `<div class="today-line"><span class="dot rest"></span><b>${esc(ti.name)}</b><span class="dim">· move Day ${ti.day} to the weekend; don't stack two days</span></div>`;
   if(ti.status==='rest'){
     const next = ti.nextDay ? `<span class="dim">· next lift ${DAY_NAMES[ti.nextDow]} (Day ${ti.nextDay})</span>` : '';
     return `<div class="today-line"><span class="dot rest"></span><b>Rest / run day</b> ${next}</div>`;
   }
-  const onIt = (STATE.currentWeek===ti.week && STATE.ui.day===ti.day);
-  return `<div class="today-line"><span class="dot"></span><b>Today: Week ${ti.week} · Day ${ti.day}</b><span class="dim">· ${DAY_META[ti.day].focus}</span>${onIt?'':'<button class="textlink" onclick="goToToday()">Show today →</button>'}</div>`;
+  const onIt = (curWeek()===ti.week && curDay()===ti.day);
+  // the hero below already names the day's focus when it's on screen
+  const sub = ti.movedFrom ? `moved from ${esc(ti.movedFrom)}` : (onIt ? '' : meta[ti.day].focus);
+  return `<div class="today-line"><span class="dot"></span><b>Today: Week ${ti.week} · Day ${ti.day}</b>${sub?`<span class="dim">· ${sub}</span>`:''}${onIt?'':'<button class="textlink" onclick="goToToday()">Show today →</button>'}</div>`;
 }
 
 /* ---------- Weight suggestions (BBM progression) ---------- */
@@ -630,6 +665,7 @@ function suggestionFor(slotKey, week){
   return null;
 }
 function warmupParts(key){
+  if(isBKey(key)) return b1WarmParts(key);
   const km = key.match(/^(\d+)_(.+)_1$/);
   if(!km) return null;
   const log = getLog(key);
@@ -697,14 +733,22 @@ function jumpTo(tabName){
   window.scrollTo(0,0);
 }
 function refreshHeader(){
-  document.getElementById('weekPill').textContent = 'Wk ' + STATE.currentWeek;
-  const w = getWeek(STATE.currentWeek);
-  document.getElementById('headerSub').textContent = `Week ${STATE.currentWeek} of 10 · ${w.squat.prog.match(/Ascending|Asending/) ? 'Ramping week' : 'Progression week'}`;
+  const wk = curWeek();
+  document.getElementById('weekPill').textContent = 'Wk ' + wk;
+  if(isB1()){
+    document.getElementById('headerTitle').textContent = 'Dec–Jan Block';
+    document.getElementById('headerSub').textContent = `Week ${wk} of ${B1.weeks.length} · ${B1.weekStarts[wk-1]} · ${B1.phase[wk-1]}`;
+    return;
+  }
+  document.getElementById('headerTitle').textContent = 'Hypertrophy II';
+  const w = getWeek(wk);
+  document.getElementById('headerSub').textContent = `Week ${wk} of 10 · ${w.squat.prog.match(/Ascending|Asending/) ? 'Ramping week' : 'Progression week'}`;
 }
 
 /* ---------- Set table rendering ---------- */
 function hasVals(s){ return (s.w!=null&&s.w!=='')||(s.r!=null&&s.r!=='')||(s.p!=null&&s.p!==''); }
 function setsTableHtml(key){
+  if(isBKey(key)) return b1SetsHtml(key);
   const log = getLog(key);
   // ghost the suggested weight into empty weight cells as placeholder text
   const km = key.match(/^(\d+)_(.+)_1$/);
@@ -752,7 +796,7 @@ function delSet(key,idx){
   if(s && hasVals(s)){
     // first tap clears the values; the row stays for re-entry
     log.sets[idx] = {w:null,r:null,p:null};
-  } else if(log.sets.length > 3){
+  } else if(log.sets.length > (log.n||3)){
     // empty extra row: remove it
     log.sets.splice(idx,1);
   }
@@ -763,7 +807,7 @@ function delSet(key,idx){
 }
 function clearSets(key){
   const before = JSON.stringify(STATE.logs[key].sets);
-  STATE.logs[key].sets = [{w:null,r:null,p:null},{w:null,r:null,p:null},{w:null,r:null,p:null}];
+  STATE.logs[key].sets = Array.from({length:STATE.logs[key].n||3}, ()=>({w:null,r:null,p:null}));
   save();
   renderToday();
   undoToast('All sets cleared', ()=>{ STATE.logs[key].sets = JSON.parse(before); save(); renderToday(); });
@@ -788,11 +832,13 @@ document.addEventListener('input', e=>{
     log.sets[idx][field] = val;
     save();
     const statsEl = document.getElementById('stats-'+key);
-    if(statsEl) statsEl.innerHTML = statHtml(exerciseStats(key));
+    if(statsEl) statsEl.innerHTML = isBKey(key) ? b1StatHtml(key) : statHtml(exerciseStats(key));
+    const adjEl = document.getElementById('adj-'+key);
+    if(adjEl) adjEl.innerHTML = b1AdjHtml(key);
     refreshDayProgress();
     // keep the row's clear button in sync as values come and go
     const cell = el.closest('tr').lastElementChild;
-    const showX = hasVals(log.sets[idx]) || idx >= 3;
+    const showX = hasVals(log.sets[idx]) || idx >= (log.n||3);
     const hasX = !!cell.querySelector('.set-del');
     if(showX && !hasX) cell.innerHTML = `<button class="set-del" onclick="delSet('${key}',${idx})" aria-label="Clear set">✕</button>`;
     if(!showX && hasX) cell.innerHTML = '';
@@ -817,13 +863,13 @@ document.addEventListener('input', e=>{
 
 /* ---------- Today Tab ---------- */
 function renderToday(){
+  if(isB1()) return renderB1Today();
   refreshHeader();
   const week = STATE.currentWeek;
   const w = getWeek(week);
   const day = STATE.ui.day;
   const slots = SLOTS.filter(s=>s.day===day);
   const sessionKey = `${week}_SESSION_${day}_1`;
-  const sessLog = getLog(sessionKey);
 
   const loggedCount = slots.filter(s=>exerciseStats(logKey(week,s.key)).hasData).length;
   let html = `
@@ -847,6 +893,16 @@ function renderToday(){
     </div>
   </div>
   ${slots.map(s=>exerciseBlock(s,w,week)).join('')}
+  ${sessionCardHtml(sessionKey, week, day)}
+  `;
+  document.getElementById('tab-today').innerHTML = html;
+  const strip = document.getElementById('weekstrip');
+  const act = strip && strip.querySelector('.active');
+  if(act) act.scrollIntoView({block:'nearest', inline:'center'});
+}
+function sessionCardHtml(sessionKey, week, day){
+  const sessLog = getLog(sessionKey);
+  return `
   <div class="card">
     <h2>Session</h2>
     <div class="grid2">
@@ -865,11 +921,7 @@ function renderToday(){
     <div class="divider"></div>
     <div id="dayDone">${dayDoneHtml(week, day)}</div>
   </div>
-  `;
-  document.getElementById('tab-today').innerHTML = html;
-  const strip = document.getElementById('weekstrip');
-  const act = strip && strip.querySelector('.active');
-  if(act) act.scrollIntoView({block:'nearest', inline:'center'});
+`;
 }
 function exerciseBlock(s, w, week){
   const key = logKey(week, s.key);
@@ -893,21 +945,21 @@ function exerciseBlock(s, w, week){
 /* Typing a set changes how much of the day is logged; the counter and the
    green dot on the card follow along rather than waiting for a redraw. */
 function refreshDayProgress(){
-  const week = STATE.currentWeek;
-  const slots = SLOTS.filter(s=>s.day===STATE.ui.day);
+  const week = curWeek(), day = curDay();
+  const keys = dayKeys(week, day);
   let logged = 0;
-  slots.forEach(s=>{
-    const k = logKey(week, s.key), has = exerciseStats(k).hasData;
+  keys.forEach(k=>{
+    const has = keyLogged(k);
     if(has) logged++;
     const dot = document.getElementById('dd-'+k);
     if(dot) dot.style.display = has ? '' : 'none';
   });
   const frac = document.getElementById('dayFrac');
-  if(frac) frac.textContent = logged+'/'+slots.length+' logged';
+  if(frac) frac.textContent = logged+'/'+keys.length+' logged';
   const bar = document.getElementById('dayBar');
-  if(bar) bar.style.width = Math.round(logged/slots.length*100)+'%';
+  if(bar) bar.style.width = Math.round(logged/keys.length*100)+'%';
   const dd = document.getElementById('dayDone');
-  if(dd) dd.innerHTML = dayDoneHtml(week, STATE.ui.day);
+  if(dd) dd.innerHTML = dayDoneHtml(week, day);
 }
 /* Duration comes off the clock times; a session running past midnight still
    reads as a positive length rather than a negative one. */
@@ -965,30 +1017,42 @@ function setWeek(n){ STATE.currentWeek=n; save(true); renderToday(); }
 function setDay(d){ STATE.ui.day=d; save(true); renderToday(); }
 
 /* ---------- Conditioning Tab ---------- */
+function condLogs(week){ return STATE.conditioningLogs.filter(l=>(l.prog||'hyp2')===STATE.program && l.week===week); }
+function b1RunLines(){
+  const days = [...STATE.b1.trainDays].sort((a,b)=>a-b);
+  const dayOf = L => DAY_NAMES[days[STATE.b1.dayOrder.indexOf(L)]];
+  return [
+    `Keep runs off ${dayOf('A')} and ${dayOf('D')} (Days A and D).`,
+    'Your running stays on separate days. Across 43 studies, concurrent training did not blunt hypertrophy or max strength; explosive strength suffered, mostly with both in one session (Schumann 2022 meta-analysis).'
+  ];
+}
 function renderConditioning(){
-  const week = STATE.currentWeek;
-  const w = getWeek(week);
+  const week = curWeek();
+  const w = isB1() ? null : getWeek(week);
   const zones = hrZones(STATE.meta.age);
-  const targetMin = parseTargetMinutes(w.conditioning);
-  const weekLogs = STATE.conditioningLogs.filter(l=>l.week===week);
+  const targetMin = w ? parseTargetMinutes(w.conditioning) : 0;
+  const weekLogs = condLogs(week);
   const loggedMin = weekLogs.reduce((a,l)=>a+(parseFloat(l.duration)||0),0);
   const loggedMi = weekLogs.reduce((a,l)=>a+(parseFloat(l.dist)||0),0);
   const remaining = Math.max(0, targetMin - loggedMin);
   const pct = targetMin ? Math.min(100, loggedMin/targetMin*100) : 0;
 
-  const lines = w.conditioning.split('\n').filter(Boolean);
+  const lines = w ? w.conditioning.split('\n').filter(Boolean) : b1RunLines();
 
   let html = `
   <div class="card">
-    <h2>Running Conditioning — Week ${week}</h2>
+    <h2>Running${w?' Conditioning':''} — Week ${week}</h2>
     <div class="weekstrip" id="condstrip">
-      ${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button class="${n===week?'active':''}" onclick="setWeekCond(${n})">${n}</button>`).join('')}
+      ${weekNums().map(n=>`<button class="${n===week?'active':''}" onclick="setWeekCond(${n})">${n}</button>`).join('')}
     </div>
     ${targetMin ? `
     <div class="cd-num">${remaining===0 ? '<span class="done">Weekly target met ✓</span>' : `${remaining}<span class="cd-unit">min left</span>`}</div>
     <div class="progressbar wide"><i style="width:${pct}%"></i></div>
     <div class="tiny dim" style="margin-top:7px;">${loggedMin} of ${targetMin} min logged${loggedMi ? ` · ${(+loggedMi.toFixed(1))} mi this week` : ''}</div>
-    ` : ''}
+    ` : `
+    <div class="cd-num">${loggedMin}<span class="cd-unit">min this week</span></div>
+    <div class="tiny dim">${weekLogs.length} run${weekLogs.length===1?'':'s'} logged${loggedMi ? ` · ${(+loggedMi.toFixed(1))} mi` : ''} · this block sets no minutes target</div>
+    `}
     <div class="divider"></div>
     ${lines.map(l=>`<div class="small" style="margin-bottom:6px;line-height:1.5;">${esc(l).replace(/Zone 1/g,'<b>Zone 1 (easy run)</b>').replace(/Zone 2/g,'<b>Zone 2 (steady run)</b>')}</div>`).join('')}
     <div class="tiny dim" style="margin-top:8px;">${zones
@@ -1036,7 +1100,7 @@ function renderConditioning(){
   const act = strip && strip.querySelector('.active');
   if(act) act.scrollIntoView({block:'nearest', inline:'center'});
 }
-function setWeekCond(n){ STATE.currentWeek=n; save(true); renderConditioning(); }
+function setWeekCond(n){ setCur(n); save(true); renderConditioning(); }
 function paceStr(l){
   const min = parseFloat(l.duration), mi = parseFloat(l.dist);
   if(!min || !mi || mi<=0) return '';
@@ -1053,7 +1117,7 @@ function addCondLog(){
   const hr = document.getElementById('condHR').value;
   const notes = document.getElementById('condNotes').value;
   if(!duration){ alert('Enter the run time in minutes.'); return; }
-  STATE.conditioningLogs.push({week:STATE.currentWeek, date, zone, duration, dist, hr, notes});
+  STATE.conditioningLogs.push({week:curWeek(), prog:STATE.program, date, zone, duration, dist, hr, notes});
   save();
   renderConditioning();
 }
@@ -1069,13 +1133,13 @@ function delCondLog(i){
    automatically, but plenty of sessions end with something unlogged — a
    bodyweight set, a lift you swapped out — so the explicit tick wins. */
 function dayStatus(week, day){
-  const slots = SLOTS.filter(s=>s.day===day);
-  const logged = slots.filter(s=>exerciseStats(logKey(week,s.key)).hasData).length;
-  const marked = !!STATE.daysDone[week+'_'+day];
-  return {logged, total:slots.length, marked, done: marked || logged===slots.length};
+  const keys = dayKeys(week, day);
+  const logged = keys.filter(keyLogged).length;
+  const marked = !!STATE.daysDone[doneKey(week, day)];
+  return {logged, total:keys.length, marked, done: marked || logged===keys.length};
 }
 function toggleDayDone(week, day){
-  const k = week+'_'+day;
+  const k = doneKey(week, day);
   if(STATE.daysDone[k]) delete STATE.daysDone[k]; else STATE.daysDone[k] = new Date().toISOString();
   save();
   if(document.body.dataset.tab === 'done') renderDone();
@@ -1091,8 +1155,9 @@ function dayDoneHtml(week, day){
 /* A week's running counts as done once the logged minutes reach that
    week's target — the same number the Run tab counts down. */
 function runStatus(week){
-  const target = parseTargetMinutes(getWeek(week).conditioning);
-  const mins = STATE.conditioningLogs.filter(l=>l.week===week).reduce((a,l)=>a+(parseFloat(l.duration)||0),0);
+  // the Dec–Jan block sets no minutes target, so its weeks show minutes only
+  const target = isB1() ? 0 : parseTargetMinutes(getWeek(week).conditioning);
+  const mins = condLogs(week).reduce((a,l)=>a+(parseFloat(l.duration)||0),0);
   return {mins, target, done: target>0 && mins>=target};
 }
 
@@ -1101,9 +1166,9 @@ function renderDone(){
   const ti = todayInfo();
   const here = (ti && (ti.status==='train'||ti.status==='rest')) ? ti : null;
   let doneDays = 0;
-  const totalDays = 40;
+  const NW = nWeeks(), totalDays = NW*4;
   const rows = [];
-  for(let wk=1; wk<=10; wk++){
+  for(let wk=1; wk<=NW; wk++){
     let cells = `<div class="cwk${here && here.week===wk?' now':''}">wk ${wk}</div>`;
     for(const d of ['A','B','C','D']){
       const st = dayStatus(wk, d);
@@ -1118,22 +1183,23 @@ function renderDone(){
     rows.push(cells);
   }
 
-  let runDone = 0;
+  let runDone = 0, runMins = 0;
   const runCells = [];
-  for(let wk=1; wk<=10; wk++){
+  for(let wk=1; wk<=NW; wk++){
     const r = runStatus(wk);
     if(r.done) runDone++;
+    runMins += r.mins;
     const pct = r.target ? Math.min(100, Math.round(r.mins/r.target*100)) : 0;
     runCells.push(`<button class="cell ${r.done?'done':(r.mins?'part':'')}" onclick="jumpToCond(${wk})" `
       + `aria-label="Week ${wk} running, ${r.mins} of ${r.target} minutes">`
       + (r.done ? '' : `<i class="fill" style="height:${pct}%"></i>`)
-      + `<span>${r.done ? '✓' : (r.mins ? pct+'%' : wk)}</span></button>`);
+      + `<span>${r.done ? '✓' : (r.mins ? (r.target ? pct+'%' : r.mins) : wk)}</span></button>`);
   }
 
   // current streak: consecutive completed training days counting back from the last one done,
   // in the order you actually lift them (Settings → session on each day), not A-B-C-D
   const flat = [];
-  for(let wk=1; wk<=10; wk++) for(const d of STATE.meta.dayOrder) flat.push(dayStatus(wk,d).done);
+  for(let wk=1; wk<=NW; wk++) for(const d of sched().dayOrder) flat.push(dayStatus(wk,d).done);
   let streak = 0;
   for(let i=flat.lastIndexOf(true); i>=0 && flat[i]; i--) streak++;
 
@@ -1159,6 +1225,14 @@ function renderDone(){
       <span><i style="background:var(--surface2)"></i>not started</span>
     </div>
   </div>
+  ${isB1() ? `
+  <div class="card"><h2>Running <span class="dim" style="font-weight:500;">· minutes logged each week</span></h2>
+    <div class="cgrid" style="grid-template-columns:auto repeat(6,1fr);">
+      <div></div>${weekNums().map(n=>`<div class="chead">${n}</div>`).join('')}
+      <div class="cwk">min</div>${runCells.join('')}
+    </div>
+    <div class="tiny dim" style="margin-top:11px;">${runMins} min logged across the block. It sets no weekly target.</div>
+  </div>` : `
   <div class="card"><h2>Running <span class="dim" style="font-weight:500;">· minutes against each week's target</span></h2>
     <div class="cgrid" style="grid-template-columns:auto repeat(5,1fr);">
       <div></div>${[1,2,3,4,5].map(n=>`<div class="chead">${n}</div>`).join('')}
@@ -1166,49 +1240,20 @@ function renderDone(){
       <div class="cwk">wk 6-10</div>${runCells.slice(5).join('')}
     </div>
     <div class="tiny dim" style="margin-top:11px;">${runDone} of 10 weeks at their running target.</div>
-  </div>`;
+  </div>`}`;
 }
 function jumpToDay(week, day){
-  STATE.currentWeek = week; STATE.ui.day = day; save(true);
+  setCur(week, day); save(true);
   jumpTo('today');
 }
 function jumpToCond(week){
-  STATE.currentWeek = week; save(true);
+  setCur(week); save(true);
   jumpTo('conditioning');
 }
 
 /* ---------- Stats Tab (trends + calculators) ---------- */
-function renderProgress(){
-  const w1 = getWeek(1);
-  let sparks = '';
-  MAIN_LIFTS.forEach(key=>{
-    const slot = getSlot(key);
-    const pts = [];
-    for(let wk=1; wk<=10; wk++){
-      // occ-2 keys existed in the earlier A/B layout; keep reading them so no data is lost
-      const k1 = `${wk}_${key}_1`, k2 = `${wk}_${key}_2`;
-      const s1 = STATE.logs[k1] ? exerciseStats(k1) : null;
-      const s2 = STATE.logs[k2] ? exerciseStats(k2) : null;
-      let best=null;
-      if(s1 && s1.e1rm) best = s1.e1rm;
-      if(s2 && s2.e1rm && (best==null || s2.e1rm>best)) best = s2.e1rm;
-      pts.push(best);
-    }
-    const max = Math.max(...pts.filter(x=>x!=null), 1);
-    const latest = pts.filter(p=>p).slice(-1)[0];
-    sparks += `
-    <div class="spark">
-      <div class="spark-name"><b>${esc(exName(key,w1))}</b><span>${esc(slot.label)}</span></div>
-      <div class="spark-bars">${pts.map(p=>`<i class="${p?'on':''}" style="height:${p?Math.max(12,(p/max)*100):8}%"></i>`).join('')}</div>
-      <div class="spark-val">${latest?Math.round(latest):'—'}</div>
-    </div>`;
-  });
-
-  let html = `
-  <div class="card">
-    <h2>Estimated 1RM <span class="dim" style="font-weight:500;">· weeks 1–10 · best set</span></h2>
-    ${sparks}
-  </div>
+function calcCardHtml(){
+  return `
   <div class="card" style="padding-top:2px;padding-bottom:2px;">
     <details>
       <summary>1RM calculator<span class="chev">›</span></summary>
@@ -1241,6 +1286,41 @@ function renderProgress(){
       </div>
     </details>
   </div>
+`;
+}
+function renderProgress(){
+  if(isB1()){ document.getElementById('tab-progress').innerHTML = b1ProgressHtml() + calcCardHtml(); return; }
+  const w1 = getWeek(1);
+  let sparks = '';
+  MAIN_LIFTS.forEach(key=>{
+    const slot = getSlot(key);
+    const pts = [];
+    for(let wk=1; wk<=10; wk++){
+      // occ-2 keys existed in the earlier A/B layout; keep reading them so no data is lost
+      const k1 = `${wk}_${key}_1`, k2 = `${wk}_${key}_2`;
+      const s1 = STATE.logs[k1] ? exerciseStats(k1) : null;
+      const s2 = STATE.logs[k2] ? exerciseStats(k2) : null;
+      let best=null;
+      if(s1 && s1.e1rm) best = s1.e1rm;
+      if(s2 && s2.e1rm && (best==null || s2.e1rm>best)) best = s2.e1rm;
+      pts.push(best);
+    }
+    const max = Math.max(...pts.filter(x=>x!=null), 1);
+    const latest = pts.filter(p=>p).slice(-1)[0];
+    sparks += `
+    <div class="spark">
+      <div class="spark-name"><b>${esc(exName(key,w1))}</b><span>${esc(slot.label)}</span></div>
+      <div class="spark-bars">${pts.map(p=>`<i class="${p?'on':''}" style="height:${p?Math.max(12,(p/max)*100):8}%"></i>`).join('')}</div>
+      <div class="spark-val">${latest?Math.round(latest):'—'}</div>
+    </div>`;
+  });
+
+  let html = `
+  <div class="card">
+    <h2>Estimated 1RM <span class="dim" style="font-weight:500;">· weeks 1–10 · best set</span></h2>
+    ${sparks}
+  </div>
+  ${calcCardHtml()}
   `;
   document.getElementById('tab-progress').innerHTML = html;
 }
@@ -1284,8 +1364,8 @@ function runCalcProtein(){
    saved to storage would be "repaired" back to the defaults on next load. */
 let draftDays = null;
 function dayMapHtml(){
-  const days = [...(draftDays || STATE.meta.trainDays)].sort((a,b)=>a-b);
-  const order = STATE.meta.dayOrder;
+  const days = [...(draftDays || sched().trainDays)].sort((a,b)=>a-b);
+  const order = sched().dayOrder;
   if(days.length!==4) return `<div class="tiny muted">Pick exactly 4 days, then assign a session to each.</div>`;
   return `
     <div class="grid2" style="grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;">
@@ -1293,15 +1373,17 @@ function dayMapHtml(){
         <div>
           <div class="tiny dim" style="text-align:center;margin-bottom:5px;font-weight:600;">${DAY_NAMES[d]}</div>
           <select data-daymap="${i}" style="width:100%;background:var(--surface2);border:none;border-radius:9px;color:var(--ink);padding:9px 4px;font-size:12.5px;font-weight:700;font-family:inherit;text-align:center;appearance:none;-webkit-appearance:none;">
-            ${['A','B','C','D'].map(L=>`<option value="${L}"${order[i]===L?' selected':''}>${L} · ${DAY_META[L].short}</option>`).join('')}
+            ${['A','B','C','D'].map(L=>`<option value="${L}"${order[i]===L?' selected':''}>${L} · ${dayMeta()[L].short}</option>`).join('')}
           </select>
         </div>`).join('')}
     </div>
     <div class="tiny muted" style="margin-top:7px;">Assigning a session to a day swaps it with wherever it was before.</div>`;
 }
 function renderSettings(){
+  if(isB1()) return renderB1Settings();
   const days = draftDays || STATE.meta.trainDays;
   let html = `
+  ${programCardHtml()}
   <div class="card">
     <h2>Program Setup</h2>
     <div class="field"><label>Start date (first day of Week 1)</label><input type="date" id="setStart" value="${esc(STATE.meta.startDate)}"></div>
@@ -1319,46 +1401,12 @@ function renderSettings(){
     <details>
       <summary>Day ${d} exercises <span class="dim" style="font-weight:500;">· ${DAY_META[d].short}</span><span class="chev" style="margin-left:auto;">›</span></summary>
       <div class="d-body">
-        ${SLOTS.filter(s=>s.day===d).map(s=>{
-          const w1 = getWeek(1);
-          const def = w1[s.key].name;
-          const opts = EXERCISE_OPTIONS[s.key] || [];
-          const list = [def, ...opts.filter(o=>o!==def)];
-          const cur = (STATE.meta.overrides[s.key]||'').trim();
-          const selVal = !cur ? def : (list.includes(cur) ? cur : '__custom__');
-          return `<div class="field">
-            <label>${esc(s.label)}</label>
-            <div style="display:flex;gap:8px;">
-              <select data-exsel="${s.key}" style="flex:1;min-width:0;">
-                ${list.map(o=>`<option value="${esc(o)}"${selVal===o?' selected':''}>${esc(o)}${o===def?' (default)':''}</option>`).join('')}
-                <option value="__custom__"${selVal==='__custom__'?' selected':''}>Custom write-in…</option>
-              </select>
-              <input type="number" inputmode="decimal" data-e1rm="${s.key}" value="${esc(STATE.meta.startE1RM[s.key]||'')}" placeholder="e1RM" style="width:82px;flex:none;">
-            </div>
-            <input type="text" data-excustom="${s.key}" value="${selVal==='__custom__'?esc(cur):''}" placeholder="Type exercise name" style="margin-top:6px;display:${selVal==='__custom__'?'block':'none'};">
-          </div>`;
-        }).join('')}
+        ${SLOTS.filter(s=>s.day===d).map(s=>exPickerHtml(s.key, s.label, true)).join('')}
         <div class="tiny dim">Picks apply across all 10 weeks. The optional e1RM seeds weight suggestions until you log the lift — your logged sets take over from there.</div>
       </div>
     </details>`).join('')}
   </div>
-  <div class="card">
-    <h2>Data</h2>
-    <div class="small muted" style="line-height:1.55;margin-bottom:11px;">Your log lives in this browser on this device —
-      nothing is sent anywhere. <b>Add it to your home screen</b> (Share → Add to Home Screen): browsers can clear storage for
-      sites that aren't installed and haven't been opened in a while, and this is a 10-week log.</div>
-    <button class="btn block" onclick="exportData()">Export backup (.json)</button>
-    <div style="height:8px;"></div>
-    <button class="btn block" onclick="copyBackup()">Copy backup as text</button>
-    <div style="height:8px;"></div>
-    <label class="btn block" style="display:block;text-align:center;cursor:pointer;">
-      Import backup
-      <input type="file" id="importFile" accept="application/json" style="display:none;">
-    </label>
-    <div style="height:8px;"></div>
-    <button class="btn block" style="color:var(--red);border-color:var(--red);" onclick="resetAll()">Reset all data</button>
-    ${backupNoteHtml()}<div id="backupOut"></div>
-  </div>
+  ${dataCardHtml()}
   <div class="card" style="padding-top:2px;padding-bottom:2px;">
     <details>
       <summary>About this program<span class="chev">›</span></summary>
@@ -1372,6 +1420,30 @@ function renderSettings(){
   </div>
   `;
   document.getElementById('tab-settings').innerHTML = html;
+  bindSettings();
+}
+function dataCardHtml(){
+  return `
+  <div class="card">
+    <h2>Data</h2>
+    <div class="small muted" style="line-height:1.55;margin-bottom:11px;">Your log lives in this browser on this device —
+      nothing is sent anywhere. <b>Add it to your home screen</b> (Share → Add to Home Screen): browsers can clear storage for
+      sites that aren't installed and haven't been opened in a while, and this log runs for weeks.</div>
+    <button class="btn block" onclick="exportData()">Export backup (.json)</button>
+    <div style="height:8px;"></div>
+    <button class="btn block" onclick="copyBackup()">Copy backup as text</button>
+    <div style="height:8px;"></div>
+    <label class="btn block" style="display:block;text-align:center;cursor:pointer;">
+      Import backup
+      <input type="file" id="importFile" accept="application/json" style="display:none;">
+    </label>
+    <div style="height:8px;"></div>
+    <button class="btn block" style="color:var(--red);border-color:var(--red);" onclick="resetAll()">Reset all data</button>
+    ${backupNoteHtml()}<div id="backupOut"></div>
+  </div>
+`;
+}
+function bindSettings(){
   document.querySelectorAll('[data-daymap]').forEach(sel=>{
     sel.addEventListener('change', e=>{
       setDayMap(+e.target.dataset.daymap, e.target.value);
@@ -1410,19 +1482,25 @@ function renderSettings(){
   // button here alone meant a start date typed and left behind was lost.
   ['setStart','setAge'].forEach(id=>
     document.getElementById(id).addEventListener('change', saveSettingsGeneral));
+  document.querySelectorAll('[data-b1e1rm]').forEach(inp=>{
+    inp.addEventListener('input', e=>{
+      STATE.b1.e1rm[e.target.dataset.b1e1rm] = e.target.value;
+      save();
+    });
+  });
 }
 function setDayMap(idx, letter){
-  const order = [...STATE.meta.dayOrder];
+  const order = [...sched().dayOrder];
   const prev = order[idx];
   const other = order.indexOf(letter);
   order[idx] = letter;
   if(other !== -1 && other !== idx) order[other] = prev;
-  STATE.meta.dayOrder = order;
+  sched().dayOrder = order;
   save();
   renderSettings();
 }
 function toggleTrainDay(d){
-  let days = [...(draftDays || STATE.meta.trainDays)];
+  let days = [...(draftDays || sched().trainDays)];
   if(days.includes(d)){
     days = days.filter(x=>x!==d);
   } else {
@@ -1433,18 +1511,15 @@ function toggleTrainDay(d){
     days.push(d);
   }
   days.sort((a,b)=>a-b);
-  if(days.length===4){ STATE.meta.trainDays = days; draftDays = null; save(); }
+  if(days.length===4){ sched().trainDays = days; draftDays = null; save(); }
   else draftDays = days;
   renderSettings();
 }
 function saveSettingsGeneral(){
-  STATE.meta.startDate = document.getElementById('setStart').value;
+  const sd = document.getElementById('setStart').value;
+  if(isB1()) STATE.b1.startDate = sd; else STATE.meta.startDate = sd;
   STATE.meta.age = document.getElementById('setAge').value;
-  const ti = todayInfo();
-  if(ti && (ti.status==='train' || ti.status==='rest')){
-    STATE.currentWeek = ti.week;
-    if(ti.status==='train') STATE.ui.day = ti.day;
-  }
+  syncToToday(todayInfo());
   save();
   refreshHeader();
 }
@@ -1516,6 +1591,406 @@ function resetAll(){
   STATE = defaultState();
   save();
   jumpTo('today');
+}
+
+/* ---------- Dec–Jan block (6 weeks, from the training-block spreadsheet) ---------- */
+const B1_DAY_META = {
+  A:{focus:'Paused squat + close-grip bench', short:'Squat'},
+  B:{focus:'Low incline + paused deadlift', short:'Incline'},
+  C:{focus:'Deadlift + low incline', short:'Deadlift'},
+  D:{focus:'Pull-ups + paused squat', short:'Pull-up'}
+};
+const B1_JOURNAL = {Schoenfeld:'J Strength Cond Res', Halperin:'Sports Med', Robinson:'Sports Med', Schumann:'Sports Med'};
+function isB1(){ return STATE.program === 'b1'; }
+function curWeek(){ return isB1() ? STATE.b1.week : STATE.currentWeek; }
+function curDay(){ return isB1() ? STATE.b1.day : STATE.ui.day; }
+function nWeeks(){ return isB1() ? B1.weeks.length : 10; }
+function sched(){ return isB1() ? STATE.b1 : STATE.meta; }
+function dayMeta(){ return isB1() ? B1_DAY_META : DAY_META; }
+function setCur(week, day){
+  if(isB1()){ STATE.b1.week = week; if(day) STATE.b1.day = day; }
+  else { STATE.currentWeek = week; if(day) STATE.ui.day = day; }
+}
+function weekNums(){ return Array.from({length:nWeeks()}, (_,i)=>i+1); }
+// log keys for one day's exercises, in either program
+function dayKeys(week, day){
+  return isB1() ? B1.weeks[week-1].filter(r=>r.d===day).map(r=>bKey(week, r.id))
+                : SLOTS.filter(s=>s.day===day).map(s=>logKey(week, s.key));
+}
+function keyLogged(k){ return isBKey(k) ? b1HasData(k) : exerciseStats(k).hasData; }
+function doneKey(week, day){ return (isB1() ? 'b1_' : '') + week + '_' + day; }
+function syncToToday(ti){
+  if(!ti || !['train','rest','holiday'].includes(ti.status)) return;
+  if(isB1()){ STATE.b1.week = ti.week; if(ti.status!=='rest') STATE.b1.day = ti.day; }
+  else { STATE.currentWeek = ti.week; if(ti.status==='train') STATE.ui.day = ti.day; }
+}
+
+function bKey(week, id){ return `b1_${week}_${id}`; }
+function isBKey(key){ return /^b1_\d+_/.test(key); }
+function parseBKey(key){ const m = key.match(/^b1_(\d+)_(.+)$/); return m ? {week:+m[1], id:m[2]} : null; }
+function b1Row(week, id){ return (B1.weeks[week-1]||[]).find(r=>r.id===id); }
+function b1RowForKey(key){ const k = parseBKey(key); return k ? b1Row(k.week, k.id) : null; }
+function b1E1rm(lift){
+  const v = parseFloat(STATE.b1.e1rm[lift]);
+  return v > 0 ? v : B1.lifts.find(l=>l.k===lift).e1rm;
+}
+function b1Name(r){ return r.slot ? exName(r.slot, getWeek(1)) : r.ex; }
+function b1Log(week, r){
+  const key = bKey(week, r.id);
+  if(!STATE.logs[key]) STATE.logs[key] = {sets:Array.from({length:r.sets}, ()=>({w:null,r:null,p:null})), time:'', srpe:'', n:r.sets};
+  return STATE.logs[key];
+}
+function filled(v){ return v!=null && v!==''; }
+function b1HasData(key){ const l = STATE.logs[key]; return !!(l && l.sets.some(s=>filled(s.r))); }
+function b1DayLogged(week, day){ return (B1.weeks[week-1]||[]).some(r=>r.d===day && b1HasData(bKey(week, r.id))); }
+function b1Logged(week, id){
+  const l = STATE.logs[bKey(week, id)];
+  const sets = l ? l.sets.filter(s=>filled(s.w) && filled(s.r)) : [];
+  return sets.length ? {w:Math.max(...sets.map(s=>+s.w)), sets} : null;
+}
+// "↑ if earned": every set at the top of the range last time -> add weight, otherwise same weight and add reps
+function b1Earned(r, week){
+  for(let wk = week-1; wk >= 1; wk--){
+    const pr = b1Row(wk, r.id);
+    if(!pr) continue;
+    const got = b1Logged(wk, r.id);
+    if(got){
+      if(got.sets.every(s=>+s.r >= pr.hi)) return {w:got.w+5, note:`every set hit ${pr.hi} in wk ${wk} — add 5–10 lb`};
+      return {w:got.w, note:`same as wk ${wk} — add reps (top ${pr.hi})`};
+    }
+    if(typeof pr.load === 'number') return {w:pr.load, note:`wk ${wk} plan · not logged`};
+  }
+  return null;
+}
+function b1Suggest(week, r){
+  if(r.pct){
+    const e = b1E1rm(r.lift);
+    return {w:roundLoad(e*r.pct), note:`${Math.round(r.pct*100)}% of e1RM ${Math.round(e)}`};
+  }
+  const L = r.load;
+  if(typeof L === 'number') return {w:L, note:'planned load'};
+  if(L === 'BW') return {bw:true};
+  if(typeof L === 'string' && L[0] === '+') return {w:parseFloat(L.slice(1)), added:true, note:'added weight'};
+  if(L === 'earned') return b1Earned(r, week);
+  if(L === 'wk5'){
+    const got = b1Logged(5, r.id);
+    if(got) return {w:got.w, note:'week 5 load'};
+    const s = b1Earned(r, 5);
+    return s ? {w:s.w, note:'week 5 target · not logged'} : null;
+  }
+  return null;
+}
+function b1Fill(week, id){
+  const r = b1Row(week, id), sug = r && b1Suggest(week, r);
+  if(!sug || sug.bw) return;
+  b1Log(week, r).sets.forEach(s=>{ if(!filled(s.w)) s.w = sug.w; });
+  save();
+  rerenderExercise(bKey(week, id));
+}
+function b1WarmParts(key){
+  const r = b1RowForKey(key);
+  if(!r || !r.lift || r.part==='Back-offs') return null;
+  const k = parseBKey(key), s1 = getLog(key).sets[0];
+  const W = (s1 && filled(s1.w)) ? +s1.w : b1Suggest(k.week, r).w;
+  if(!W || W < 95) return null;
+  const pull = r.lift==='dl' || r.lift==='pdl';
+  const parts = [pull ? '135 × 5' : 'Bar × 10'];
+  let prevW = pull ? 135 : 45;
+  const steps = [[0.4,8],[0.6,5],[0.8,3]].concat(r.hi <= 2 ? [[0.9,1]] : []);
+  steps.forEach(([p,n])=>{
+    const w = roundLoad(W*p);
+    if(w > prevW && w < W){ parts.push(`${w} × ${n}`); prevW = w; }
+  });
+  return parts;
+}
+// The sheet's rule: first work set 1+ RPE under target -> add 5–10 lb (5 on presses); 1+ over -> drop about 5%
+function b1AdjHtml(key){
+  const r = b1RowForKey(key);
+  if(!r || !r.lift || r.sets < 2 || r.part==='Single') return '';
+  const s = getLog(key).sets[0];
+  if(!s || !filled(s.w) || !filled(s.p)) return '';
+  const w = +s.w, p = +s.p;
+  const press = r.lift==='cgb' || r.lift==='lib';
+  if(p <= r.rlo - 1) return `<span class="up">First set RPE ${p} vs ${esc(r.rpe)} — add ${press?'5':'5–10'} lb for the rest</span>`;
+  if(p >= r.rhi + 1) return `<span class="down">First set RPE ${p} vs ${esc(r.rpe)} — drop about 5% to ${roundLoad(w*0.95)} lb for the rest</span>`;
+  return `<span class="dim">First set on target</span>`;
+}
+function b1StatHtml(key){
+  const r = b1RowForKey(key), log = STATE.logs[key];
+  if(!r || !log) return '';
+  const sets = log.sets.filter(s=>filled(s.r));
+  if(!sets.length) return '';
+  const reps = sets.reduce((a,s)=>a+(+s.r||0),0);
+  if(r.load==='BW' || (typeof r.load==='string' && r.load[0]==='+')) return `${reps} reps`;
+  const st = exerciseStats(key), parts = [];
+  if(st.tonnage) parts.push(`${Math.round(st.tonnage).toLocaleString()} lb total`);
+  if(r.lift && st.e1rm) parts.push(`e1RM ${Math.round(st.e1rm)}`);
+  return parts.join(' · ');
+}
+function b1SetsHtml(key){
+  const k = parseBKey(key), r = b1Row(k.week, k.id);
+  const log = getLog(key), minN = log.n || 3;
+  const sug = r ? b1Suggest(k.week, r) : null;
+  const wph = !sug ? 'lb' : sug.bw ? 'BW' : (sug.added ? '+' : '') + sug.w;
+  const rows = log.sets.map((s,i)=>`
+    <tr>
+      <td class="set-num">${i+1}</td>
+      <td><input type="number" inputmode="decimal" placeholder="${esc(wph)}" value="${s.w??''}" data-logkey="${key}" data-idx="${i}" data-field="w"></td>
+      <td><input type="number" inputmode="numeric" placeholder="${esc(r ? r.reps : 'reps')}" value="${s.r??''}" data-logkey="${key}" data-idx="${i}" data-field="r"></td>
+      <td><input type="number" step="0.5" inputmode="decimal" placeholder="${esc(r ? r.rpe : 'RPE')}" value="${s.p??''}" data-logkey="${key}" data-idx="${i}" data-field="p"></td>
+      <td style="width:24px">${(hasVals(s)||i>=minN)?`<button class="set-del" onclick="delSet('${key}',${i})" aria-label="Clear set">✕</button>`:''}</td>
+    </tr>`).join('');
+  return `
+    ${warmupHtml(key)}
+    <table class="sets" data-logkey="${key}">
+      <thead><tr><th></th><th>${sug && sug.added ? 'Added lb' : 'Weight'}</th><th>Reps</th><th>RPE</th><th></th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <button class="addset" onclick="addSet('${key}')">+ Add set</button>
+    ${log.sets.some(hasVals)?`<button class="addset" style="margin-left:16px;" onclick="clearSets('${key}')">Clear all</button>`:''}
+    <div class="adj" id="adj-${key}">${b1AdjHtml(key)}</div>
+    <div class="ex-stats" id="stats-${key}">${b1StatHtml(key)}</div>
+  `;
+}
+function b1LastHtml(r, week){
+  for(let wk = week-1; wk >= 1; wk--){
+    const l = STATE.logs[bKey(wk, r.id)];
+    const sets = l ? l.sets.filter(s=>filled(s.r)) : [];
+    if(!sets.length) continue;
+    const groups = [];
+    sets.forEach(s=>{
+      const w = filled(s.w) ? +s.w : null, last = groups[groups.length-1];
+      if(last && last.w === w) last.reps.push(+s.r); else groups.push({w, reps:[+s.r]});
+    });
+    const body = groups.map(g=>(g.w==null ? '' : '<b>'+g.w+'</b> ')+'× '+g.reps.join(', ')).join(' &nbsp;·&nbsp; ');
+    const rpes = sets.map(s=>s.p).filter(filled).map(Number);
+    const top = rpes.length ? '<span class="rpe">top RPE '+Math.max(...rpes)+'</span>' : '';
+    return '<div class="lastwk"><span class="wk">wk '+wk+'</span>'+body+top+'</div>';
+  }
+  return '';
+}
+function b1Block(r, week){
+  const key = bKey(week, r.id);
+  b1Log(week, r);
+  const sug = b1Suggest(week, r);
+  const chip = r.part || r.tag || (r.lift || r.load && String(r.load)[0]==='+' ? 'Main' : 'Accessory');
+  let load = '';
+  if(sug && sug.bw) load = `<div class="suggest"><span class="s-w">Bodyweight</span></div>`;
+  else if(sug) load = `<div class="suggest"><span class="s-w">${sug.added?'+':''}${sug.w}</span><span class="dim">lb · ${esc(sug.note)}</span><button class="textlink" onclick="b1Fill(${week},'${r.id}')">Fill</button></div>`;
+  else if(r.load==='earned') load = `<div class="suggest dim">Log it once and next week's load shows here</div>`;
+  return `
+    <div class="card">
+      <div class="ex-top">
+        <div class="ex-name">${esc(b1Name(r))}<span class="donedot" id="dd-${key}"${b1HasData(key)?'':' style="display:none"'}></span></div>
+        <span class="chip">${esc(chip)}</span>
+      </div>
+      <div class="presc">${esc(r.sr)} <span class="dim">@ RPE ${esc(r.rpe)}</span></div>
+      ${r.note?`<div class="ex-prog">${esc(r.note)}</div>`:''}
+      ${b1LastHtml(r, week)}
+      ${load}
+      <div data-setswrap="${key}">${setsTableHtml(key)}</div>
+    </div>`;
+}
+function b1SegPairs(){
+  const days = [...STATE.b1.trainDays].sort((a,b)=>a-b);
+  return days.map((d,i)=>({dow:d, L:STATE.b1.dayOrder[i]}));
+}
+function renderB1Today(){
+  refreshHeader();
+  const week = STATE.b1.week, day = STATE.b1.day;
+  const rows = B1.weeks[week-1].filter(r=>r.d===day);
+  const sessionKey = `b1_${week}_SESSION_${day}`;
+  const logged = rows.filter(r=>b1HasData(bKey(week, r.id))).length;
+  document.getElementById('tab-today').innerHTML = `
+  <div class="card">
+    ${todayBannerHtml()}
+    <div class="hero-row">
+      <div>
+        <div class="hero-day">Day ${day}<em>.</em></div>
+        <div class="tiny dim" style="margin-top:2px;">${B1_DAY_META[day].focus}</div>
+      </div>
+      <div class="hero-side">
+        <div class="frac" id="dayFrac">${logged}/${rows.length} logged</div>
+        <div class="progressbar" style="width:90px;"><i id="dayBar" style="width:${Math.round(logged/rows.length*100)}%"></i></div>
+      </div>
+    </div>
+    <div class="weekstrip" id="weekstrip">
+      ${B1.weeks.map((_,i)=>`<button class="${i+1===week?'active':''}" onclick="b1SetWeek(${i+1})">${i+1}</button>`).join('')}
+      <span class="strip-date">${esc(B1.weekStarts[week-1])}</span>
+    </div>
+    <div class="seg">
+      ${b1SegPairs().map(p=>`<button class="${day===p.L?'active':''}" onclick="b1SetDay('${p.L}')">${p.L}<span class="seg-sub">${DAY_NAMES[p.dow]}</span></button>`).join('')}
+    </div>
+  </div>
+  ${rows.map(r=>b1Block(r, week)).join('')}
+  ${sessionCardHtml(sessionKey, week, day)}`;
+  const strip = document.getElementById('weekstrip');
+  const act = strip && strip.querySelector('.active');
+  if(act) act.scrollIntoView({block:'nearest', inline:'center'});
+}
+function b1SetWeek(n){ STATE.b1.week = n; save(true); renderToday(); }
+function b1SetDay(d){ STATE.b1.day = d; save(true); renderToday(); }
+
+// A lifting day that lands on a holiday moves to the weekend of the same week
+function b1MovedDay(now, week){
+  const dow = now.getDay();
+  if(dow !== 6 && dow !== 0) return null;
+  const start = new Date(STATE.b1.startDate+'T00:00:00');
+  const d = new Date(start); d.setDate(start.getDate() + (week-1)*7);
+  for(; d < now; d.setDate(d.getDate()+1)){
+    const name = B1.holidays[localYmd(d)];
+    const idx = STATE.b1.trainDays.indexOf(d.getDay());
+    if(name && idx !== -1){
+      const L = STATE.b1.dayOrder[idx];
+      if(!b1DayLogged(week, L)) return {day:L, name};
+    }
+  }
+  return null;
+}
+
+function b1LatestE1rm(lift){
+  for(let wk = B1.weeks.length; wk >= 1; wk--){
+    let best = null;
+    B1.weeks[wk-1].filter(r=>r.lift===lift).forEach(r=>{
+      const k = bKey(wk, r.id);
+      if(STATE.logs[k]){ const e = exerciseStats(k).e1rm; if(e && (best==null || e>best)) best = e; }
+    });
+    if(best) return {week:wk, e:best};
+  }
+  return null;
+}
+function b1UseE1rm(lift){
+  const got = b1LatestE1rm(lift);
+  if(!got) return;
+  STATE.b1.e1rm[lift] = String(Math.round(got.e));
+  save();
+  renderSettings();
+}
+function b1ProgressHtml(){
+  const sparks = B1.lifts.map(l=>{
+    const pts = B1.weeks.map((rows,i)=>{
+      let best = null;
+      rows.filter(r=>r.lift===l.k).forEach(r=>{
+        const k = bKey(i+1, r.id);
+        if(STATE.logs[k]){ const e = exerciseStats(k).e1rm; if(e && (best==null || e>best)) best = e; }
+      });
+      return best;
+    });
+    const max = Math.max(...pts.filter(x=>x!=null), 1);
+    const latest = pts.filter(p=>p).slice(-1)[0];
+    return `
+    <div class="spark">
+      <div class="spark-name"><b>${esc(l.short)}</b><span>setup e1RM ${Math.round(b1E1rm(l.k))}</span></div>
+      <div class="spark-bars">${pts.map(p=>`<i class="${p?'on':''}" style="height:${p?Math.max(12,(p/max)*100):8}%"></i>`).join('')}</div>
+      <div class="spark-val">${latest?Math.round(latest):'—'}</div>
+    </div>`;
+  }).join('');
+  const singles = B1.weeks[B1.weeks.length-1].filter(r=>r.part==='Single').map(r=>{
+    const s = (STATE.logs[bKey(B1.weeks.length, r.id)]||{sets:[]}).sets[0];
+    if(!s || !filled(s.w)) return '';
+    const p = filled(s.p) ? +s.p : 8;
+    const e = computeE1RM(+s.w, filled(s.r) ? +s.r : 1, p);
+    return e ? `<div class="list-item"><span>${esc(B1.lifts.find(l=>l.k===r.lift).short)} · ${+s.w} @ RPE ${p}</span><b>${Math.round(e)}</b></div>` : '';
+  }).join('');
+  return `
+  <div class="card">
+    <h2>Estimated 1RM <span class="dim" style="font-weight:500;">· block weeks 1–6 · best set</span></h2>
+    ${sparks}
+  </div>
+  <div class="card">
+    <h2>Next block's e1RMs</h2>
+    ${singles || `<div class="small muted">Week 6: work up to one single at RPE 8 on each heavy day. New e1RM ≈ that single ÷ 0.92, and it shows here once logged.</div>`}
+  </div>`;
+}
+
+function exPickerHtml(key, label, withE1rm){
+  const def = getWeek(1)[key].name;
+  const opts = EXERCISE_OPTIONS[key] || [];
+  const list = [def, ...opts.filter(o=>o!==def)];
+  const cur = (STATE.meta.overrides[key]||'').trim();
+  const selVal = !cur ? def : (list.includes(cur) ? cur : '__custom__');
+  return `<div class="field">
+    <label>${esc(label)}</label>
+    <div style="display:flex;gap:8px;">
+      <select data-exsel="${key}" style="flex:1;min-width:0;">
+        ${list.map(o=>`<option value="${esc(o)}"${selVal===o?' selected':''}>${esc(o)}${o===def?' (default)':''}</option>`).join('')}
+        <option value="__custom__"${selVal==='__custom__'?' selected':''}>Custom write-in…</option>
+      </select>
+      ${withE1rm?`<input type="number" inputmode="decimal" data-e1rm="${key}" value="${esc(STATE.meta.startE1RM[key]||'')}" placeholder="e1RM" style="width:82px;flex:none;">`:''}
+    </div>
+    <input type="text" data-excustom="${key}" value="${selVal==='__custom__'?esc(cur):''}" placeholder="Type exercise name" style="margin-top:6px;display:${selVal==='__custom__'?'block':'none'};">
+  </div>`;
+}
+function programCardHtml(){
+  return `
+  <div class="card">
+    <h2>Program</h2>
+    <div class="pillrow">
+      <button class="pill ${isB1()?'active':''}" onclick="setProgram('b1')">Dec–Jan Block · 6 wk</button>
+      <button class="pill ${isB1()?'':'active'}" onclick="setProgram('hyp2')">Hypertrophy II · 10 wk</button>
+    </div>
+    <div class="tiny muted" style="margin-top:8px;">Each program keeps its own logs, schedule and runs. Switching loses nothing.</div>
+  </div>`;
+}
+function setProgram(p){
+  STATE.program = p;
+  draftDays = null;
+  syncToToday(todayInfo());
+  save(true);
+  refreshHeader();
+  renderSettings();
+}
+function renderB1Settings(){
+  const days = draftDays || STATE.b1.trainDays;
+  const slots = [];
+  B1.weeks[0].forEach(r=>{ if(r.slot && !slots.some(s=>s.key===r.slot)) slots.push({key:r.slot, label:`${r.tag} · Day ${r.d}`}); });
+  document.getElementById('tab-settings').innerHTML = `
+  ${programCardHtml()}
+  <div class="card">
+    <h2>Block setup</h2>
+    <div class="field"><label>Start date (Monday of Week 1)</label><input type="date" id="setStart" value="${esc(STATE.b1.startDate)}"></div>
+    <div class="field"><label>Lifting days — pick 4</label>
+      <div class="pillrow">
+        ${DAY_NAMES.map((n,i)=>`<button class="pill ${days.includes(i)?'active':''}" onclick="toggleTrainDay(${i})">${n}</button>`).join('')}
+      </div>
+    </div>
+    <div class="field"><label>Session on each day</label>${dayMapHtml()}</div>
+    <div class="field" style="margin-bottom:0;"><label>Age (for heart-rate zones)</label><input type="number" id="setAge" value="${esc(STATE.meta.age)}"></div>
+  </div>
+  <div class="card">
+    <h2>Estimated maxes (lb)</h2>
+    <div class="tiny dim" style="margin-bottom:12px;">Change one and every week's loads update. If a lift is off by 1+ RPE two sessions in a row, change its e1RM here rather than fighting the numbers.</div>
+    ${B1.lifts.map(l=>{
+      const got = b1LatestE1rm(l.k);
+      return `<div class="field">
+        <label>${esc(l.name)}</label>
+        <input type="number" inputmode="decimal" data-b1e1rm="${l.k}" value="${esc(STATE.b1.e1rm[l.k] || l.e1rm)}">
+        <div class="tiny dim" style="margin-top:5px;">${esc(l.basis)}${got?` · <span style="color:var(--ink)">logged wk ${got.week} ≈ ${Math.round(got.e)}</span> <button class="textlink" onclick="b1UseE1rm('${l.k}')">Use</button>`:''}</div>
+      </div>`;
+    }).join('')}
+  </div>
+  <div class="card" style="padding-top:2px;padding-bottom:2px;">
+    <details>
+      <summary>Your accessory picks<span class="chev">›</span></summary>
+      <div class="d-body">
+        ${slots.map(s=>exPickerHtml(s.key, s.label, false)).join('')}
+        <div class="tiny dim">The block's "your A-day row", "your C-day triceps" and so on use these. They're shared with Hypertrophy II.</div>
+      </div>
+    </details>
+    <details>
+      <summary>How to run it<span class="chev">›</span></summary>
+      <div class="d-body">${B1.howto.map(t=>`<div class="note" style="margin-bottom:9px;">${esc(t)}</div>`).join('')}</div>
+    </details>
+    <details>
+      <summary>Why it's built this way<span class="chev">›</span></summary>
+      <div class="d-body">${B1.why.map(w=>{
+        const j = w.cite && B1_JOURNAL[w.cite.split(' ')[0]];
+        return `<div class="note" style="margin-bottom:10px;">${esc(w.t)}${w.cite?`<div class="tiny" style="margin-top:3px;color:var(--faint);">${esc(w.cite)}${j?` · ${esc(j)}`:''}</div>`:''}</div>`;
+      }).join('')}</div>
+    </details>
+  </div>
+  ${dataCardHtml()}`;
+  bindSettings();
 }
 
 /* ---------- Rest Timer ---------- */
@@ -1597,11 +2072,7 @@ function resetTimerFab(){
 
 /* ---------- Boot ---------- */
 (function init(){
-  const ti = todayInfo();
-  if(ti && (ti.status==='train' || ti.status==='rest')){
-    STATE.currentWeek = ti.week;
-    if(ti.status==='train') STATE.ui.day = ti.day;
-  }
+  syncToToday(todayInfo());
   // Navigate on pointerdown: instant response, and the first tap works even
   // while the keyboard is up (a plain click gets eaten dismissing it)
   const downEvt = window.PointerEvent ? 'pointerdown' : 'touchstart';
