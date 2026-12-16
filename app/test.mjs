@@ -49,7 +49,7 @@ const sheetLoad = (load) => {   // the sheet's own formula, evaluated as Excel w
 };
 const appLoad = (r) => {
   if (r.pct) return Math.round(e1rm[r.lift] * r.pct / 5) * 5;
-  return { earned: '↑ if earned', wk5: 'Wk 5 load' }[r.load] ?? r.load;
+  return { earned: '↑ if earned', wk5: 'Wk 5 load', set: 'Set this wk' }[r.load] ?? r.load;
 };
 
 check('six weeks', B1.weeks.length, FIX.weeks.length);
