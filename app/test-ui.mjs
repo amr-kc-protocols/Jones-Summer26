@@ -45,7 +45,7 @@ function ok(name, cond, detail){
   let p = await open('2026-12-14');
   ok('opens on the block', (await p.locator('#headerTitle').textContent()) === 'Dec–Jan Block');
   ok('Monday Dec 14 is Week 1 · Day A', (await text(p, '.today-line')).includes('Today: Week 1 · Day A'));
-  ok('Day A lists 5 exercises', await p.locator('#tab-today [data-setswrap]').count() === 5);
+  ok('Day A lists 6 exercises', await p.locator('#tab-today [data-setswrap]').count() === 6);
   ok('squat gets 4 set rows for 4 × 5', await p.locator('table.sets[data-logkey="b1_1_A-paused-squat"] tbody tr').count() === 4);
 
   console.log('\nLoads match the spreadsheet (ROUND(e1RM × % / 5) × 5)');
@@ -69,7 +69,7 @@ function ok(name, cond, detail){
   await fill(p, sq, 0, 'p', 8.5);
   ok('first set 1+ RPE heavy says drop about 5%', (await text(p, `#adj-${sq}`)).includes('drop about 5% to 325 lb'));
   ok('the set shows an e1RM', /e1RM \d+/.test(await text(p, `#stats-${sq}`)));
-  ok('the day counter follows as you type', (await text(p, '#dayFrac')) === '1/5 logged');
+  ok('the day counter follows as you type', (await text(p, '#dayFrac')) === '1/6 logged');
   ok("the card's done dot appears", await p.locator(`#dd-${sq}`).isVisible());
   const row = 'b1_1_A-row-your-a-day-row', calf = 'b1_1_A-calf-raise';
   for(let i = 0; i < 3; i++){ await fill(p, row, i, 'w', 170); await fill(p, row, i, 'r', 12); await fill(p, calf, i, 'w', 400); await fill(p, calf, i, 'r', 10); }
@@ -77,6 +77,18 @@ function ok(name, cond, detail){
   ok('every set at the top of the range earns +5 next week', (await sug(p, 2, 'A-row-your-a-day-row')) === 175);
   ok('short of the top keeps the weight', (await sug(p, 2, 'A-calf-raise')) === 400);
   ok('"Wk 5 load" carries the earned weight forward', (await sug(p, 6, 'A-row-your-a-day-row')) === 175);
+  console.log('\nNew exercises with no set weight in week 1');
+  const lat = 'b1_1_A-lateral-raise';
+  ok('week 1 lateral raise has no planned load', (await sug(p, 1, 'A-lateral-raise')) === null);
+  ok('and its card says so', (await text(p, '#tab-today .card:has([data-setswrap="b1_1_A-lateral-raise"]) .suggest')).startsWith('No set weight this week'));
+  ok('its sets are 3 × 12–20', await p.locator(`table.sets[data-logkey="${lat}"] tbody tr`).count() === 3);
+  for(let i = 0; i < 3; i++){ await fill(p, lat, i, 'w', 25); await fill(p, lat, i, 'r', 20); }
+  await p.waitForTimeout(350);
+  ok("Thursday's lateral raise starts from Monday's weight", (await sug(p, 1, 'D-lateral-raise')) === 25);
+  ok('every set at 20 earns +5 in week 2', (await sug(p, 2, 'A-lateral-raise')) === 30);
+  ok("week 2 Thursday, with week 1 Thursday unlogged, follows Monday's target", (await sug(p, 2, 'D-lateral-raise')) === 30);
+  ok('an unlogged new exercise in week 2 says to log it once', (await sug(p, 2, 'B-lat-pulldown-or-chest-supported-row')) === null);
+  ok('C-day triceps is the overhead cable extension', (await p.evaluate(() => b1Name(b1Row(1, 'C-overhead-cable-triceps-extension')))) === 'Overhead cable triceps extension');
   ok('the row uses the Hypertrophy II pick', (await p.evaluate(() => b1Name(b1Row(1, 'A-row-your-a-day-row')))) === 'Seated Row');
   await p.evaluate(() => b1SetWeek(2));
   ok("week 2's row card shows week 1's sets", (await text(p, '#tab-today .card:has([data-setswrap="b1_2_A-row-your-a-day-row"]) .lastwk')).toLowerCase().startsWith('wk 1 170 × 12, 12, 12'));
@@ -92,6 +104,11 @@ function ok(name, cond, detail){
   ok('tapping a cell opens that day', (await p.evaluate(() => [STATE.b1.week, STATE.b1.day].join())) === '2,B');
   const saved = await p.evaluate(k => localStorage.getItem(k), KEY);
   ok('logs are saved', JSON.parse(saved).logs[row].sets[0].w === 170);
+  await p.evaluate(() => jumpTo('settings'));
+  const st = (await p.locator('#tab-settings').textContent()).replace(/\s+/g, ' ');
+  ok('Settings cites the overhead-triceps trial', st.includes('Maeo 2023 · Eur J Sport Sci'));
+  ok('Settings shows the lateral-raise caveat', st.includes('Lateral raises are optional and low-certainty'));
+  ok('C-day triceps is no longer an accessory pick', (await p.locator('#tab-settings select').evaluateAll(es => es.map(e => e.closest('.field').textContent).join('|'))).includes('C-day curl') && !st.includes('C-day triceps'));
   for(const tab of ['conditioning', 'done', 'progress', 'settings']){
     await p.evaluate(t => jumpTo(t), tab);
     ok(`${tab} tab renders`, (await p.locator(`#tab-${tab} .card`).count()) > 0);

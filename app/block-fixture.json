@@ -40,7 +40,7 @@
    "If a lift is off by 1+ RPE two sessions in a row, change its e1RM above instead; the rest of the block updates.",
    "Squats: 1-count pause, high bar. Deadlifts: beltless. Tuesday pulls pause 1–2 s just below the knee.",
    "Accessories: 3 sets in the rep range at RPE 8–9. When every set hits the top of the range, add 5–10 lb the next week.",
-   "Rest 3–4 min on main lifts. Pair accessories (row + calves, triceps + curl) to keep sessions near an hour.",
+   "Rest 3–4 min on main lifts. Pair accessories (lateral raise + calves, triceps + curl) to keep sessions near an hour.",
    "Week 6 is lighter. On heavy days, work up to one single at RPE 8; new e1RM ≈ that single ÷ 0.92. Use it for the next block.",
    "Christmas and New Year's Day fall on Fridays (weeks 2–3). Move C to the weekend rather than skip it; don't stack two days."
   ],
@@ -49,7 +49,9 @@
    "Lower reps should also sharpen your RPE calls. Lifters underpredicted reps to failure by about 1 on average, and were slightly more accurate in sets of 12 or fewer and near failure. Halperin 2022 meta-analysis",
    "Accessories run at RPE 8–9 because growth tended to rise as sets got closer to failure, while strength depended on it much less. RIR was estimated after the fact, so certainty is moderate at best. Robinson 2024 meta-regressions",
    "Your running stays on separate days. Across 43 studies, concurrent training did not blunt hypertrophy or max strength; explosive strength suffered, mostly with both in one session. Schumann 2022 meta-analysis",
-   "The lighter week 6 is for fatigue and re-testing. Evidence on planned deloads is thin, so it's a practical call more than an evidence-based one."
+   "The lighter week 6 is for fatigue and re-testing. Evidence on planned deloads is thin, so it's a practical call more than an evidence-based one.",
+   "Back work is about 10 sets a week, since growth tends to rise with weekly sets (with diminishing returns). Triceps work is overhead: one 12-week trial found about 1.4× more triceps growth than with arms at the side. Maeo 2023",
+   "Lateral raises are optional and low-certainty: bench press barely works the side delts, but the evidence is mostly EMG plus one small 2025 trial."
   ]
  },
  "weeks": [
@@ -90,6 +92,14 @@
     },
     {
      "day": "Mon A",
+     "exercise": "Lateral raise",
+     "setsReps": "3 × 12–20",
+     "load": "Set this wk",
+     "rpe": "8–9",
+     "notes": "Cable or dumbbell. Pair with calves. Pick a weight that lands in the range at RPE 8–9"
+    },
+    {
+     "day": "Mon A",
      "exercise": "Trunk (bodyweight)",
      "setsReps": "3 × 10–15",
      "load": "BW",
@@ -111,6 +121,14 @@
      "load": "=ROUND('Setup'!$B$5*0.77/5,0)*5",
      "rpe": "6",
      "notes": "1–2 s pause just below the knee, beltless"
+    },
+    {
+     "day": "Tue B",
+     "exercise": "Lat pulldown (or chest-supported row)",
+     "setsReps": "3 × 8–12",
+     "load": "Set this wk",
+     "rpe": "8–9",
+     "notes": "Pick a weight that lands in the range at RPE 8–9"
     },
     {
      "day": "Tue B",
@@ -177,6 +195,14 @@
      "notes": ""
     },
     {
+     "day": "Thu D",
+     "exercise": "Lateral raise",
+     "setsReps": "3 × 12–20",
+     "load": "Set this wk",
+     "rpe": "8–9",
+     "notes": "Pair with calves"
+    },
+    {
      "day": "Fri C",
      "exercise": "Deadlift",
      "setsReps": "3 × 5",
@@ -210,11 +236,11 @@
     },
     {
      "day": "Fri C",
-     "exercise": "Triceps (your C-day)",
+     "exercise": "Overhead cable triceps extension",
      "setsReps": "3 × 8–12",
-     "load": 90,
+     "load": "Set this wk",
      "rpe": "8–9",
-     "notes": "Superset with the curl"
+     "notes": "Superset with the curl. Pick a weight that lands in the range at RPE 8–9"
     },
     {
      "day": "Fri C",
@@ -263,6 +289,14 @@
     },
     {
      "day": "Mon A",
+     "exercise": "Lateral raise",
+     "setsReps": "3 × 12–20",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": ""
+    },
+    {
+     "day": "Mon A",
      "exercise": "Trunk (bodyweight)",
      "setsReps": "3 × 10–15",
      "load": "BW",
@@ -283,6 +317,14 @@
      "setsReps": "3 × 4",
      "load": "=ROUND('Setup'!$B$5*0.79/5,0)*5",
      "rpe": "6–7",
+     "notes": ""
+    },
+    {
+     "day": "Tue B",
+     "exercise": "Lat pulldown (or chest-supported row)",
+     "setsReps": "3 × 8–12",
+     "load": "↑ if earned",
+     "rpe": "8–9",
      "notes": ""
     },
     {
@@ -350,6 +392,14 @@
      "notes": ""
     },
     {
+     "day": "Thu D",
+     "exercise": "Lateral raise",
+     "setsReps": "3 × 12–20",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": ""
+    },
+    {
      "day": "Fri C",
      "exercise": "Deadlift",
      "setsReps": "3 × 5",
@@ -383,7 +433,7 @@
     },
     {
      "day": "Fri C",
-     "exercise": "Triceps (your C-day)",
+     "exercise": "Overhead cable triceps extension",
      "setsReps": "3 × 8–12",
      "load": "↑ if earned",
      "rpe": "8–9",
@@ -436,6 +486,14 @@
     },
     {
      "day": "Mon A",
+     "exercise": "Lateral raise",
+     "setsReps": "3 × 12–20",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": ""
+    },
+    {
+     "day": "Mon A",
      "exercise": "Trunk (bodyweight)",
      "setsReps": "3 × 10–15",
      "load": "BW",
@@ -456,6 +514,14 @@
      "setsReps": "3 × 3",
      "load": "=ROUND('Setup'!$B$5*0.82/5,0)*5",
      "rpe": "7",
+     "notes": ""
+    },
+    {
+     "day": "Tue B",
+     "exercise": "Lat pulldown (or chest-supported row)",
+     "setsReps": "3 × 8–12",
+     "load": "↑ if earned",
+     "rpe": "8–9",
      "notes": ""
     },
     {
@@ -523,6 +589,14 @@
      "notes": ""
     },
     {
+     "day": "Thu D",
+     "exercise": "Lateral raise",
+     "setsReps": "3 × 12–20",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": ""
+    },
+    {
      "day": "Fri C",
      "exercise": "Deadlift",
      "setsReps": "3 × 4",
@@ -556,7 +630,7 @@
     },
     {
      "day": "Fri C",
-     "exercise": "Triceps (your C-day)",
+     "exercise": "Overhead cable triceps extension",
      "setsReps": "3 × 8–12",
      "load": "↑ if earned",
      "rpe": "8–9",
@@ -609,6 +683,14 @@
     },
     {
      "day": "Mon A",
+     "exercise": "Lateral raise",
+     "setsReps": "3 × 12–20",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": ""
+    },
+    {
+     "day": "Mon A",
      "exercise": "Trunk (bodyweight)",
      "setsReps": "3 × 10–15",
      "load": "BW",
@@ -629,6 +711,14 @@
      "setsReps": "3 × 3",
      "load": "=ROUND('Setup'!$B$5*0.84/5,0)*5",
      "rpe": "7",
+     "notes": ""
+    },
+    {
+     "day": "Tue B",
+     "exercise": "Lat pulldown (or chest-supported row)",
+     "setsReps": "3 × 8–12",
+     "load": "↑ if earned",
+     "rpe": "8–9",
      "notes": ""
     },
     {
@@ -696,6 +786,14 @@
      "notes": ""
     },
     {
+     "day": "Thu D",
+     "exercise": "Lateral raise",
+     "setsReps": "3 × 12–20",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": ""
+    },
+    {
      "day": "Fri C",
      "exercise": "Deadlift",
      "setsReps": "3 × 3",
@@ -729,7 +827,7 @@
     },
     {
      "day": "Fri C",
-     "exercise": "Triceps (your C-day)",
+     "exercise": "Overhead cable triceps extension",
      "setsReps": "3 × 8–12",
      "load": "↑ if earned",
      "rpe": "8–9",
@@ -798,6 +896,14 @@
     },
     {
      "day": "Mon A",
+     "exercise": "Lateral raise",
+     "setsReps": "3 × 12–20",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": ""
+    },
+    {
+     "day": "Mon A",
      "exercise": "Trunk (bodyweight)",
      "setsReps": "3 × 10–15",
      "load": "BW",
@@ -826,6 +932,14 @@
      "setsReps": "3 × 2",
      "load": "=ROUND('Setup'!$B$5*0.87/5,0)*5",
      "rpe": "7",
+     "notes": ""
+    },
+    {
+     "day": "Tue B",
+     "exercise": "Lat pulldown (or chest-supported row)",
+     "setsReps": "3 × 8–12",
+     "load": "↑ if earned",
+     "rpe": "8–9",
      "notes": ""
     },
     {
@@ -893,6 +1007,14 @@
      "notes": ""
     },
     {
+     "day": "Thu D",
+     "exercise": "Lateral raise",
+     "setsReps": "3 × 12–20",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": ""
+    },
+    {
      "day": "Fri C",
      "exercise": "Deadlift: top set",
      "setsReps": "1 × 2",
@@ -934,7 +1056,7 @@
     },
     {
      "day": "Fri C",
-     "exercise": "Triceps (your C-day)",
+     "exercise": "Overhead cable triceps extension",
      "setsReps": "3 × 8–12",
      "load": "↑ if earned",
      "rpe": "8–9",
@@ -1003,6 +1125,14 @@
     },
     {
      "day": "Mon A",
+     "exercise": "Lateral raise",
+     "setsReps": "2 × 12–20",
+     "load": "Wk 5 load",
+     "rpe": "7",
+     "notes": ""
+    },
+    {
+     "day": "Mon A",
      "exercise": "Trunk (bodyweight)",
      "setsReps": "2 × 10–15",
      "load": "BW",
@@ -1031,6 +1161,14 @@
      "setsReps": "2 × 3",
      "load": "=ROUND('Setup'!$B$5*0.72/5,0)*5",
      "rpe": "6",
+     "notes": ""
+    },
+    {
+     "day": "Tue B",
+     "exercise": "Lat pulldown (or chest-supported row)",
+     "setsReps": "2 × 8–12",
+     "load": "Wk 5 load",
+     "rpe": "7",
      "notes": ""
     },
     {
@@ -1098,6 +1236,14 @@
      "notes": ""
     },
     {
+     "day": "Thu D",
+     "exercise": "Lateral raise",
+     "setsReps": "2 × 12–20",
+     "load": "Wk 5 load",
+     "rpe": "7",
+     "notes": ""
+    },
+    {
      "day": "Fri C",
      "exercise": "Deadlift: single",
      "setsReps": "Work up to 1",
@@ -1139,7 +1285,7 @@
     },
     {
      "day": "Fri C",
-     "exercise": "Triceps (your C-day)",
+     "exercise": "Overhead cable triceps extension",
      "setsReps": "2 × 8–12",
      "load": "Wk 5 load",
      "rpe": "7",
