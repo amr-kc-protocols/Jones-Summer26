@@ -1,7 +1,9 @@
 /* Drives index.html in headless Chromium on fixed dates and checks how the
    Dec–Jan block behaves: loads, progression, the first-set RPE hint, holiday
    moves, week 6 maxes, the Done tab, and that a Hypertrophy II save from
-   before the block still loads with its data.
+   before the block still loads with its data. Then the Jan–Mar block: the
+   switch on its first day, maxes and "Last block" weights from block 1, and
+   its own logs.
 
    Run with:  node app/test-ui.mjs      # needs Playwright and its Chromium
 
@@ -257,6 +259,84 @@ function ok(name, cond, detail){
   ok('switching back shows Hypertrophy II', (await p.locator('#headerTitle').textContent()) === 'Hypertrophy II');
   ok('its logs are intact', (await text(p, '#stats-1_squat_1')).includes('e1RM 446'));
   ok('its runs are intact', (await p.evaluate(() => condLogs(1).length)) === 1);
+  await p.context().close();
+
+  console.log('\nBlock 2 (Jan 25 – Mar 5)');
+  // block 1 finished: week 6 singles, week 5 accessories
+  const b1done = {program:'b1', b1:{startDate:'2026-12-14', e1rm:{}, e1rmFrom:{}, trainDays:[1,2,4,5], dayOrder:['A','B','D','C'], week:6, day:'C'},
+    logs:{'b1_6_A-paused-squat-single': S(405, [1], 8), 'b1_6_C-deadlift-single': S(460, [1], 8),
+      'b1_5_A-row-your-a-day-row': S(175, [12,12,11], [8,9,9]), 'b1_5_A-lateral-raise': S(30, [20,18,16], 9),
+      'b1_5_C-seated-hamstring-curl': S(135, [12,11,10], 9), 'b1_5_B-lat-pulldown-or-chest-supported-row': S(160, [12,12,12], 8),
+      'b1_5_D-quad-accessory-your-d-day': S(190, [12,12,12], null), 'b1_5_B-ez-bar-curl': S(120, [10,10,9], 9)},
+    daysDone:{'b1_6_A':'2027-01-18T20:00:00.000Z'}};
+  p = await open('2027-01-25', b1done);
+  ok('Jan 25 opens on block 2', (await p.locator('#headerTitle').textContent()) === 'Jan–Mar Block');
+  ok('and says so, with Undo', (await text(p, '#undoToast')).startsWith('Jan–Mar Block starts today'));
+  ok('Monday Jan 25 is Week 1 · Day A', (await text(p, '.today-line')).includes('Today: Week 1 · Day A'));
+  ok("it takes block 1's lifting days", (await p.evaluate(() => [STATE.b2.trainDays, STATE.b2.dayOrder].join('|'))) === '1,2,4,5|A,B,D,C');
+  ok('Day A lists 6 exercises', await p.locator('#tab-today [data-setswrap]').count() === 6);
+  const b2s = (week, id) => p.evaluate(([w, i]) => { const s = b1Suggest(w, b1Row(w, i)); return s && {w: s.w, note: s.note || ''}; }, [week, id]);
+  g = await b2s(1, 'A-paused-squat');
+  ok("squat e1RM starts from block 1's single (405 @ 8 -> 439; 70% = 305)", g.w === 305 && g.note.includes('e1RM 439') && g.note.includes('from block 1'), JSON.stringify(g));
+  ok('a lift with no single starts from the sheet', (await b2s(1, 'A-close-grip-bench')).w === 250);
+  g = await b2s(1, 'A-row-your-a-day-row');
+  ok('"Last block" row: 175 × 12 at RPE 8–9 -> 185 for 8–10', g.w === 185 && g.note === 'from block 1 wk 5, moved to 8–10 reps', JSON.stringify(g));
+  ok('lateral raise: 30 × 20 at RPE 9 -> 35 for 8–10', (await b2s(1, 'A-lateral-raise')).w === 35);
+  g = await b2s(1, 'B-ez-bar-curl');
+  ok('curl already at 9–10 reps keeps its weight (120)', g.w === 120 && g.note === 'from block 1 wk 5', JSON.stringify(g));
+  ok("Monday's hamstring curl starts from block 1's Friday curl", (await b2s(1, 'A-seated-hamstring-curl')).w === 140);
+  ok("leg extension starts from block 1's quad pick (190 -> 205)", (await b2s(1, 'B-leg-extension-your-quad-pick')).w === 205);
+  ok('lat pulldown finds "Lat pulldown (or chest-supported row)" (160 -> 175)', (await b2s(1, 'B-lat-pulldown')).w === 175);
+  ok('RDL is "Set this wk": no load', (await b2s(1, 'B-romanian-deadlift')) === null);
+  ok("the row's card shows block 1's sets", (await text(p, '#tab-today .card:has([data-setswrap="b2_1_A-row-your-a-day-row"]) .lastwk')).toLowerCase().startsWith('blk 1 · wk 5 175 × 12, 12, 11'));
+  await p.locator(`button[onclick="b1Fill(1,'A-row-your-a-day-row')"]`).click();
+  for(let i = 0; i < 3; i++) await fill(p, 'b2_1_A-row-your-a-day-row', i, 'r', 10);
+  for(let i = 0; i < 4; i++){ await fill(p, 'b2_1_A-paused-squat', i, 'r', 8); await fill(p, 'b2_1_A-paused-squat', i, 'p', 7); }
+  await p.waitForTimeout(350);
+  ok('block 2 logs go under b2_ keys', (await p.evaluate(() => STATE.logs['b2_1_A-row-your-a-day-row'].sets.map(s => s.w).join())) === '185,185,185');
+  ok("block 1's logs are untouched", (await p.evaluate(() => STATE.logs['b1_5_A-row-your-a-day-row'].sets[0].w)) === 175);
+  ok('every set at 10 earns +5 in week 2 (190)', (await b2s(2, 'A-row-your-a-day-row')).w === 190);
+  g = await b2s(2, 'A-paused-squat');
+  ok('squat on target in wk 1 -> 72% of 439 = 315, no "sheet" note', g.w === 315 && g.note.includes('wk 1 on target') && !g.note.includes('sheet'), JSON.stringify(g));
+  await p.locator('.donebtn').click();
+  await p.evaluate(() => jumpTo('done'));
+  ok("block 2's Done tab counts its own days (1 / 24)", (await text(p, '#tab-done .streak')).startsWith('1 / 24') && (await p.evaluate(() => !!STATE.daysDone['b2_1_A'])));
+  await p.evaluate(() => jumpTo('settings'));
+  const st2 = (await p.locator('#tab-settings').textContent()).replace(/\s+/g, ' ');
+  ok('Settings says where each max came from', st2.includes("Block 1 left it at 439: its week 6 single, 405 @ RPE 8."));
+  ok('and that the start date follows block 1', st2.includes("The Monday after block 1's week 6"));
+  ok('Settings cites block 2\'s evidence', st2.includes('Maeo 2021 · Med Sci Sports Exerc') && st2.includes('Coleman 2024 · PeerJ') && st2.includes('Robinson 2024 and Refalo 2023 meta-analyses · Sports Med'));
+  ok('three programs to pick from', (await p.locator('#tab-settings .pillrow').first().locator('.pill').allTextContents()).join('|') === 'Dec–Jan Block · 6 wk|Jan–Mar Block · 6 wk|Hypertrophy II · 10 wk');
+  await p.fill('input[data-b1e1rm="sq"]', '450');
+  ok("typing block 2's squat max leaves block 1's alone", (await p.evaluate(() => [STATE.b2.e1rm.sq, STATE.b1.e1rm.sq || ''].join('|'))) === '450|');
+  await p.evaluate(() => setProgram('b1'));
+  await p.waitForTimeout(350); await p.reload(); await p.waitForTimeout(150);
+  ok('switching back to block 1 sticks after a reload', (await p.locator('#headerTitle').textContent()) === 'Dec–Jan Block');
+  ok('block 1 shows it finished, with a link on', (await text(p, '.today-line')).includes('All 6 weeks complete') && (await text(p, '.today-line')).includes('Jan–Mar Block →'));
+  await p.locator('.today-line .textlink').click();
+  ok('the link opens block 2', (await p.locator('#headerTitle').textContent()) === 'Jan–Mar Block');
+  await p.context().close();
+
+  p = await open('2027-01-25', b1done);
+  await p.locator('#undoToast button').click();
+  ok('Undo goes back to block 1', (await p.locator('#headerTitle').textContent()) === 'Dec–Jan Block');
+  await p.waitForTimeout(350); await p.reload(); await p.waitForTimeout(150);
+  ok('and it does not move again on reload', (await p.locator('#headerTitle').textContent()) === 'Dec–Jan Block');
+  await p.context().close();
+
+  p = await open('2027-01-26', {});
+  ok('a fresh install on Jan 26 opens block 2, Tuesday = Day B', (await p.locator('#headerTitle').textContent()) === 'Jan–Mar Block' && (await text(p, '.today-line')).includes('Week 1 · Day B'));
+  ok('nothing logged in block 1: lat pulldown asks for a weight', (await text(p, '#tab-today .card:has([data-setswrap="b2_1_B-lat-pulldown"]) .suggest')).startsWith('Nothing logged in block 1'));
+  g = await b2s(1, 'B-pec-deck-reverse-fly');
+  ok("pec deck starts from block 1's planned 125, moved to 8–10 (135)", g.w === 135 && g.note.includes("block 1's plan 125"), JSON.stringify(g));
+  ok('main lifts use the sheet (squat 310)', (await b2s(1, 'A-paused-squat')).w === 310);
+  await p.context().close();
+
+  p = await open('2027-01-25', Object.assign({}, b1done, {b1: Object.assign({}, b1done.b1, {startDate:'2026-12-21', dayOrder:['A','C','D','B']})}));
+  ok('a later block 1 start moves block 2 back a week: Jan 25 is still block 1', (await p.locator('#headerTitle').textContent()) === 'Dec–Jan Block' && (await text(p, '.today-line')).includes('Week 6 · Day A'));
+  ok("block 2's start follows it (Feb 1)", (await p.evaluate(() => bStart('b2'))) === '2027-02-01');
+  await p.evaluate(() => { setProgram('b2'); jumpTo('today'); });
+  ok('block 2 opened early takes block 1\'s day order', (await p.evaluate(() => STATE.b2.dayOrder.join(''))) === 'ACDB' && (await text(p, '.today-line')).includes('Starts in'));
   await p.context().close();
 
   ok('no script errors', errs.length === 0, errs.join(' | '));
