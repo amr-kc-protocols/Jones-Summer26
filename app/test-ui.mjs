@@ -115,6 +115,104 @@ function ok(name, cond, detail){
   }
   await p.context().close();
 
+  console.log('\nSuggestions follow last week (reps and RPE)');
+  p = await open('2026-12-21');
+  const S = (w, reps, rpe) => ({sets: reps.map((r, i) => ({w, r, p: Array.isArray(rpe) ? rpe[i] : rpe})), n: reps.length});
+  // replaces every log, then reads one row's suggestion
+  const after = (logs, week, id) => p.evaluate(([l, w, i]) => {
+    STATE.logs = l; const s = b1Suggest(w, b1Row(w, i)); return s && {w: s.w, note: s.note || ''};
+  }, [logs, week, id]);
+  const sqk = 'b1_1_A-paused-squat';
+  let g = await after({[sqk]: S(340, [5,5,5,5], 7)}, 2, 'A-paused-squat');
+  ok('squat on target in wk 1 -> the sheet\'s 350', g.w === 350 && g.note.includes('wk 1 on target') && !g.note.includes('sheet'), JSON.stringify(g));
+  g = await after({[sqk]: S(340, [5,5,5,5], [6,6,6.5,7])}, 2, 'A-paused-squat');
+  ok('two sets a point under RPE 7 -> 360, and says why', g.w === 360 && g.note.includes('went better than planned') && g.note.includes('sheet 350'), JSON.stringify(g));
+  g = await after({[sqk]: S(340, [5,5,5,5], 6)}, 2, 'A-paused-squat');
+  ok('every set at RPE 6 -> 365', g.w === 365, JSON.stringify(g));
+  g = await after({[sqk]: S(340, [5,5,5,5], 9)}, 2, 'A-paused-squat');
+  ok('every set at RPE 9 vs 7 -> down, capped at 5% (335)', g.w === 335 && g.note.includes('harder than planned'), JSON.stringify(g));
+  g = await after({[sqk]: S(340, [5,5,4,4], null)}, 2, 'A-paused-squat');
+  ok('missed reps with no RPE -> down (335)', g.w === 335 && g.note.includes('reps short in wk 1'), JSON.stringify(g));
+  g = await after({[sqk]: S(340, [5,5,5,5], null)}, 2, 'A-paused-squat');
+  ok('every rep done, no RPE -> on target', g.w === 350 && g.note.includes('on target'), JSON.stringify(g));
+  g = await after({[sqk]: S(340, [5,5,5,5], [null,null,null,6])}, 2, 'A-paused-squat');
+  ok('RPE on the last set only reads that set (it was 6: 365)', g.w === 365, JSON.stringify(g));
+  g = await after({[sqk]: {sets:[{w:null,r:5,p:6},{w:null,r:5,p:6},{w:null,r:5,p:6},{w:null,r:5,p:6}], n:4}}, 2, 'A-paused-squat');
+  ok('an old log with reps and RPE but no weight reads at the weight shown (340)', g.w === 365, JSON.stringify(g));
+  g = await after({'b1_1_B-hip-thrust': {sets:[{w:null,r:12,p:7},{w:null,r:12,p:7},{w:null,r:12,p:7}], n:3}}, 2, 'B-hip-thrust');
+  ok('... and for a planned accessory (425 -> 435)', g.w === 435, JSON.stringify(g));
+  g = await after({'b1_1_A-lateral-raise': {sets:[{w:null,r:20,p:8}], n:3}}, 2, 'A-lateral-raise');
+  ok('... but not where no weight was shown', g === null, JSON.stringify(g));
+  g = await after({[sqk]: S(3400, [5,5,5,5], 7)}, 2, 'A-paused-squat');
+  ok('a typo can move it at most 5% (370)', g.w === 370, JSON.stringify(g));
+  g = await after({[sqk]: S(340, [5,5,5,5], 6), 'b1_2_A-paused-squat': S(365, [5,5,5,5], 7.5)}, 3, 'A-paused-squat');
+  ok('wk 2 on target keeps wk 1\'s gain into wk 3 (375 vs sheet 365)', g.w === 375 && g.note.includes('wk 2 on target') && g.note.includes('sheet 365'), JSON.stringify(g));
+  g = await after({[sqk]: S(340, [5,5,5,5], 6)}, 2, 'D-paused-squat');
+  ok("Thursday's squat follows Thursday, not Monday", g.w === 315, JSON.stringify(g));
+  g = await after({'b1_4_A-paused-squat': S(380, [3,3,3,3], 9.5)}, 5, 'A-paused-squat-top-set');
+  ok('week 5 top set follows week 4 of the same lift (down)', g.w < 395 && g.note.includes('wk 4'), JSON.stringify(g));
+  g = await after({'b1_1_A-close-grip-bench': S(260, [5,5,5,4], [7,7.5,8.5,9.5])}, 2, 'A-close-grip-bench');
+  ok('close-grip bench a rep short at 9.5 -> same 260', g.w === 260, JSON.stringify(g));
+  const pu = 'b1_1_D-weighted-pull-up';
+  g = await after({[pu]: S(40, [5,5,5,4], [7,8,8.5,9.5])}, 2, 'D-weighted-pull-up');
+  ok('pull-ups a rep short -> hold at +40', g.w === 40 && g.note.includes('sheet +45'), JSON.stringify(g));
+  g = await after({[pu]: S(40, [5,5,5,5], 6)}, 2, 'D-weighted-pull-up');
+  ok('pull-ups a point under -> +50', g.w === 50, JSON.stringify(g));
+  g = await after({[pu]: S(45, [5,5,5,5], 7.5)}, 2, 'D-weighted-pull-up');
+  ok('pull-ups 5 over plan, on target -> stays 5 over (+50)', g.w === 50 && g.note.includes('on target'), JSON.stringify(g));
+  const ht = 'b1_1_B-hip-thrust', ez = 'b1_1_B-ez-bar-curl';
+  g = await after({[ht]: S(425, [12,12,12], [6.5,7,7])}, 2, 'B-hip-thrust');
+  ok('accessory: top of range at RPE 7 or less -> +10', g.w === 435, JSON.stringify(g));
+  g = await after({[ht]: S(425, [12,12,12], [8,9,10])}, 2, 'B-hip-thrust');
+  ok('accessory: top of range but RPE 10 -> same weight', g.w === 425 && g.note.includes('same weight'), JSON.stringify(g));
+  g = await after({[ht]: S(425, [12,12,12], [8,8.5,9])}, 2, 'B-hip-thrust');
+  ok('accessory: top of range on target -> +5', g.w === 430, JSON.stringify(g));
+  g = await after({[ez]: S(115, [9,7,7], [9,10,10])}, 2, 'B-ez-bar-curl');
+  ok('accessory: two sets under the range -> drop', g.w === 110 && g.note.includes('drop'), JSON.stringify(g));
+  g = await after({[ez]: S(115, [7,9,9], 9)}, 2, 'B-ez-bar-curl');
+  ok('accessory: first set under the range -> drop', g.w === 110, JSON.stringify(g));
+  g = await after({[ez]: S(115, [10,9,7], 9)}, 2, 'B-ez-bar-curl');
+  ok('accessory: one late set short -> same weight', g.w === 115, JSON.stringify(g));
+  await p.evaluate(() => { STATE.logs = {}; jumpTo('settings'); });
+  await p.evaluate(l => { STATE.logs = l; }, {[sqk]: S(340, [5,5,5,5], 6)});
+  await p.fill('input[data-b1e1rm="sq"]', '460');
+  ok('typing an e1RM in Settings restarts that lift this week', (await p.evaluate(() => [STATE.b1.e1rmFrom.sq, b1Suggest(2, b1Row(2, 'A-paused-squat')).w].join())) === '2,370');
+  await p.evaluate(() => jumpTo('settings'));
+  ok('Settings shows what the next sessions use', /Next: \d+ Day A wk 2/.test(await text(p, '#tab-settings .e1now')));
+  await p.context().close();
+
+  console.log('\nHypertrophy II rep ranges read RPE too');
+  p = await open('2026-12-21');
+  const h = (logs) => p.evaluate(l => { STATE.program = 'hyp2'; STATE.logs = l; const s = suggestionFor('quad', 3); return s && s.weights[0]; }, logs);
+  ok('maxed reps up to RPE 9 -> add weight', (await h({'2_quad_1': S(100, [10,10,10], [7,8,9])})) === 105);
+  ok('maxed reps but a set at RPE 10 -> same weight', (await h({'2_quad_1': S(100, [10,10,10], [8,9,10])})) === 100);
+  await p.context().close();
+
+  console.log('\nUsability');
+  p = await open('2026-12-14');
+  const sq1 = 'b1_1_A-paused-squat';
+  await fill(p, sq1, 0, 'r', 5);
+  ok('reps typed under a ghosted weight keep that weight', (await p.evaluate(k => STATE.logs[k].sets[0].w, sq1)) === 340
+     && (await p.inputValue(`input[data-logkey="${sq1}"][data-idx="0"][data-field="w"]`)) === '340');
+  await fill(p, sq1, 1, 'w', 345);
+  ok('the next empty weight ghosts the one above', (await p.getAttribute(`input[data-logkey="${sq1}"][data-idx="2"][data-field="w"]`, 'placeholder')) === '345');
+  await fill(p, sq1, 2, 'p', 7);
+  ok('and RPE typed there keeps 345', (await p.evaluate(k => STATE.logs[k].sets[2].w, sq1)) === 345);
+  await fill(p, 'b1_1_A-trunk-bodyweight', 0, 'r', 12);
+  ok('a bodyweight row gets no weight', (await p.evaluate(() => STATE.logs['b1_1_A-trunk-bodyweight'].sets[0].w)) === null);
+  const fonts = await p.locator('input, select').evaluateAll(es => es.map(e => parseFloat(getComputedStyle(e).fontSize)));
+  ok('every field is 16px or more (no iPhone zoom on tap)', fonts.every(f => f >= 16), Math.min(...fonts));
+  const fb = await p.locator('.fillbtn').first().boundingBox();
+  ok('Fill is a real button (34px tall)', fb && fb.height >= 34, fb && fb.height);
+  await p.evaluate(() => { STATE.logs['b1_1_A-row-your-a-day-row'] = {sets:[{w:170,r:12,p:6},{w:170,r:12,p:null},{w:170,r:12,p:8}], n:3}; b1SetWeek(2); });
+  ok("last week's line lists every set's RPE", (await text(p, '#tab-today .card:has([data-setswrap="b1_2_A-row-your-a-day-row"]) .lastwk .rpe')) === 'RPE 6, –, 8');
+  await p.evaluate(() => { STATE.logs['b1_4_A-paused-squat'] = {sets:[{w:380,r:3,p:8}], n:4}; b1SetWeek(5); });
+  ok("week 5's top set shows week 4's squat", (await text(p, '#tab-today .card:has([data-setswrap="b1_5_A-paused-squat-top-set"]) .lastwk')).toLowerCase().startsWith('wk 4 380'));
+  await p.evaluate(() => jumpTo('done'));
+  ok('the Done grid runs in lifting order with weekdays', (await p.locator('#tab-done .cgrid').first().locator('.chead').allTextContents()).join('|') === 'AMon|BTue|DThu|CFri');
+  ok('weeks with no runs show a dash, not the week number', (await p.locator('#tab-done .cgrid').nth(1).locator('button.cell').allTextContents()).join('') === '––––––');
+  await p.context().close();
+
   console.log('\nHolidays');
   for(const [date, want] of [
     ['2026-12-25', 'Christmas · move Day C to the weekend'],
