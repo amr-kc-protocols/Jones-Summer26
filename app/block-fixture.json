@@ -36,22 +36,28 @@
   ],
   "howToRunIt": [
    "Days: Mon A, Tue B, Thu D, Fri C (same slots as your app). Keep runs off Mon and Thu.",
+   "From week 2 the block is for muscle: main lifts run 4–8 reps and leave 1–3 reps in the tank; accessories run 8–10 reps at 1–2 reps from failure. Week 1 stays as you ran it.",
    "Loads are estimates. If the first work set lands 1+ RPE under target, add 5–10 lb (5 on presses) for the rest. If it lands 1+ over, drop about 5%.",
    "If a lift is off by 1+ RPE two sessions in a row, change its e1RM above instead; the rest of the block updates.",
    "Squats: 1-count pause, high bar. Deadlifts: beltless. Tuesday pulls pause 1–2 s just below the knee.",
-   "Accessories: 3 sets in the rep range at RPE 8–9. When every set hits the top of the range, add 5–10 lb the next week.",
-   "Rest 3–4 min on main lifts. Pair accessories (lateral raise + calves, triceps + curl) to keep sessions near an hour.",
-   "Week 6 is lighter. On heavy days, work up to one single at RPE 8; new e1RM ≈ that single ÷ 0.92. Use it for the next block.",
+   "Accessories: 3 sets in the rep range, at RPE 8–9 in weeks 2–3 and 9 in weeks 4–5. When every set hits the top of the range, add 5–10 lb the next week.",
+   "Hip thrusts on Tuesday and Friday put the glutes first. Keep the low back out of them: upper back on the bench, chin tucked, ribs down, and stop with the hips level rather than arching to finish.",
+   "Rest 2–3 min on main lifts and 1.5–2 min on accessories. Pair accessories (row + hamstring curl, lateral raise + calves, reverse fly + curl, triceps + curl) to keep sessions near an hour.",
+   "Week 6 is lighter: 2 sets of everything at RPE 6–7, with no singles. Block 2's starting maxes come from your logged sets.",
    "Christmas and New Year's Day fall on Fridays (weeks 2–3). Move C to the weekend rather than skip it; don't stack two days."
   ],
   "whyItsBuiltThisWay": [
-   "Main lifts drop to 3–5 reps. Heavier loads gave larger 1RM gains, with similar hypertrophy across loads when sets were hard. Schoenfeld 2017 meta-analysis",
-   "Lower reps should also sharpen your RPE calls. Lifters underpredicted reps to failure by about 1 on average, and were slightly more accurate in sets of 12 or fewer and near failure. Halperin 2022 meta-analysis",
-   "Accessories run at RPE 8–9 because growth tended to rise as sets got closer to failure, while strength depended on it much less. RIR was estimated after the fact, so certainty is moderate at best. Robinson 2024 meta-regressions",
-   "Your running stays on separate days. Across 43 studies, concurrent training did not blunt hypertrophy or max strength; explosive strength suffered, mostly with both in one session. Schumann 2022 meta-analysis",
-   "The lighter week 6 is for fatigue and re-testing. Evidence on planned deloads is thin, so it's a practical call more than an evidence-based one.",
+   "From week 2, main lifts move from 4–5 reps at RPE 6–7 to 4–8 reps at RPE 7–9. Growth was similar across loads when sets were hard, so the change is about how close sets get to failure, not the weight. Schoenfeld 2017 meta-analysis",
+   "Main lifts reach RPE 8–9 and accessories RPE 9 by week 5 because growth tended to rise as sets got closer to failure, while strength depended on it much less. RIR was estimated after the fact, so certainty is moderate at best. Robinson 2024 meta-regressions",
+   "Rate RPE honestly: lifters underpredicted reps to failure by about 1 on average, and were slightly more accurate in sets of 12 or fewer and near failure. Halperin 2022 meta-analysis",
+   "Hamstrings get a second curl day, Monday, in place of the bodyweight trunk work: about 9 hard sets a week, up from 6. Growth tends to rise with weekly sets, with diminishing returns. Schoenfeld 2017 dose-response meta-analysis",
+   "The curls are seated: in a 12-week trial, seated curls, which work the hamstrings at longer lengths, grew them more than lying curls. Maeo 2021",
+   "Hip thrusts twice a week put the glutes first with the upper back supported on a bench. In a 9-week trial in untrained adults, hip thrusts and squats grew the glutes about equally (squats also grew the quads), so the squats add to it. Plotkin 2023",
    "Back work is about 10 sets a week, since growth tends to rise with weekly sets (with diminishing returns). Triceps work is overhead: one 12-week trial found about 1.4× more triceps growth than with arms at the side. Maeo 2023",
-   "Lateral raises are optional and low-certainty: bench press barely works the side delts, but the evidence is mostly EMG plus one small 2025 trial."
+   "Your running stays on separate days. Across 43 studies, concurrent training did not blunt hypertrophy or max strength; explosive strength suffered, mostly with both in one session. Schumann 2022 meta-analysis",
+   "Week 6 is lighter. In one trial a one-week deload didn't cost muscle; the evidence on deloads is thin, so it's a practical call. Coleman 2024",
+   "Lateral raises are optional and low-certainty: bench press barely works the side delts, but the evidence is mostly EMG plus one small 2025 trial.",
+   "Reps top out at 8 on squat, bench and deadlift patterns and 10 everywhere else, the caps you set for Hypertrophy II."
   ]
  },
  "weeks": [
@@ -258,71 +264,71 @@
     {
      "day": "Mon A",
      "exercise": "Paused squat",
-     "setsReps": "4 × 5",
-     "load": "=ROUND('Setup'!$B$3*0.8/5,0)*5",
-     "rpe": "7–8",
-     "notes": ""
+     "setsReps": "4 × 8",
+     "load": "=ROUND('Setup'!$B$3*0.7/5,0)*5",
+     "rpe": "7",
+     "notes": "1-count pause, high bar. Now 8s for muscle; the app sets the load from your week 1"
     },
     {
      "day": "Mon A",
      "exercise": "Close-grip bench",
-     "setsReps": "4 × 5",
-     "load": "=ROUND('Setup'!$B$6*0.8/5,0)*5",
-     "rpe": "7–8",
-     "notes": ""
+     "setsReps": "4 × 6",
+     "load": "=ROUND('Setup'!$B$6*0.75/5,0)*5",
+     "rpe": "7",
+     "notes": "6s now"
     },
     {
      "day": "Mon A",
      "exercise": "Row (your A-day row)",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "Pair with the hamstring curl"
+    },
+    {
+     "day": "Mon A",
+     "exercise": "Seated hamstring curl",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": "New: replaces the bodyweight trunk work. Start from last Friday's curl"
     },
     {
      "day": "Mon A",
      "exercise": "Calf raise",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "Pause 1–2 s in the bottom stretch"
     },
     {
      "day": "Mon A",
      "exercise": "Lateral raise",
-     "setsReps": "3 × 12–20",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
-    },
-    {
-     "day": "Mon A",
-     "exercise": "Trunk (bodyweight)",
-     "setsReps": "3 × 10–15",
-     "load": "BW",
-     "rpe": "8–9",
-     "notes": ""
+     "notes": "Heavier now: 8–10 reps. Pair with calves"
     },
     {
      "day": "Tue B",
      "exercise": "Low incline bench (15°)",
-     "setsReps": "4 × 5",
-     "load": "=ROUND('Setup'!$B$7*0.8/5,0)*5",
-     "rpe": "7–8",
-     "notes": ""
+     "setsReps": "4 × 6",
+     "load": "=ROUND('Setup'!$B$7*0.75/5,0)*5",
+     "rpe": "7",
+     "notes": "6s now"
     },
     {
      "day": "Tue B",
      "exercise": "Paused deadlift (below knee)",
-     "setsReps": "3 × 4",
-     "load": "=ROUND('Setup'!$B$5*0.79/5,0)*5",
-     "rpe": "6–7",
-     "notes": ""
+     "setsReps": "3 × 5",
+     "load": "=ROUND('Setup'!$B$5*0.74/5,0)*5",
+     "rpe": "6",
+     "notes": "Pause 1–2 s below the knee. Kept at RPE 6–7 to spare the low back"
     },
     {
      "day": "Tue B",
      "exercise": "Lat pulldown (or chest-supported row)",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
      "notes": ""
@@ -330,23 +336,23 @@
     {
      "day": "Tue B",
      "exercise": "Hip thrust",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "Glutes first. Upper back on the bench, chin tucked, ribs down. Stop with the hips level and squeeze; don't arch the low back to finish. Pause 1 s at the top"
     },
     {
      "day": "Tue B",
      "exercise": "Pec deck reverse fly",
-     "setsReps": "3 × 10–15",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "Superset with the curl"
     },
     {
      "day": "Tue B",
      "exercise": "EZ-bar curl",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
      "notes": ""
@@ -354,8 +360,213 @@
     {
      "day": "Thu D",
      "exercise": "Weighted pull-up",
-     "setsReps": "4 × 5",
-     "load": "+45",
+     "setsReps": "4 × 8",
+     "load": "+20",
+     "rpe": "7–8",
+     "notes": "Added weight. 8s now, so lighter than week 1. Full hang at the bottom"
+    },
+    {
+     "day": "Thu D",
+     "exercise": "Paused squat",
+     "setsReps": "3 × 8",
+     "load": "=ROUND('Setup'!$B$3*0.7/5,0)*5",
+     "rpe": "7",
+     "notes": ""
+    },
+    {
+     "day": "Thu D",
+     "exercise": "Quad accessory (your D-day)",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": ""
+    },
+    {
+     "day": "Thu D",
+     "exercise": "Close-grip bench",
+     "setsReps": "3 × 8",
+     "load": "=ROUND('Setup'!$B$6*0.7/5,0)*5",
+     "rpe": "7",
+     "notes": ""
+    },
+    {
+     "day": "Thu D",
+     "exercise": "Calf raise",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": ""
+    },
+    {
+     "day": "Thu D",
+     "exercise": "Lateral raise",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": "Pair with calves"
+    },
+    {
+     "day": "Fri C",
+     "exercise": "Deadlift",
+     "setsReps": "3 × 5",
+     "load": "=ROUND('Setup'!$B$4*0.79/5,0)*5",
+     "rpe": "7–8",
+     "notes": "Beltless"
+    },
+    {
+     "day": "Fri C",
+     "exercise": "Low incline bench",
+     "setsReps": "3 × 8",
+     "load": "=ROUND('Setup'!$B$7*0.7/5,0)*5",
+     "rpe": "7",
+     "notes": ""
+    },
+    {
+     "day": "Fri C",
+     "exercise": "Hip thrust",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": "New: second glute day. Start from Tuesday's weight. Same setup: ribs down, no arch"
+    },
+    {
+     "day": "Fri C",
+     "exercise": "Seated hamstring curl",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": ""
+    },
+    {
+     "day": "Fri C",
+     "exercise": "Weighted trunk (your C-day)",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": ""
+    },
+    {
+     "day": "Fri C",
+     "exercise": "Overhead cable triceps extension",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": "Superset with the curl"
+    },
+    {
+     "day": "Fri C",
+     "exercise": "Curl (your C-day)",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": ""
+    }
+   ]
+  },
+  {
+   "sheet": "Wk 3 (Dec 28)",
+   "rows": [
+    {
+     "day": "Mon A",
+     "exercise": "Paused squat",
+     "setsReps": "4 × 8",
+     "load": "=ROUND('Setup'!$B$3*0.72/5,0)*5",
+     "rpe": "7–8",
+     "notes": ""
+    },
+    {
+     "day": "Mon A",
+     "exercise": "Close-grip bench",
+     "setsReps": "4 × 6",
+     "load": "=ROUND('Setup'!$B$6*0.77/5,0)*5",
+     "rpe": "7–8",
+     "notes": ""
+    },
+    {
+     "day": "Mon A",
+     "exercise": "Row (your A-day row)",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": ""
+    },
+    {
+     "day": "Mon A",
+     "exercise": "Seated hamstring curl",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": ""
+    },
+    {
+     "day": "Mon A",
+     "exercise": "Calf raise",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": ""
+    },
+    {
+     "day": "Mon A",
+     "exercise": "Lateral raise",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": ""
+    },
+    {
+     "day": "Tue B",
+     "exercise": "Low incline bench (15°)",
+     "setsReps": "4 × 6",
+     "load": "=ROUND('Setup'!$B$7*0.77/5,0)*5",
+     "rpe": "7–8",
+     "notes": ""
+    },
+    {
+     "day": "Tue B",
+     "exercise": "Paused deadlift (below knee)",
+     "setsReps": "3 × 5",
+     "load": "=ROUND('Setup'!$B$5*0.76/5,0)*5",
+     "rpe": "6–7",
+     "notes": ""
+    },
+    {
+     "day": "Tue B",
+     "exercise": "Lat pulldown (or chest-supported row)",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": ""
+    },
+    {
+     "day": "Tue B",
+     "exercise": "Hip thrust",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": ""
+    },
+    {
+     "day": "Tue B",
+     "exercise": "Pec deck reverse fly",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": ""
+    },
+    {
+     "day": "Tue B",
+     "exercise": "EZ-bar curl",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": ""
+    },
+    {
+     "day": "Thu D",
+     "exercise": "Weighted pull-up",
+     "setsReps": "4 × 8",
+     "load": "+25",
      "rpe": "8",
      "notes": ""
     },
@@ -370,7 +581,7 @@
     {
      "day": "Thu D",
      "exercise": "Quad accessory (your D-day)",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
      "notes": ""
@@ -386,7 +597,7 @@
     {
      "day": "Thu D",
      "exercise": "Calf raise",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
      "notes": ""
@@ -394,7 +605,7 @@
     {
      "day": "Thu D",
      "exercise": "Lateral raise",
-     "setsReps": "3 × 12–20",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
      "notes": ""
@@ -404,7 +615,7 @@
      "exercise": "Deadlift",
      "setsReps": "3 × 5",
      "load": "=ROUND('Setup'!$B$4*0.8/5,0)*5",
-     "rpe": "7–8",
+     "rpe": "8",
      "notes": ""
     },
     {
@@ -417,205 +628,16 @@
     },
     {
      "day": "Fri C",
-     "exercise": "Seated hamstring curl",
-     "setsReps": "3 × 8–12",
-     "load": "↑ if earned",
-     "rpe": "8–9",
-     "notes": ""
-    },
-    {
-     "day": "Fri C",
-     "exercise": "Weighted trunk (your C-day)",
-     "setsReps": "3 × 8–12",
-     "load": "↑ if earned",
-     "rpe": "8–9",
-     "notes": ""
-    },
-    {
-     "day": "Fri C",
-     "exercise": "Overhead cable triceps extension",
-     "setsReps": "3 × 8–12",
-     "load": "↑ if earned",
-     "rpe": "8–9",
-     "notes": ""
-    },
-    {
-     "day": "Fri C",
-     "exercise": "Curl (your C-day)",
-     "setsReps": "3 × 8–12",
-     "load": "↑ if earned",
-     "rpe": "8–9",
-     "notes": ""
-    }
-   ]
-  },
-  {
-   "sheet": "Wk 3 (Dec 28)",
-   "rows": [
-    {
-     "day": "Mon A",
-     "exercise": "Paused squat",
-     "setsReps": "4 × 4",
-     "load": "=ROUND('Setup'!$B$3*0.83/5,0)*5",
-     "rpe": "8",
-     "notes": ""
-    },
-    {
-     "day": "Mon A",
-     "exercise": "Close-grip bench",
-     "setsReps": "4 × 4",
-     "load": "=ROUND('Setup'!$B$6*0.83/5,0)*5",
-     "rpe": "8",
-     "notes": ""
-    },
-    {
-     "day": "Mon A",
-     "exercise": "Row (your A-day row)",
-     "setsReps": "3 × 8–12",
-     "load": "↑ if earned",
-     "rpe": "8–9",
-     "notes": ""
-    },
-    {
-     "day": "Mon A",
-     "exercise": "Calf raise",
-     "setsReps": "3 × 8–12",
-     "load": "↑ if earned",
-     "rpe": "8–9",
-     "notes": ""
-    },
-    {
-     "day": "Mon A",
-     "exercise": "Lateral raise",
-     "setsReps": "3 × 12–20",
-     "load": "↑ if earned",
-     "rpe": "8–9",
-     "notes": ""
-    },
-    {
-     "day": "Mon A",
-     "exercise": "Trunk (bodyweight)",
-     "setsReps": "3 × 10–15",
-     "load": "BW",
-     "rpe": "8–9",
-     "notes": ""
-    },
-    {
-     "day": "Tue B",
-     "exercise": "Low incline bench (15°)",
-     "setsReps": "4 × 4",
-     "load": "=ROUND('Setup'!$B$7*0.83/5,0)*5",
-     "rpe": "8",
-     "notes": ""
-    },
-    {
-     "day": "Tue B",
-     "exercise": "Paused deadlift (below knee)",
-     "setsReps": "3 × 3",
-     "load": "=ROUND('Setup'!$B$5*0.82/5,0)*5",
-     "rpe": "7",
-     "notes": ""
-    },
-    {
-     "day": "Tue B",
-     "exercise": "Lat pulldown (or chest-supported row)",
-     "setsReps": "3 × 8–12",
-     "load": "↑ if earned",
-     "rpe": "8–9",
-     "notes": ""
-    },
-    {
-     "day": "Tue B",
      "exercise": "Hip thrust",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
-    },
-    {
-     "day": "Tue B",
-     "exercise": "Pec deck reverse fly",
-     "setsReps": "3 × 10–15",
-     "load": "↑ if earned",
-     "rpe": "8–9",
-     "notes": ""
-    },
-    {
-     "day": "Tue B",
-     "exercise": "EZ-bar curl",
-     "setsReps": "3 × 8–12",
-     "load": "↑ if earned",
-     "rpe": "8–9",
-     "notes": ""
-    },
-    {
-     "day": "Thu D",
-     "exercise": "Weighted pull-up",
-     "setsReps": "4 × 4",
-     "load": "+50",
-     "rpe": "8",
-     "notes": ""
-    },
-    {
-     "day": "Thu D",
-     "exercise": "Paused squat",
-     "setsReps": "3 × 7",
-     "load": "=ROUND('Setup'!$B$3*0.74/5,0)*5",
-     "rpe": "7–8",
-     "notes": ""
-    },
-    {
-     "day": "Thu D",
-     "exercise": "Quad accessory (your D-day)",
-     "setsReps": "3 × 8–12",
-     "load": "↑ if earned",
-     "rpe": "8–9",
-     "notes": ""
-    },
-    {
-     "day": "Thu D",
-     "exercise": "Close-grip bench",
-     "setsReps": "3 × 7",
-     "load": "=ROUND('Setup'!$B$6*0.74/5,0)*5",
-     "rpe": "7–8",
-     "notes": ""
-    },
-    {
-     "day": "Thu D",
-     "exercise": "Calf raise",
-     "setsReps": "3 × 8–12",
-     "load": "↑ if earned",
-     "rpe": "8–9",
-     "notes": ""
-    },
-    {
-     "day": "Thu D",
-     "exercise": "Lateral raise",
-     "setsReps": "3 × 12–20",
-     "load": "↑ if earned",
-     "rpe": "8–9",
-     "notes": ""
-    },
-    {
-     "day": "Fri C",
-     "exercise": "Deadlift",
-     "setsReps": "3 × 4",
-     "load": "=ROUND('Setup'!$B$4*0.83/5,0)*5",
-     "rpe": "8",
-     "notes": ""
-    },
-    {
-     "day": "Fri C",
-     "exercise": "Low incline bench",
-     "setsReps": "3 × 7",
-     "load": "=ROUND('Setup'!$B$7*0.74/5,0)*5",
-     "rpe": "7–8",
      "notes": ""
     },
     {
      "day": "Fri C",
      "exercise": "Seated hamstring curl",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
      "notes": ""
@@ -623,7 +645,7 @@
     {
      "day": "Fri C",
      "exercise": "Weighted trunk (your C-day)",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
      "notes": ""
@@ -631,7 +653,7 @@
     {
      "day": "Fri C",
      "exercise": "Overhead cable triceps extension",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
      "notes": ""
@@ -639,7 +661,7 @@
     {
      "day": "Fri C",
      "exercise": "Curl (your C-day)",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
      "notes": ""
@@ -652,194 +674,202 @@
     {
      "day": "Mon A",
      "exercise": "Paused squat",
-     "setsReps": "4 × 3",
-     "load": "=ROUND('Setup'!$B$3*0.86/5,0)*5",
+     "setsReps": "4 × 7",
+     "load": "=ROUND('Setup'!$B$3*0.75/5,0)*5",
      "rpe": "8",
      "notes": ""
     },
     {
      "day": "Mon A",
      "exercise": "Close-grip bench",
-     "setsReps": "4 × 3",
-     "load": "=ROUND('Setup'!$B$6*0.86/5,0)*5",
+     "setsReps": "4 × 6",
+     "load": "=ROUND('Setup'!$B$6*0.78/5,0)*5",
      "rpe": "8",
      "notes": ""
     },
     {
      "day": "Mon A",
      "exercise": "Row (your A-day row)",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
+     "rpe": "9",
+     "notes": ""
+    },
+    {
+     "day": "Mon A",
+     "exercise": "Seated hamstring curl",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "9",
      "notes": ""
     },
     {
      "day": "Mon A",
      "exercise": "Calf raise",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
+     "rpe": "9",
      "notes": ""
     },
     {
      "day": "Mon A",
      "exercise": "Lateral raise",
-     "setsReps": "3 × 12–20",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
-     "notes": ""
-    },
-    {
-     "day": "Mon A",
-     "exercise": "Trunk (bodyweight)",
-     "setsReps": "3 × 10–15",
-     "load": "BW",
-     "rpe": "8–9",
-     "notes": ""
+     "rpe": "9",
+     "notes": "Last set can go to failure"
     },
     {
      "day": "Tue B",
      "exercise": "Low incline bench (15°)",
-     "setsReps": "4 × 3",
-     "load": "=ROUND('Setup'!$B$7*0.86/5,0)*5",
+     "setsReps": "4 × 6",
+     "load": "=ROUND('Setup'!$B$7*0.78/5,0)*5",
      "rpe": "8",
      "notes": ""
     },
     {
      "day": "Tue B",
      "exercise": "Paused deadlift (below knee)",
-     "setsReps": "3 × 3",
-     "load": "=ROUND('Setup'!$B$5*0.84/5,0)*5",
+     "setsReps": "3 × 5",
+     "load": "=ROUND('Setup'!$B$5*0.77/5,0)*5",
      "rpe": "7",
      "notes": ""
     },
     {
      "day": "Tue B",
      "exercise": "Lat pulldown (or chest-supported row)",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
+     "rpe": "9",
      "notes": ""
     },
     {
      "day": "Tue B",
      "exercise": "Hip thrust",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
+     "rpe": "9",
      "notes": ""
     },
     {
      "day": "Tue B",
      "exercise": "Pec deck reverse fly",
-     "setsReps": "3 × 10–15",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
+     "rpe": "9",
      "notes": ""
     },
     {
      "day": "Tue B",
      "exercise": "EZ-bar curl",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
-     "notes": ""
+     "rpe": "9",
+     "notes": "Last set can go to failure"
     },
     {
      "day": "Thu D",
      "exercise": "Weighted pull-up",
-     "setsReps": "4 × 4",
-     "load": "+55",
+     "setsReps": "4 × 7",
+     "load": "+30",
      "rpe": "8",
      "notes": ""
     },
     {
      "day": "Thu D",
      "exercise": "Paused squat",
-     "setsReps": "3 × 6",
-     "load": "=ROUND('Setup'!$B$3*0.76/5,0)*5",
-     "rpe": "7–8",
+     "setsReps": "3 × 8",
+     "load": "=ROUND('Setup'!$B$3*0.73/5,0)*5",
+     "rpe": "8",
      "notes": ""
     },
     {
      "day": "Thu D",
      "exercise": "Quad accessory (your D-day)",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
+     "rpe": "9",
      "notes": ""
     },
     {
      "day": "Thu D",
      "exercise": "Close-grip bench",
-     "setsReps": "3 × 6",
-     "load": "=ROUND('Setup'!$B$6*0.76/5,0)*5",
-     "rpe": "7–8",
+     "setsReps": "3 × 8",
+     "load": "=ROUND('Setup'!$B$6*0.73/5,0)*5",
+     "rpe": "8",
      "notes": ""
     },
     {
      "day": "Thu D",
      "exercise": "Calf raise",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
+     "rpe": "9",
      "notes": ""
     },
     {
      "day": "Thu D",
      "exercise": "Lateral raise",
-     "setsReps": "3 × 12–20",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
-     "notes": ""
+     "rpe": "9",
+     "notes": "Last set can go to failure"
     },
     {
      "day": "Fri C",
      "exercise": "Deadlift",
-     "setsReps": "3 × 3",
-     "load": "=ROUND('Setup'!$B$4*0.86/5,0)*5",
+     "setsReps": "3 × 4",
+     "load": "=ROUND('Setup'!$B$4*0.82/5,0)*5",
      "rpe": "8",
      "notes": ""
     },
     {
      "day": "Fri C",
      "exercise": "Low incline bench",
-     "setsReps": "3 × 6",
-     "load": "=ROUND('Setup'!$B$7*0.76/5,0)*5",
-     "rpe": "7–8",
+     "setsReps": "3 × 8",
+     "load": "=ROUND('Setup'!$B$7*0.73/5,0)*5",
+     "rpe": "8",
+     "notes": ""
+    },
+    {
+     "day": "Fri C",
+     "exercise": "Hip thrust",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "9",
      "notes": ""
     },
     {
      "day": "Fri C",
      "exercise": "Seated hamstring curl",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
+     "rpe": "9",
      "notes": ""
     },
     {
      "day": "Fri C",
      "exercise": "Weighted trunk (your C-day)",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
+     "rpe": "9",
      "notes": ""
     },
     {
      "day": "Fri C",
      "exercise": "Overhead cable triceps extension",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
-     "notes": ""
+     "rpe": "9",
+     "notes": "Last set can go to failure"
     },
     {
      "day": "Fri C",
      "exercise": "Curl (your C-day)",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
-     "notes": ""
+     "rpe": "9",
+     "notes": "Last set can go to failure"
     }
    ]
   },
@@ -848,226 +878,202 @@
    "rows": [
     {
      "day": "Mon A",
-     "exercise": "Paused squat: top set",
-     "setsReps": "1 × 2",
-     "load": "=ROUND('Setup'!$B$3*0.9/5,0)*5",
-     "rpe": "8–8.5",
-     "notes": "Then back-offs below"
-    },
-    {
-     "day": "Mon A",
-     "exercise": "Paused squat: back-offs",
-     "setsReps": "3 × 3",
-     "load": "=ROUND('Setup'!$B$3*0.84/5,0)*5",
-     "rpe": "7–8",
+     "exercise": "Paused squat",
+     "setsReps": "4 × 6",
+     "load": "=ROUND('Setup'!$B$3*0.79/5,0)*5",
+     "rpe": "8–9",
      "notes": ""
     },
     {
      "day": "Mon A",
-     "exercise": "Close-grip bench: top set",
-     "setsReps": "1 × 2",
-     "load": "=ROUND('Setup'!$B$6*0.9/5,0)*5",
-     "rpe": "8–8.5",
-     "notes": "Then back-offs below"
-    },
-    {
-     "day": "Mon A",
-     "exercise": "Close-grip bench: back-offs",
-     "setsReps": "3 × 3",
-     "load": "=ROUND('Setup'!$B$6*0.84/5,0)*5",
-     "rpe": "7–8",
+     "exercise": "Close-grip bench",
+     "setsReps": "4 × 5",
+     "load": "=ROUND('Setup'!$B$6*0.82/5,0)*5",
+     "rpe": "8–9",
      "notes": ""
     },
     {
      "day": "Mon A",
      "exercise": "Row (your A-day row)",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
+     "rpe": "9",
+     "notes": ""
+    },
+    {
+     "day": "Mon A",
+     "exercise": "Seated hamstring curl",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "9",
      "notes": ""
     },
     {
      "day": "Mon A",
      "exercise": "Calf raise",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
+     "rpe": "9",
      "notes": ""
     },
     {
      "day": "Mon A",
      "exercise": "Lateral raise",
-     "setsReps": "3 × 12–20",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
-     "notes": ""
-    },
-    {
-     "day": "Mon A",
-     "exercise": "Trunk (bodyweight)",
-     "setsReps": "3 × 10–15",
-     "load": "BW",
-     "rpe": "8–9",
+     "rpe": "9",
      "notes": ""
     },
     {
      "day": "Tue B",
-     "exercise": "Low incline bench (15°): top set",
-     "setsReps": "1 × 2",
-     "load": "=ROUND('Setup'!$B$7*0.9/5,0)*5",
-     "rpe": "8–8.5",
-     "notes": "Then back-offs below"
-    },
-    {
-     "day": "Tue B",
-     "exercise": "Low incline bench (15°): back-offs",
-     "setsReps": "3 × 3",
-     "load": "=ROUND('Setup'!$B$7*0.84/5,0)*5",
-     "rpe": "7–8",
+     "exercise": "Low incline bench (15°)",
+     "setsReps": "4 × 5",
+     "load": "=ROUND('Setup'!$B$7*0.82/5,0)*5",
+     "rpe": "8–9",
      "notes": ""
     },
     {
      "day": "Tue B",
      "exercise": "Paused deadlift (below knee)",
-     "setsReps": "3 × 2",
-     "load": "=ROUND('Setup'!$B$5*0.87/5,0)*5",
+     "setsReps": "3 × 4",
+     "load": "=ROUND('Setup'!$B$5*0.8/5,0)*5",
      "rpe": "7",
      "notes": ""
     },
     {
      "day": "Tue B",
      "exercise": "Lat pulldown (or chest-supported row)",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
+     "rpe": "9",
      "notes": ""
     },
     {
      "day": "Tue B",
      "exercise": "Hip thrust",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
+     "rpe": "9",
      "notes": ""
     },
     {
      "day": "Tue B",
      "exercise": "Pec deck reverse fly",
-     "setsReps": "3 × 10–15",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
+     "rpe": "9",
      "notes": ""
     },
     {
      "day": "Tue B",
      "exercise": "EZ-bar curl",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
+     "rpe": "9",
      "notes": ""
     },
     {
      "day": "Thu D",
      "exercise": "Weighted pull-up",
-     "setsReps": "4 × 3",
-     "load": "+60",
-     "rpe": "8",
+     "setsReps": "4 × 6",
+     "load": "+40",
+     "rpe": "8–9",
      "notes": ""
     },
     {
      "day": "Thu D",
      "exercise": "Paused squat",
-     "setsReps": "3 × 6",
-     "load": "=ROUND('Setup'!$B$3*0.78/5,0)*5",
-     "rpe": "8",
+     "setsReps": "3 × 7",
+     "load": "=ROUND('Setup'!$B$3*0.77/5,0)*5",
+     "rpe": "8–9",
      "notes": ""
     },
     {
      "day": "Thu D",
      "exercise": "Quad accessory (your D-day)",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
+     "rpe": "9",
      "notes": ""
     },
     {
      "day": "Thu D",
      "exercise": "Close-grip bench",
-     "setsReps": "3 × 6",
-     "load": "=ROUND('Setup'!$B$6*0.78/5,0)*5",
-     "rpe": "8",
+     "setsReps": "3 × 7",
+     "load": "=ROUND('Setup'!$B$6*0.77/5,0)*5",
+     "rpe": "8–9",
      "notes": ""
     },
     {
      "day": "Thu D",
      "exercise": "Calf raise",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
+     "rpe": "9",
      "notes": ""
     },
     {
      "day": "Thu D",
      "exercise": "Lateral raise",
-     "setsReps": "3 × 12–20",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
+     "rpe": "9",
      "notes": ""
     },
     {
      "day": "Fri C",
-     "exercise": "Deadlift: top set",
-     "setsReps": "1 × 2",
-     "load": "=ROUND('Setup'!$B$4*0.9/5,0)*5",
-     "rpe": "8–8.5",
-     "notes": "Then back-offs below"
-    },
-    {
-     "day": "Fri C",
-     "exercise": "Deadlift: back-offs",
-     "setsReps": "2 × 3",
+     "exercise": "Deadlift",
+     "setsReps": "3 × 4",
      "load": "=ROUND('Setup'!$B$4*0.84/5,0)*5",
-     "rpe": "7–8",
+     "rpe": "8–9",
      "notes": ""
     },
     {
      "day": "Fri C",
      "exercise": "Low incline bench",
-     "setsReps": "3 × 6",
-     "load": "=ROUND('Setup'!$B$7*0.78/5,0)*5",
-     "rpe": "8",
+     "setsReps": "3 × 7",
+     "load": "=ROUND('Setup'!$B$7*0.77/5,0)*5",
+     "rpe": "8–9",
+     "notes": ""
+    },
+    {
+     "day": "Fri C",
+     "exercise": "Hip thrust",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "9",
      "notes": ""
     },
     {
      "day": "Fri C",
      "exercise": "Seated hamstring curl",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
+     "rpe": "9",
      "notes": ""
     },
     {
      "day": "Fri C",
      "exercise": "Weighted trunk (your C-day)",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
+     "rpe": "9",
      "notes": ""
     },
     {
      "day": "Fri C",
      "exercise": "Overhead cable triceps extension",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
+     "rpe": "9",
      "notes": ""
     },
     {
      "day": "Fri C",
      "exercise": "Curl (your C-day)",
-     "setsReps": "3 × 8–12",
+     "setsReps": "3 × 8–10",
      "load": "↑ if earned",
-     "rpe": "8–9",
+     "rpe": "9",
      "notes": ""
     }
    ]
@@ -1077,134 +1083,6 @@
    "rows": [
     {
      "day": "Mon A",
-     "exercise": "Paused squat: single",
-     "setsReps": "Work up to 1",
-     "load": "=ROUND('Setup'!$B$3*0.92/5,0)*5",
-     "rpe": "8",
-     "notes": "Estimated load: go by RPE. Write the single down"
-    },
-    {
-     "day": "Mon A",
-     "exercise": "Paused squat: back-offs",
-     "setsReps": "2 × 3",
-     "load": "=ROUND('Setup'!$B$3*0.77/5,0)*5",
-     "rpe": "6",
-     "notes": ""
-    },
-    {
-     "day": "Mon A",
-     "exercise": "Close-grip bench: single",
-     "setsReps": "Work up to 1",
-     "load": "=ROUND('Setup'!$B$6*0.92/5,0)*5",
-     "rpe": "8",
-     "notes": "Estimated load: go by RPE. Write the single down"
-    },
-    {
-     "day": "Mon A",
-     "exercise": "Close-grip bench: back-offs",
-     "setsReps": "2 × 3",
-     "load": "=ROUND('Setup'!$B$6*0.77/5,0)*5",
-     "rpe": "6",
-     "notes": ""
-    },
-    {
-     "day": "Mon A",
-     "exercise": "Row (your A-day row)",
-     "setsReps": "2 × 8–12",
-     "load": "Wk 5 load",
-     "rpe": "7",
-     "notes": ""
-    },
-    {
-     "day": "Mon A",
-     "exercise": "Calf raise",
-     "setsReps": "2 × 8–12",
-     "load": "Wk 5 load",
-     "rpe": "7",
-     "notes": ""
-    },
-    {
-     "day": "Mon A",
-     "exercise": "Lateral raise",
-     "setsReps": "2 × 12–20",
-     "load": "Wk 5 load",
-     "rpe": "7",
-     "notes": ""
-    },
-    {
-     "day": "Mon A",
-     "exercise": "Trunk (bodyweight)",
-     "setsReps": "2 × 10–15",
-     "load": "BW",
-     "rpe": "7",
-     "notes": ""
-    },
-    {
-     "day": "Tue B",
-     "exercise": "Low incline bench (15°): single",
-     "setsReps": "Work up to 1",
-     "load": "=ROUND('Setup'!$B$7*0.92/5,0)*5",
-     "rpe": "8",
-     "notes": "Estimated load: go by RPE. Write the single down"
-    },
-    {
-     "day": "Tue B",
-     "exercise": "Low incline bench (15°): back-offs",
-     "setsReps": "2 × 3",
-     "load": "=ROUND('Setup'!$B$7*0.77/5,0)*5",
-     "rpe": "6",
-     "notes": ""
-    },
-    {
-     "day": "Tue B",
-     "exercise": "Paused deadlift (below knee)",
-     "setsReps": "2 × 3",
-     "load": "=ROUND('Setup'!$B$5*0.72/5,0)*5",
-     "rpe": "6",
-     "notes": ""
-    },
-    {
-     "day": "Tue B",
-     "exercise": "Lat pulldown (or chest-supported row)",
-     "setsReps": "2 × 8–12",
-     "load": "Wk 5 load",
-     "rpe": "7",
-     "notes": ""
-    },
-    {
-     "day": "Tue B",
-     "exercise": "Hip thrust",
-     "setsReps": "2 × 8–12",
-     "load": "Wk 5 load",
-     "rpe": "7",
-     "notes": ""
-    },
-    {
-     "day": "Tue B",
-     "exercise": "Pec deck reverse fly",
-     "setsReps": "2 × 10–15",
-     "load": "Wk 5 load",
-     "rpe": "7",
-     "notes": ""
-    },
-    {
-     "day": "Tue B",
-     "exercise": "EZ-bar curl",
-     "setsReps": "2 × 8–12",
-     "load": "Wk 5 load",
-     "rpe": "7",
-     "notes": ""
-    },
-    {
-     "day": "Thu D",
-     "exercise": "Weighted pull-up",
-     "setsReps": "2 × 5",
-     "load": "+40",
-     "rpe": "6–7",
-     "notes": ""
-    },
-    {
-     "day": "Thu D",
      "exercise": "Paused squat",
      "setsReps": "2 × 6",
      "load": "=ROUND('Setup'!$B$3*0.7/5,0)*5",
@@ -1212,9 +1090,113 @@
      "notes": ""
     },
     {
+     "day": "Mon A",
+     "exercise": "Close-grip bench",
+     "setsReps": "2 × 5",
+     "load": "=ROUND('Setup'!$B$6*0.72/5,0)*5",
+     "rpe": "6",
+     "notes": ""
+    },
+    {
+     "day": "Mon A",
+     "exercise": "Row (your A-day row)",
+     "setsReps": "2 × 8–10",
+     "load": "Wk 5 load",
+     "rpe": "7",
+     "notes": ""
+    },
+    {
+     "day": "Mon A",
+     "exercise": "Seated hamstring curl",
+     "setsReps": "2 × 8–10",
+     "load": "Wk 5 load",
+     "rpe": "7",
+     "notes": ""
+    },
+    {
+     "day": "Mon A",
+     "exercise": "Calf raise",
+     "setsReps": "2 × 8–10",
+     "load": "Wk 5 load",
+     "rpe": "7",
+     "notes": ""
+    },
+    {
+     "day": "Mon A",
+     "exercise": "Lateral raise",
+     "setsReps": "2 × 8–10",
+     "load": "Wk 5 load",
+     "rpe": "7",
+     "notes": ""
+    },
+    {
+     "day": "Tue B",
+     "exercise": "Low incline bench (15°)",
+     "setsReps": "2 × 5",
+     "load": "=ROUND('Setup'!$B$7*0.72/5,0)*5",
+     "rpe": "6",
+     "notes": ""
+    },
+    {
+     "day": "Tue B",
+     "exercise": "Paused deadlift (below knee)",
+     "setsReps": "2 × 4",
+     "load": "=ROUND('Setup'!$B$5*0.72/5,0)*5",
+     "rpe": "6",
+     "notes": ""
+    },
+    {
+     "day": "Tue B",
+     "exercise": "Lat pulldown (or chest-supported row)",
+     "setsReps": "2 × 8–10",
+     "load": "Wk 5 load",
+     "rpe": "7",
+     "notes": ""
+    },
+    {
+     "day": "Tue B",
+     "exercise": "Hip thrust",
+     "setsReps": "2 × 8–10",
+     "load": "Wk 5 load",
+     "rpe": "7",
+     "notes": ""
+    },
+    {
+     "day": "Tue B",
+     "exercise": "Pec deck reverse fly",
+     "setsReps": "2 × 8–10",
+     "load": "Wk 5 load",
+     "rpe": "7",
+     "notes": ""
+    },
+    {
+     "day": "Tue B",
+     "exercise": "EZ-bar curl",
+     "setsReps": "2 × 8–10",
+     "load": "Wk 5 load",
+     "rpe": "7",
+     "notes": ""
+    },
+    {
+     "day": "Thu D",
+     "exercise": "Weighted pull-up",
+     "setsReps": "2 × 6",
+     "load": "+20",
+     "rpe": "6–7",
+     "notes": ""
+    },
+    {
+     "day": "Thu D",
+     "exercise": "Paused squat",
+     "setsReps": "2 × 8",
+     "load": "=ROUND('Setup'!$B$3*0.65/5,0)*5",
+     "rpe": "6",
+     "notes": ""
+    },
+    {
      "day": "Thu D",
      "exercise": "Quad accessory (your D-day)",
-     "setsReps": "2 × 8–12",
+     "setsReps": "2 × 8–10",
      "load": "Wk 5 load",
      "rpe": "7",
      "notes": ""
@@ -1222,15 +1204,15 @@
     {
      "day": "Thu D",
      "exercise": "Close-grip bench",
-     "setsReps": "2 × 6",
-     "load": "=ROUND('Setup'!$B$6*0.7/5,0)*5",
+     "setsReps": "2 × 8",
+     "load": "=ROUND('Setup'!$B$6*0.65/5,0)*5",
      "rpe": "6",
      "notes": ""
     },
     {
      "day": "Thu D",
      "exercise": "Calf raise",
-     "setsReps": "2 × 8–12",
+     "setsReps": "2 × 8–10",
      "load": "Wk 5 load",
      "rpe": "7",
      "notes": ""
@@ -1238,39 +1220,39 @@
     {
      "day": "Thu D",
      "exercise": "Lateral raise",
-     "setsReps": "2 × 12–20",
+     "setsReps": "2 × 8–10",
      "load": "Wk 5 load",
      "rpe": "7",
      "notes": ""
     },
     {
      "day": "Fri C",
-     "exercise": "Deadlift: single",
-     "setsReps": "Work up to 1",
-     "load": "=ROUND('Setup'!$B$4*0.92/5,0)*5",
-     "rpe": "8",
-     "notes": "Estimated load: go by RPE. Write the single down"
-    },
-    {
-     "day": "Fri C",
-     "exercise": "Deadlift: back-offs",
-     "setsReps": "1 × 3",
-     "load": "=ROUND('Setup'!$B$4*0.77/5,0)*5",
+     "exercise": "Deadlift",
+     "setsReps": "2 × 4",
+     "load": "=ROUND('Setup'!$B$4*0.75/5,0)*5",
      "rpe": "6",
      "notes": ""
     },
     {
      "day": "Fri C",
      "exercise": "Low incline bench",
-     "setsReps": "2 × 6",
-     "load": "=ROUND('Setup'!$B$7*0.7/5,0)*5",
+     "setsReps": "2 × 8",
+     "load": "=ROUND('Setup'!$B$7*0.65/5,0)*5",
      "rpe": "6",
      "notes": ""
     },
     {
      "day": "Fri C",
+     "exercise": "Hip thrust",
+     "setsReps": "2 × 8–10",
+     "load": "Wk 5 load",
+     "rpe": "7",
+     "notes": ""
+    },
+    {
+     "day": "Fri C",
      "exercise": "Seated hamstring curl",
-     "setsReps": "2 × 8–12",
+     "setsReps": "2 × 8–10",
      "load": "Wk 5 load",
      "rpe": "7",
      "notes": ""
@@ -1278,7 +1260,7 @@
     {
      "day": "Fri C",
      "exercise": "Weighted trunk (your C-day)",
-     "setsReps": "2 × 8–12",
+     "setsReps": "2 × 8–10",
      "load": "Wk 5 load",
      "rpe": "7",
      "notes": ""
@@ -1286,7 +1268,7 @@
     {
      "day": "Fri C",
      "exercise": "Overhead cable triceps extension",
-     "setsReps": "2 × 8–12",
+     "setsReps": "2 × 8–10",
      "load": "Wk 5 load",
      "rpe": "7",
      "notes": ""
@@ -1294,7 +1276,7 @@
     {
      "day": "Fri C",
      "exercise": "Curl (your C-day)",
-     "setsReps": "2 × 8–12",
+     "setsReps": "2 × 8–10",
      "load": "Wk 5 load",
      "rpe": "7",
      "notes": ""
