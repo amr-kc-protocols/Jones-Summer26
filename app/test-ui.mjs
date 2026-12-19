@@ -298,6 +298,9 @@ function ok(name, cond, detail){
   ok("block 2's hip thrusts start from block 1's (none logged: 425 planned at 8–12 -> 425)", (await b2s(1, 'B-hip-thrust')).w === 425 && (await b2s(1, 'C-hip-thrust')).w === 425);
   ok('lat pulldown finds "Lat pulldown (or chest-supported row)" (160 -> 175)', (await b2s(1, 'B-lat-pulldown')).w === 175);
   ok('RDL is "Set this wk": no load', (await b2s(1, 'B-romanian-deadlift')) === null);
+  g = await p.evaluate(() => ({ids: BK().weeks.map(w => w.filter(r => r.d === 'D').map(r => r.ex).join('|')), focus: BLOCK_META.b2.days.D.focus}));
+  ok('Thursday has no machine squat: a Bulgarian split squat every week, 6–8 per leg', g.ids.every(x => x.includes('Bulgarian split squat') && !/hack|leg press/i.test(x)) && g.focus === 'Pull-ups + split squat', JSON.stringify(g));
+  ok('the split squat is "Set this wk": no load', (await b2s(1, 'D-bulgarian-split-squat')) === null);
   ok("the row's card shows block 1's sets", (await text(p, '#tab-today .card:has([data-setswrap="b2_1_A-row-your-a-day-row"]) .lastwk')).toLowerCase().startsWith('blk 1 · wk 5 175 × 12, 12, 11'));
   await p.locator(`button[onclick="b1Fill(1,'A-row-your-a-day-row')"]`).click();
   for(let i = 0; i < 3; i++) await fill(p, 'b2_1_A-row-your-a-day-row', i, 'r', 10);

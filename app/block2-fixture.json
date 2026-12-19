@@ -37,12 +37,12 @@
    "Lower every rep under control through the full range, and get a full stretch on curls, raises, pulldowns and calf raises.",
    "Rest 2–3 min on main lifts and 1.5–2 min on accessories. Pair accessories that don't compete (row + hamstring curl, lateral raise + calves, reverse fly + curl, triceps + curl) to keep sessions near an hour.",
    "Hip thrusts on Tuesday and Friday put the glutes first. Keep the low back out of them: upper back on the bench, chin tucked, ribs down, and stop with the hips level rather than arching to finish.",
-   "Weeks 3–5 add a set to lateral raises, calf raises, leg extensions, hack squats and Friday's hip thrust, and take accessories to RPE 9. Week 6 is lighter: 2 sets of everything at RPE 6–7."
+   "Weeks 3–5 add a set to lateral raises, calf raises, leg extensions, split squats and Friday's hip thrust, and take accessories to RPE 9. Week 6 is lighter: 2 sets of everything at RPE 6–7."
   ],
   "whyItsBuiltThisWay": [
    "Main lifts move to 4–8 reps and accessories to 6–10. Across studies, growth was similar with light, moderate and heavy loads when sets were hard; heavy loads mainly added strength. Lopez 2021 network meta-analysis",
    "Most muscles get 10–14 hard sets a week, and hamstrings get two curl days plus RDLs. Growth tends to rise with weekly sets, with diminishing returns. Schoenfeld 2017 dose-response meta-analysis",
-   "Hip thrusts twice a week put the glutes first with the upper back supported on a bench. In a 9-week trial in untrained adults, hip thrusts and squats grew the glutes about equally (squats also grew the quads), so the squats and hack squats add to it. Plotkin 2023",
+   "Hip thrusts twice a week put the glutes first with the upper back supported on a bench. In a 9-week trial in untrained adults, hip thrusts and squats grew the glutes about equally (squats also grew the quads), so the squats and split squats add to it. Plotkin 2023",
    "Accessories go to RPE 9 in weeks 3–5. Growth tended to rise as sets got closer to failure, but going all the way to failure added little when sets were otherwise equal. Robinson 2024 and Refalo 2023 meta-analyses",
    "Hamstring curls are seated: in a 12-week trial, seated curls, which work the hamstrings at longer lengths, grew them more than lying curls. Maeo 2021",
    "Each muscle is trained twice a week. With weekly sets equal, training a muscle more often made little difference to growth; two days keeps each session to a workable number of sets. Schoenfeld 2019 meta-analysis",
@@ -169,11 +169,11 @@
     },
     {
      "day": "Thu D",
-     "exercise": "Hack squat (or leg press)",
+     "exercise": "Bulgarian split squat",
      "setsReps": "3 × 6–8",
      "load": "Set this wk",
      "rpe": "8–9",
-     "notes": "Deep and controlled. Pick a weight that lands in the range at RPE 8–9"
+     "notes": "Dumbbells at your sides, rear foot on a bench. Let the front knee travel forward and go deep. Reps are per leg; log one dumbbell's weight. Pick a weight that lands in the range at RPE 8–9"
     },
     {
      "day": "Thu D",
@@ -382,7 +382,7 @@
     },
     {
      "day": "Thu D",
-     "exercise": "Hack squat (or leg press)",
+     "exercise": "Bulgarian split squat",
      "setsReps": "3 × 6–8",
      "load": "↑ if earned",
      "rpe": "8–9",
@@ -595,7 +595,7 @@
     },
     {
      "day": "Thu D",
-     "exercise": "Hack squat (or leg press)",
+     "exercise": "Bulgarian split squat",
      "setsReps": "4 × 6–8",
      "load": "↑ if earned",
      "rpe": "8–9",
@@ -808,7 +808,7 @@
     },
     {
      "day": "Thu D",
-     "exercise": "Hack squat (or leg press)",
+     "exercise": "Bulgarian split squat",
      "setsReps": "4 × 6–8",
      "load": "↑ if earned",
      "rpe": "8–9",
@@ -1021,7 +1021,7 @@
     },
     {
      "day": "Thu D",
-     "exercise": "Hack squat (or leg press)",
+     "exercise": "Bulgarian split squat",
      "setsReps": "4 × 6–8",
      "load": "↑ if earned",
      "rpe": "8–9",
@@ -1234,7 +1234,7 @@
     },
     {
      "day": "Thu D",
-     "exercise": "Hack squat (or leg press)",
+     "exercise": "Bulgarian split squat",
      "setsReps": "2 × 6–8",
      "load": "Wk 5 load",
      "rpe": "6",
