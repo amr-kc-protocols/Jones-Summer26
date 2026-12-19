@@ -1,9 +1,10 @@
 # Hypertrophy II — Full Body
 
-An installable PWA training log that holds two programs. Settings → Program switches between them, and each keeps its own logs, schedule, week, runs and completion ticks.
+An installable PWA training log that holds three programs. Settings → Program switches between them, and each keeps its own logs, schedule, week, runs and completion ticks.
 
 - **Hypertrophy II (10 weeks).** Barbell Medicine's Hypertrophy II, reorganized into a 4-day full-body A/B/C/D rotation.
 - **Dec–Jan Block (6 weeks, Dec 14 – Jan 22).** From the "Training block Dec 14 – Jan 22" spreadsheet. It's the default program.
+- **Jan–Mar Block (6 weeks, Jan 25 – Mar 5).** From the "Training block Jan 25 – Mar 5" spreadsheet: the hypertrophy block that follows it. The app moves on to it by itself on its first day (see below).
 
 ## The Dec–Jan block
 
@@ -22,6 +23,15 @@ The block runs on Mon A, Tue B, Thu D and Fri C, and both the days and which ses
 
 Logs from before the block load unchanged. Block logs are stored under `b1_`-prefixed keys beside them.
 
+## The Jan–Mar block
+
+Block 2 is built for muscle rather than strength: main lifts at 4–8 reps and RPE 7–9, accessories at 8–10 reps (6–8 on the RDL and hack squat) at RPE 8–9, rising to 9 in weeks 3–5, which also add a set to lateral raises, calf raises, leg extensions and hack squats. Week 6 is lighter. Reps top out at 8 on squat, bench and deadlift patterns and 10 everywhere else. It uses the same days, and everything in the Dec–Jan section above (progression from reps and RPE, Fill, ghosted weights, the first-set hint) works the same way.
+
+- **It starts the Monday after block 1's week 6** (Jan 25), and moves with block 1's start date until it has one of its own. On that day the app switches to it once and says so, with Undo; Settings → Program goes back at any time, and the app doesn't switch again. Before then, block 1's "All 6 weeks complete" line links to it. The first time it opens, it takes block 1's lifting days.
+- **Main-lift maxes start where block 1 left them:** a lift's week 6 single on the RPE chart (÷ 0.922 at RPE 8), else the max its logged sessions ended on, averaged over its days, else a number typed for it in block 1, else the sheet. Settings says which, and week 1's cards say "e1RM from block 1". Typing a number overrides it, for block 2 only.
+- **"Last block"** rows start from block 1's last logged week of the same exercise (the same day first; week 6 only if nothing else was logged). "Your quad pick" follows block 1's D-day quad slot, and the lat pulldown block 1's "Lat pulldown (or chest-supported row)". The sets at the working weight become reps to failure (reps + 10 − RPE), and Epley's formula moves the weight to block 2's 8–10 reps at RPE 8–9: 175 × 12, 12, 11 at RPE 8–9 becomes 185, and 30 × 20 at RPE 9 becomes 35. Past 10 reps that's only an estimate, so the change is held to −20%/+30%; the double progression corrects it from week 2. The card shows block 1's sets ("blk 1 · wk 5"). With nothing logged, block 1's planned weight is moved the same way, and a row block 1 never gave a weight asks you to pick one.
+- **Block 2 logs** are stored under `b2_` keys, and its runs and Done ticks are its own.
+
 ## Tests
 
 ```sh
@@ -29,6 +39,6 @@ node app/test.mjs      # no dependencies
 node app/test-ui.mjs   # needs Playwright and its Chromium
 ```
 
-`test.mjs` checks the block baked into `index.html` against `block-fixture.json`, which holds every cell of the spreadsheet as it states it, load formulas included. It evaluates each formula as Excel would and compares the result with the app's load. It also checks the sets × reps, RPE, notes and set count of all 152 rows, the five maxes, and the Setup sheet's text.
+`test.mjs` checks each block baked into `index.html` against its spreadsheet: `block-fixture.json` and `block2-fixture.json` hold every cell of the two sheets as they state them, load formulas included. It evaluates each formula as Excel would and compares the result with the app's load. It also checks the sets × reps, RPE, notes and set count of every row (152 and 144), the maxes, the Setup sheets' text, and block 2's rep caps.
 
-`test-ui.mjs` drives the page in headless Chromium on fixed dates. It covers loads, Fill, the first-set hint, progression from reps and RPE (main lifts, pull-ups, accessories and Hypertrophy II rep ranges, including the 5% cap and a max typed in Settings), weights kept from the ghosted cell, 16 px fields, last week's sets, the day counter, holiday moves, week 6 maxes, the Done tab, and a Hypertrophy II save from before the block.
+`test-ui.mjs` drives the page in headless Chromium on fixed dates. It covers loads, Fill, the first-set hint, progression from reps and RPE (main lifts, pull-ups, accessories and Hypertrophy II rep ranges, including the 5% cap and a max typed in Settings), weights kept from the ghosted cell, 16 px fields, last week's sets, the day counter, holiday moves, week 6 maxes, the Done tab, and a Hypertrophy II save from before the block. For block 2 it covers the switch on Jan 25 and Undo, maxes from block 1's singles, "Last block" weights moved to the new rep range (by exercise, slot and block 1's name), separate logs and Done ticks, week 2 progression, Settings, a fresh install, nothing logged in block 1, and a later block 1 start date pushing block 2 back.
