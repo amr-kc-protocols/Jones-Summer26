@@ -86,13 +86,16 @@ for (const [v, fixture] of [['B1', 'block-fixture.json'], ['B2', 'block2-fixture
   });
 }
 
-/* ── block 2's rep caps: 8 on squat, bench and deadlift patterns, 10 elsewhere ─────── */
+/* ── rep caps: 8 on squat, bench and deadlift patterns, 10 elsewhere. Block 1
+      from week 2 (week 1 was run as first written), all of block 2. ─────── */
 {
-  const B2 = JSON.parse(html.match(/^const B2 = (\{.*\});$/m)[1]);
   const big = /squat|bench|deadlift/i;
-  B2.weeks.flat().forEach(r => {
-    check(`B2 ${r.d} ${r.ex}: top of the rep range within its cap`, r.hi <= (big.test(r.ex) ? 8 : 10), true);
-  });
+  for (const [v, from] of [['B1', 1], ['B2', 0]]) {
+    const B = JSON.parse(html.match(new RegExp(`^const ${v} = (\\{.*\\});$`, 'm'))[1]);
+    B.weeks.slice(from).forEach((rows, i) => rows.forEach(r => {
+      check(`${v} wk ${from + i + 1} ${r.d} ${r.ex}: top of the rep range within its cap`, r.hi <= (big.test(r.ex) ? 8 : 10), true);
+    }));
+  }
 }
 
 console.log(results.join('\n'));

@@ -7,40 +7,42 @@
     "cell": "B3",
     "lift": "Paused squat (1-count, high bar)",
     "e1rm": 440,
-    "basedOn": "Block 1's starting value. Use block 1's week 6 single ÷ 0.92 (the app does this from your log)"
+    "basedOn": "Block 1's starting value. The app starts each lift where your block 1 sessions left it"
    },
    {
     "cell": "B4",
     "lift": "Deadlift (conventional, beltless)",
     "e1rm": 500,
-    "basedOn": "Block 1's starting value. Use block 1's week 6 single ÷ 0.92 (the app does this from your log)"
+    "basedOn": "Block 1's starting value. The app starts each lift where your block 1 sessions left it"
    },
    {
     "cell": "B5",
     "lift": "Close-grip bench",
     "e1rm": 335,
-    "basedOn": "Block 1's starting value. Use block 1's week 6 single ÷ 0.92 (the app does this from your log)"
+    "basedOn": "Block 1's starting value. The app starts each lift where your block 1 sessions left it"
    },
    {
     "cell": "B6",
     "lift": "Low incline bench",
     "e1rm": 300,
-    "basedOn": "Block 1's starting value. Use block 1's week 6 single ÷ 0.92 (the app does this from your log)"
+    "basedOn": "Block 1's starting value. The app starts each lift where your block 1 sessions left it"
    }
   ],
   "howToRunIt": [
    "Days: Mon A, Tue B, Thu D, Fri C, as in block 1. Keep runs off Mon and Thu.",
    "This block is for muscle. Main lifts run 4–8 reps and leave 1–3 reps in the tank; accessories run 6–10 reps at 1–2 reps from failure.",
-   "Main-lift loads are a % of the e1RMs above. The app starts them from block 1's week 6 and moves them with your logged RPE, at most 5% a week.",
+   "Main-lift loads are a % of the e1RMs above. The app starts them where your block 1 sessions left each lift and moves them with your logged RPE, at most 5% a week.",
    "Accessories: when every set hits the top of the range, add 5–10 lb the next week.",
    "\"Last block\" means start from the weight you finished block 1 on. \"Set this wk\" means pick a weight that lands in the range at the target RPE.",
    "Lower every rep under control through the full range, and get a full stretch on curls, raises, pulldowns and calf raises.",
    "Rest 2–3 min on main lifts and 1.5–2 min on accessories. Pair accessories that don't compete (row + hamstring curl, lateral raise + calves, reverse fly + curl, triceps + curl) to keep sessions near an hour.",
-   "Weeks 3–5 add a set to lateral raises, calf raises, leg extensions and hack squats, and take accessories to RPE 9. Week 6 is lighter: 2 sets of everything at RPE 6–7."
+   "Hip thrusts on Tuesday and Friday put the glutes first. Keep the low back out of them: upper back on the bench, chin tucked, ribs down, and stop with the hips level rather than arching to finish.",
+   "Weeks 3–5 add a set to lateral raises, calf raises, leg extensions, split squats and Friday's hip thrust, and take accessories to RPE 9. Week 6 is lighter: 2 sets of everything at RPE 6–7."
   ],
   "whyItsBuiltThisWay": [
    "Main lifts move to 4–8 reps and accessories to 6–10. Across studies, growth was similar with light, moderate and heavy loads when sets were hard; heavy loads mainly added strength. Lopez 2021 network meta-analysis",
-   "Most muscles get 10–14 hard sets a week, and hamstrings get two curl days plus RDLs, up from one curl day. Growth tends to rise with weekly sets, with diminishing returns. Schoenfeld 2017 dose-response meta-analysis",
+   "Most muscles get 10–14 hard sets a week, and hamstrings get two curl days plus RDLs. Growth tends to rise with weekly sets, with diminishing returns. Schoenfeld 2017 dose-response meta-analysis",
+   "Hip thrusts twice a week put the glutes first with the upper back supported on a bench. In a 9-week trial in untrained adults, hip thrusts and squats grew the glutes about equally (squats also grew the quads), so the squats and split squats add to it. Plotkin 2023",
    "Accessories go to RPE 9 in weeks 3–5. Growth tended to rise as sets got closer to failure, but going all the way to failure added little when sets were otherwise equal. Robinson 2024 and Refalo 2023 meta-analyses",
    "Hamstring curls are seated: in a 12-week trial, seated curls, which work the hamstrings at longer lengths, grew them more than lying curls. Maeo 2021",
    "Each muscle is trained twice a week. With weekly sets equal, training a muscle more often made little difference to growth; two days keeps each session to a workable number of sets. Schoenfeld 2019 meta-analysis",
@@ -127,6 +129,14 @@
     },
     {
      "day": "Tue B",
+     "exercise": "Hip thrust",
+     "setsReps": "3 × 8–10",
+     "load": "Last block",
+     "rpe": "8–9",
+     "notes": "Glutes first. Upper back on the bench, chin tucked, ribs down. Stop with the hips level and squeeze; don't arch the low back to finish. Pause 1 s at the top"
+    },
+    {
+     "day": "Tue B",
      "exercise": "Leg extension (your quad pick)",
      "setsReps": "3 × 8–10",
      "load": "Last block",
@@ -159,11 +169,11 @@
     },
     {
      "day": "Thu D",
-     "exercise": "Hack squat (or leg press)",
+     "exercise": "Bulgarian split squat",
      "setsReps": "3 × 6–8",
      "load": "Set this wk",
      "rpe": "8–9",
-     "notes": "Deep and controlled. Pick a weight that lands in the range at RPE 8–9"
+     "notes": "Dumbbells at your sides, rear foot on a bench. Let the front knee travel forward and go deep. Reps are per leg; log one dumbbell's weight. Pick a weight that lands in the range at RPE 8–9"
     },
     {
      "day": "Thu D",
@@ -212,6 +222,14 @@
      "load": "=ROUND('Setup'!$B$6*0.7/5,0)*5",
      "rpe": "7",
      "notes": ""
+    },
+    {
+     "day": "Fri C",
+     "exercise": "Hip thrust",
+     "setsReps": "3 × 8–10",
+     "load": "Last block",
+     "rpe": "8–9",
+     "notes": "Second glute day. Same setup: ribs down, no arch"
     },
     {
      "day": "Fri C",
@@ -324,6 +342,14 @@
     },
     {
      "day": "Tue B",
+     "exercise": "Hip thrust",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "8–9",
+     "notes": ""
+    },
+    {
+     "day": "Tue B",
      "exercise": "Leg extension (your quad pick)",
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
@@ -356,7 +382,7 @@
     },
     {
      "day": "Thu D",
-     "exercise": "Hack squat (or leg press)",
+     "exercise": "Bulgarian split squat",
      "setsReps": "3 × 6–8",
      "load": "↑ if earned",
      "rpe": "8–9",
@@ -408,6 +434,14 @@
      "setsReps": "3 × 8",
      "load": "=ROUND('Setup'!$B$6*0.72/5,0)*5",
      "rpe": "7–8",
+     "notes": ""
+    },
+    {
+     "day": "Fri C",
+     "exercise": "Hip thrust",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "8–9",
      "notes": ""
     },
     {
@@ -521,6 +555,14 @@
     },
     {
      "day": "Tue B",
+     "exercise": "Hip thrust",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "9",
+     "notes": ""
+    },
+    {
+     "day": "Tue B",
      "exercise": "Leg extension (your quad pick)",
      "setsReps": "4 × 8–10",
      "load": "↑ if earned",
@@ -553,7 +595,7 @@
     },
     {
      "day": "Thu D",
-     "exercise": "Hack squat (or leg press)",
+     "exercise": "Bulgarian split squat",
      "setsReps": "4 × 6–8",
      "load": "↑ if earned",
      "rpe": "8–9",
@@ -606,6 +648,14 @@
      "load": "=ROUND('Setup'!$B$6*0.73/5,0)*5",
      "rpe": "8",
      "notes": ""
+    },
+    {
+     "day": "Fri C",
+     "exercise": "Hip thrust",
+     "setsReps": "4 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "9",
+     "notes": "+1 set"
     },
     {
      "day": "Fri C",
@@ -718,6 +768,14 @@
     },
     {
      "day": "Tue B",
+     "exercise": "Hip thrust",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "9",
+     "notes": ""
+    },
+    {
+     "day": "Tue B",
      "exercise": "Leg extension (your quad pick)",
      "setsReps": "4 × 8–10",
      "load": "↑ if earned",
@@ -750,7 +808,7 @@
     },
     {
      "day": "Thu D",
-     "exercise": "Hack squat (or leg press)",
+     "exercise": "Bulgarian split squat",
      "setsReps": "4 × 6–8",
      "load": "↑ if earned",
      "rpe": "8–9",
@@ -802,6 +860,14 @@
      "setsReps": "3 × 7",
      "load": "=ROUND('Setup'!$B$6*0.75/5,0)*5",
      "rpe": "8",
+     "notes": ""
+    },
+    {
+     "day": "Fri C",
+     "exercise": "Hip thrust",
+     "setsReps": "4 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "9",
      "notes": ""
     },
     {
@@ -915,6 +981,14 @@
     },
     {
      "day": "Tue B",
+     "exercise": "Hip thrust",
+     "setsReps": "3 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "9",
+     "notes": ""
+    },
+    {
+     "day": "Tue B",
      "exercise": "Leg extension (your quad pick)",
      "setsReps": "4 × 8–10",
      "load": "↑ if earned",
@@ -947,7 +1021,7 @@
     },
     {
      "day": "Thu D",
-     "exercise": "Hack squat (or leg press)",
+     "exercise": "Bulgarian split squat",
      "setsReps": "4 × 6–8",
      "load": "↑ if earned",
      "rpe": "8–9",
@@ -999,6 +1073,14 @@
      "setsReps": "3 × 7",
      "load": "=ROUND('Setup'!$B$6*0.77/5,0)*5",
      "rpe": "8–9",
+     "notes": ""
+    },
+    {
+     "day": "Fri C",
+     "exercise": "Hip thrust",
+     "setsReps": "4 × 8–10",
+     "load": "↑ if earned",
+     "rpe": "9",
      "notes": ""
     },
     {
@@ -1112,6 +1194,14 @@
     },
     {
      "day": "Tue B",
+     "exercise": "Hip thrust",
+     "setsReps": "2 × 8–10",
+     "load": "Wk 5 load",
+     "rpe": "7",
+     "notes": ""
+    },
+    {
+     "day": "Tue B",
      "exercise": "Leg extension (your quad pick)",
      "setsReps": "2 × 8–10",
      "load": "Wk 5 load",
@@ -1144,7 +1234,7 @@
     },
     {
      "day": "Thu D",
-     "exercise": "Hack squat (or leg press)",
+     "exercise": "Bulgarian split squat",
      "setsReps": "2 × 6–8",
      "load": "Wk 5 load",
      "rpe": "6",
@@ -1196,6 +1286,14 @@
      "setsReps": "2 × 8",
      "load": "=ROUND('Setup'!$B$6*0.65/5,0)*5",
      "rpe": "6",
+     "notes": ""
+    },
+    {
+     "day": "Fri C",
+     "exercise": "Hip thrust",
+     "setsReps": "2 × 8–10",
+     "load": "Wk 5 load",
+     "rpe": "7",
      "notes": ""
     },
     {
