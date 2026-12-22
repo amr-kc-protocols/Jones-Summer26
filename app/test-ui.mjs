@@ -7,15 +7,32 @@
 
    Run with:  node app/test-ui.mjs      # needs Playwright and its Chromium
 
+   The page is served from a local HTTP server, as GitHub Pages serves it: over
+   file:// headless Chromium sometimes hands a reloaded page empty localStorage,
+   which made the reload checks flaky. The service worker is blocked so every
+   load is the file on disk.
+
    test.mjs checks the block's numbers against the spreadsheet itself.     */
 
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { dirname, join, extname } from 'node:path';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
-const PAGE = 'file://' + join(dirname(fileURLToPath(import.meta.url)), 'index.html');
+const ROOT = dirname(fileURLToPath(import.meta.url));
+const TYPES = {'.html':'text/html', '.js':'text/javascript', '.json':'application/json', '.webmanifest':'application/manifest+json', '.png':'image/png'};
+const server = createServer(async (req, res) => {
+  const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+  const file = join(ROOT, path === '/' ? 'index.html' : path);
+  if(!file.startsWith(ROOT + '/')){ res.writeHead(403); return res.end(); }
+  try{ const body = await readFile(file); res.writeHead(200, {'content-type': TYPES[extname(file)] || 'application/octet-stream'}); res.end(body); }
+  catch{ res.writeHead(404); res.end(); }
+});
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const PAGE = `http://127.0.0.1:${server.address().port}/index.html`;
 const KEY = 'hyp2_fullbody_state_v1';
 let pass = 0, fail = 0;
 const fails = [];
@@ -28,7 +45,7 @@ function ok(name, cond, detail){
   const browser = await chromium.launch();
   const errs = [];
   async function open(date, state){
-    const ctx = await browser.newContext({viewport:{width:390, height:844}});
+    const ctx = await browser.newContext({viewport:{width:390, height:844}, serviceWorkers:'block'});
     const page = await ctx.newPage();
     page.on('pageerror', e => errs.push(`${date}: ${e.message}`));
     await page.clock.setFixedTime(new Date(date + 'T10:00:00'));
@@ -333,8 +350,11 @@ function ok(name, cond, detail){
   p = await open('2027-01-25', b1done);
   await p.locator('#undoToast button').click();
   ok('Undo goes back to block 1', (await p.locator('#headerTitle').textContent()) === 'Dec–Jan Block');
-  await p.reload(); await p.waitForTimeout(150);   // no wait: closing the page writes the pending save
-  ok('and it does not move again on reload, even straight after Undo', (await p.locator('#headerTitle').textContent()) === 'Dec–Jan Block');
+  // leaving the app straight after Undo writes the pending save at once, not 250 ms later
+  ok('hiding the page writes the pending save at once', (await p.evaluate(k => { dispatchEvent(new Event('pagehide'));
+    const s = JSON.parse(localStorage.getItem(k)); return s.program + ' ' + !!s.ui.advanced.b2; }, KEY)) === 'b1 true');
+  await p.waitForTimeout(100); await p.reload(); await p.waitForTimeout(150);
+  ok('and it does not move again on reload', (await p.locator('#headerTitle').textContent()) === 'Dec–Jan Block');
   await p.context().close();
 
   p = await open('2027-01-26', {});
@@ -352,8 +372,96 @@ function ok(name, cond, detail){
   ok('block 2 opened early takes block 1\'s day order', (await p.evaluate(() => STATE.b2.dayOrder.join(''))) === 'ACDB' && (await text(p, '.today-line')).includes('Starts in'));
   await p.context().close();
 
+  console.log('\nAt home');
+  {
+    const wk1 = {'b1_1_A-paused-squat': S(340, [5,5,5,5], 7), 'b1_1_A-row-your-a-day-row': S(170, [12,12,11], [8,8.5,9]),
+      'b1_1_A-calf-raise': S(400, [12,11,10], 9), 'b1_1_A-lateral-raise': S(25, [18,16,15], 9)};
+    p = await open('2026-12-21', {program:'b1', logs:wk1, b1:{startDate:'2026-12-14', e1rm:{}, e1rmFrom:{}, trainDays:[1,2,4,5], dayOrder:['A','B','D','C'], week:1, day:'A'}});
+    const card = key => `#tab-today .card:has([data-setswrap="${key}"])`;
+    const hs = (week, id) => p.evaluate(([w, i]) => { const s = b1Suggest(w, b1Row(w, i)); return s && {w: s.bw ? 'BW' : s.w, note: s.note || ''}; }, [week, id]);
+    ok('week 2 Day A offers Gym | Home, on Gym', (await p.locator('.where .pill').allTextContents()).join('|') === 'Gym|Home' && (await text(p, '.where .pill.active')) === 'Gym');
+    await p.evaluate(() => b1SetWeek(1));
+    ok("week 1 (run as first written, no home column) doesn't", await p.locator('.where').count() === 0);
+    await p.evaluate(() => b1SetWeek(2));
+    await p.locator('.where .pill', {hasText:'Home'}).click(); await p.waitForTimeout(100);
+    ok('Home swaps the machine and cable work', (await p.locator('#tab-today .ex-name').allTextContents()).join('|') === 'Paused squat|Close-grip bench|Kettlebell row|Nordic hamstring curl|Single-leg calf raise|Plate lateral raise');
+    ok('swapped cards say Home, with their how-to', (await text(p, `${card('b1_2_A-row-your-a-day-row')} .chip`)) === 'HOME' && (await text(p, `${card('b1_2_A-row-your-a-day-row')} .ex-prog`)).startsWith('One arm at a time, chest down on the bench'));
+    ok("and the day reminds you about the rack's safeties", (await text(p, '#tab-today .card')).includes("set the rack's safeties"));
+    ok('barbell lifts keep their loads (squat 310)', (await sug(p, 2, 'A-paused-squat')) === 310);
+    let h = await hs(2, 'A-row-your-a-day-row');
+    ok('kettlebell row starts on the 80 lb bell', h.w === 80 && h.note === 'start: 80 lb kettlebell', JSON.stringify(h));
+    ok('calf raise starts on the 50, lateral raise on 10 lb plates', (await hs(2, 'A-calf-raise')).w === 50 && (await hs(2, 'A-lateral-raise')).w === 10);
+    ok('Nordic curl is bodyweight, with no added-weight column', (await hs(2, 'A-seated-hamstring-curl')).w === 'BW' && (await text(p, `${card('b1_2_A-seated-hamstring-curl')} thead`)).toLowerCase().startsWith('weight'));
+    for(let i = 0; i < 3; i++){
+      await fill(p, 'b1_2_A-row-your-a-day-row', i, 'r', 10); await fill(p, 'b1_2_A-row-your-a-day-row', i, 'p', 7);
+      await fill(p, 'b1_2_A-calf-raise', i, 'r', 10); await fill(p, 'b1_2_A-calf-raise', i, 'p', 7.5);
+      await fill(p, 'b1_2_A-lateral-raise', i, 'r', [10,10,9][i]); await fill(p, 'b1_2_A-lateral-raise', i, 'p', 9);
+      await fill(p, 'b1_2_A-seated-hamstring-curl', i, 'r', 8); await fill(p, 'b1_2_A-seated-hamstring-curl', i, 'p', 8);
+    }
+    await p.waitForTimeout(350);
+    ok('reps typed under a ghosted bell keep its weight (80)', (await p.evaluate(() => STATE.logs['b1_2_A-row-your-a-day-row'].sets.map(s => s.w).join())) === '80,80,80');
+    ok('a bodyweight set keeps no weight', (await p.evaluate(() => STATE.logs['b1_2_A-seated-hamstring-curl'].sets.every(s => s.w == null))));
+    ok('home exercises count toward the day (4/6)', (await text(p, '#dayFrac')) === '4/6 logged');
+
+    await p.evaluate(() => { b1SetWeek(3); b1SetHome(true); });
+    h = await hs(3, 'A-row-your-a-day-row');
+    ok('week 3 at home: the row was 10s on the heaviest bell -> slower lowering', h.w === 80 && h.note === 'every set hit 10 in wk 2 — slow the lowering to 3 s', JSON.stringify(h));
+    h = await hs(3, 'A-calf-raise');
+    ok('calf raise: 10s on the 50 -> the 80 lb bell', h.w === 80 && h.note === 'every set hit 10 in wk 2 — the 80 lb bell', JSON.stringify(h));
+    h = await hs(3, 'A-lateral-raise');
+    ok('lateral raise: a set short of 10 -> same plates, add reps', h.w === 10 && h.note === 'same as wk 2 — add reps (top 10)', JSON.stringify(h));
+    ok('Nordic curl: 8s -> add reps', (await hs(3, 'A-seated-hamstring-curl')).note === 'same as wk 2 — add reps (top 10)');
+    ok("the card shows week 2's home sets", (await text(p, `${card('b1_3_A-row-your-a-day-row')} .lastwk`)).toLowerCase().startsWith('wk 2 · home 80 × 10, 10, 10'));
+    await p.evaluate(() => b1SetHome(false));
+    h = await hs(3, 'A-row-your-a-day-row');
+    ok("week 3 at the gym skips week 2's home session: the row follows week 1 (180)", h.w === 180 && h.note.startsWith('wk 1: 170 × 12, 12, 11'), JSON.stringify(h));
+    ok('and its card shows week 1, not week 2', (await text(p, `${card('b1_3_A-row-your-a-day-row')} .lastwk`)).toLowerCase().startsWith('wk 1 170'));
+    ok('lateral raise at the gym: 30 from week 1', (await hs(3, 'A-lateral-raise')).w === 30);
+
+    await p.evaluate(() => { b1SetWeek(2); b1SetDay('D'); b1SetHome(true); });
+    h = await hs(2, 'D-lateral-raise');
+    ok("Thursday at home follows Monday's home lateral raise", h.w === 10 && h.note === 'same as Day A — add reps (top 10)', JSON.stringify(h));
+    ok("Thursday's quad accessory is a sissy squat", (await p.locator('#tab-today .ex-name').allTextContents()).includes('Sissy squat'));
+    for(let i = 0; i < 3; i++){ await fill(p, 'b1_2_D-lateral-raise', i, 'r', 10); await fill(p, 'b1_2_D-lateral-raise', i, 'p', 7); }
+    await p.waitForTimeout(100);
+    ok("a later day doesn't feed an earlier one: Monday still starts on 10 lb plates", (await hs(2, 'A-lateral-raise')).note === 'start: 10 lb plates');
+
+    await p.evaluate(() => b1SetDay('A'));
+    await p.locator('.where .pill', {hasText:'Gym'}).click(); await p.waitForTimeout(100);
+    ok('switching a logged day back to Gym says what it does, with Undo', (await text(p, '#undoToast')).startsWith("Day A's logged sets now count as gym exercises"));
+    await p.locator('#undoToast button').click(); await p.waitForTimeout(100);
+    ok('Undo puts it back at home', (await p.evaluate(() => b1AtHome(2, 'A'))) && (await text(p, '.where .pill.active')) === 'Home');
+    await p.waitForTimeout(350); await p.reload(); await p.waitForTimeout(150);
+    await p.evaluate(() => { b1SetWeek(2); b1SetDay('A'); });
+    ok('home stays set after a reload', (await text(p, '.where .pill.active')) === 'Home');
+
+    await p.evaluate(() => { BS().home['5_A'] = BS().home['6_A'] = true; STATE.logs['b1_5_A-calf-raise'] = {sets:[1,2,3].map(() => ({w:80, r:10, p:8})), n:3}; });
+    h = await hs(6, 'A-calf-raise');
+    ok("the lighter week at home holds week 5's bell", h.w === 80 && h.note === "lighter week · wk 5's weight", JSON.stringify(h));
+    await p.evaluate(() => jumpTo('settings'));
+    const st = (await p.locator('#tab-settings').textContent()).replace(/\s+/g, ' ');
+    ok('Settings lists the home swaps', st.includes('At your home gym') && st.includes('Kettlebell row. One arm at a time') && !st.includes('Barbell Bulgarian split squat'));
+    await p.context().close();
+
+    // block 2 starts home exercises where block 1's home sessions left them
+    p = await open('2027-01-25', {program:'b1', logs:{'b1_5_A-row-your-a-day-row': S(80, [10,10,10], 7.5), 'b1_4_A-row-your-a-day-row': S(175, [10,10,10], 8)},
+      b1:{startDate:'2026-12-14', e1rm:{}, e1rmFrom:{}, trainDays:[1,2,4,5], dayOrder:['A','B','D','C'], week:6, day:'C', home:{'5_A':true}}});
+    ok('block 2 opens', (await p.locator('#headerTitle').textContent()) === 'Jan–Mar Block');
+    let g2 = await hs(1, 'A-row-your-a-day-row');
+    ok("block 2's gym row skips block 1's home week 5: week 4's 175 × 10 at RPE 8, moved to 8–10 at RPE 8–9 (180)", g2.w === 180 && g2.note === 'from block 1 wk 4, moved to 8–10 reps', JSON.stringify(g2));
+    await p.evaluate(() => b1SetHome(true));
+    g2 = await hs(1, 'A-row-your-a-day-row');
+    ok("at home it follows block 1's home row", g2.w === 80 && g2.note === 'every set hit 10 in block 1 wk 5 — slow the lowering to 3 s', JSON.stringify(g2));
+    ok('with its sets on the card', (await text(p, '#tab-today .card:has([data-setswrap="b2_1_A-row-your-a-day-row"]) .lastwk')).toLowerCase().startsWith('blk 1 · wk 5 · home 80'));
+    await p.evaluate(() => { b1SetDay('D'); b1SetHome(true); });
+    ok('the barbell split squat, never done, asks for a weight', (await hs(1, 'D-bulgarian-split-squat')) === null
+      && (await text(p, '#tab-today .card:has([data-setswrap="b2_1_D-bulgarian-split-squat"]) .suggest')).startsWith('Pick a weight that lands in the range at RPE 8–9'));
+    await p.context().close();
+  }
+
   ok('no script errors', errs.length === 0, errs.join(' | '));
   await browser.close();
+  server.close();
   console.log(`\n${pass} passed, ${fail} failed`);
   if(fail){ console.log('\nFailures:\n  ' + fails.join('\n  ')); process.exit(1); }
 })().catch(e => { console.error(e); process.exit(1); });

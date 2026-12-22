@@ -46,6 +46,22 @@
    "Week 6 is lighter: 2 sets of everything at RPE 6–7, with no singles. Block 2's starting maxes come from your logged sets.",
    "Christmas and New Year's Day fall on Fridays (weeks 2–3). Move C to the weekend rather than skip it; don't stack two days."
   ],
+  "atYourHomeGym": [
+   "Training alone: set the rack's safeties just below the bottom of every squat and just below your chest for every bench press.",
+   "Kit: barbell and plates, squat rack, incline bench, pull-up bar, and 50 and 80 lb kettlebells. The barbell lifts, hip thrusts and weighted pull-ups stay the same; everything else swaps to the exercise in the \"At home\" column (in the app, tap Home on the day).",
+   "Same sets, reps and RPE as the gym exercise. Each home exercise moves on from the last time you did it at home, not from the gym version.",
+   "Weighted pull-ups: no dip belt? Plates in a backpack. Hip thrusts: brace the bench against the rack so it can't slide.",
+   "Kettlebell row: One arm at a time, chest down on the bench at a low incline so the low back rests. Start with the 80 lb bell. Row to the hip, lower to a full stretch. Reps are per arm. Once every set reaches 10 below RPE 8, slow the lowering to 3 s.",
+   "Chin-up: Palms facing you, full hang at the bottom, chest to the bar. Once every set reaches 10 below RPE 8, add 5 lb in a backpack and log it as added weight.",
+   "Nordic hamstring curl: Kneel on a pad with your heels hooked under the barbell, set low in the rack. Lower yourself as slowly as you can, catch yourself with your hands, and push back up. Push less as you get stronger. Expect real soreness the first time: stop 2–3 reps short that day.",
+   "Single-leg calf raise: Ball of one foot on a plate, the 50 lb bell in the same-side hand, the other hand on the rack. Pause 1–2 s in the bottom stretch. Reps are per leg. Move to the 80 lb bell once every set reaches 10 below RPE 8.",
+   "Plate lateral raise: A 10 lb plate in each hand, gripped by the edge. Raise to shoulder height and lower slowly. Once every set reaches 10 below RPE 8, hold a 2.5 lb plate with each 10.",
+   "Plate reverse fly: Chest down on the bench at a low incline, a 10 lb plate in each hand, elbows slightly bent. Raise out to the sides and squeeze the shoulder blades. Add 2.5 lb a hand once every set reaches 10 below RPE 8.",
+   "Barbell curl: Straight bar, elbows at your sides, full stretch at the bottom. Start near your EZ-bar weight.",
+   "Kettlebell overhead triceps extension: Sit upright on the bench, both hands around the 50 lb bell's horns. Lower it behind your head to a full stretch, elbows pointing up. Once every set reaches 10 below RPE 8, slow the lowering to 3 s.",
+   "Hanging knee raise: From the pull-up bar, curl the pelvis up toward the ribs, not just the knees. No swinging. Once every set reaches 10 below RPE 8, straighten the legs more.",
+   "Sissy squat: Hold the rack, rise onto your toes and let the knees travel forward as you lean back, as deep as you control. Once every set reaches 10 below RPE 8, hold a 10 lb plate to your chest. Knees complain? Goblet squat the 80 lb bell with your heels on plates."
+  ],
   "whyItsBuiltThisWay": [
    "From week 2, main lifts move from 4–5 reps at RPE 6–7 to 4–8 reps at RPE 7–9. Growth was similar across loads when sets were hard, so the change is about how close sets get to failure, not the weight. Schoenfeld 2017 meta-analysis",
    "Main lifts reach RPE 8–9 and accessories RPE 9 by week 5 because growth tended to rise as sets got closer to failure, while strength depended on it much less. RIR was estimated after the fact, so certainty is moderate at best. Robinson 2024 meta-regressions",
@@ -267,7 +283,8 @@
      "setsReps": "4 × 8",
      "load": "=ROUND('Setup'!$B$3*0.7/5,0)*5",
      "rpe": "7",
-     "notes": "1-count pause, high bar. Now 8s for muscle; the app sets the load from your week 1"
+     "notes": "1-count pause, high bar. Now 8s for muscle; the app sets the load from your week 1",
+     "atHome": ""
     },
     {
      "day": "Mon A",
@@ -275,7 +292,8 @@
      "setsReps": "4 × 6",
      "load": "=ROUND('Setup'!$B$6*0.75/5,0)*5",
      "rpe": "7",
-     "notes": "6s now"
+     "notes": "6s now",
+     "atHome": ""
     },
     {
      "day": "Mon A",
@@ -283,7 +301,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": "Pair with the hamstring curl"
+     "notes": "Pair with the hamstring curl",
+     "atHome": "Kettlebell row"
     },
     {
      "day": "Mon A",
@@ -291,7 +310,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": "New: replaces the bodyweight trunk work. Start from last Friday's curl"
+     "notes": "New: replaces the bodyweight trunk work. Start from last Friday's curl",
+     "atHome": "Nordic hamstring curl"
     },
     {
      "day": "Mon A",
@@ -299,7 +319,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": "Pause 1–2 s in the bottom stretch"
+     "notes": "Pause 1–2 s in the bottom stretch",
+     "atHome": "Single-leg calf raise"
     },
     {
      "day": "Mon A",
@@ -307,7 +328,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": "Heavier now: 8–10 reps. Pair with calves"
+     "notes": "Heavier now: 8–10 reps. Pair with calves",
+     "atHome": "Plate lateral raise"
     },
     {
      "day": "Tue B",
@@ -315,7 +337,8 @@
      "setsReps": "4 × 6",
      "load": "=ROUND('Setup'!$B$7*0.75/5,0)*5",
      "rpe": "7",
-     "notes": "6s now"
+     "notes": "6s now",
+     "atHome": ""
     },
     {
      "day": "Tue B",
@@ -323,7 +346,8 @@
      "setsReps": "3 × 5",
      "load": "=ROUND('Setup'!$B$5*0.74/5,0)*5",
      "rpe": "6",
-     "notes": "Pause 1–2 s below the knee. Kept at RPE 6–7 to spare the low back"
+     "notes": "Pause 1–2 s below the knee. Kept at RPE 6–7 to spare the low back",
+     "atHome": ""
     },
     {
      "day": "Tue B",
@@ -331,7 +355,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Chin-up"
     },
     {
      "day": "Tue B",
@@ -339,7 +364,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": "Glutes first. Upper back on the bench, chin tucked, ribs down. Stop with the hips level and squeeze; don't arch the low back to finish. Pause 1 s at the top"
+     "notes": "Glutes first. Upper back on the bench, chin tucked, ribs down. Stop with the hips level and squeeze; don't arch the low back to finish. Pause 1 s at the top",
+     "atHome": ""
     },
     {
      "day": "Tue B",
@@ -347,7 +373,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": "Superset with the curl"
+     "notes": "Superset with the curl",
+     "atHome": "Plate reverse fly"
     },
     {
      "day": "Tue B",
@@ -355,7 +382,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Barbell curl"
     },
     {
      "day": "Thu D",
@@ -363,7 +391,8 @@
      "setsReps": "4 × 8",
      "load": "+20",
      "rpe": "7–8",
-     "notes": "Added weight. 8s now, so lighter than week 1. Full hang at the bottom"
+     "notes": "Added weight. 8s now, so lighter than week 1. Full hang at the bottom",
+     "atHome": ""
     },
     {
      "day": "Thu D",
@@ -371,7 +400,8 @@
      "setsReps": "3 × 8",
      "load": "=ROUND('Setup'!$B$3*0.7/5,0)*5",
      "rpe": "7",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Thu D",
@@ -379,7 +409,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Sissy squat"
     },
     {
      "day": "Thu D",
@@ -387,7 +418,8 @@
      "setsReps": "3 × 8",
      "load": "=ROUND('Setup'!$B$6*0.7/5,0)*5",
      "rpe": "7",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Thu D",
@@ -395,7 +427,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Single-leg calf raise"
     },
     {
      "day": "Thu D",
@@ -403,7 +436,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": "Pair with calves"
+     "notes": "Pair with calves",
+     "atHome": "Plate lateral raise"
     },
     {
      "day": "Fri C",
@@ -411,7 +445,8 @@
      "setsReps": "3 × 5",
      "load": "=ROUND('Setup'!$B$4*0.79/5,0)*5",
      "rpe": "7–8",
-     "notes": "Beltless"
+     "notes": "Beltless",
+     "atHome": ""
     },
     {
      "day": "Fri C",
@@ -419,7 +454,8 @@
      "setsReps": "3 × 8",
      "load": "=ROUND('Setup'!$B$7*0.7/5,0)*5",
      "rpe": "7",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Fri C",
@@ -427,7 +463,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": "New: second glute day. Start from Tuesday's weight. Same setup: ribs down, no arch"
+     "notes": "New: second glute day. Start from Tuesday's weight. Same setup: ribs down, no arch",
+     "atHome": ""
     },
     {
      "day": "Fri C",
@@ -435,7 +472,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Nordic hamstring curl"
     },
     {
      "day": "Fri C",
@@ -443,7 +481,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Hanging knee raise"
     },
     {
      "day": "Fri C",
@@ -451,7 +490,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": "Superset with the curl"
+     "notes": "Superset with the curl",
+     "atHome": "Kettlebell overhead triceps extension"
     },
     {
      "day": "Fri C",
@@ -459,7 +499,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Barbell curl"
     }
    ]
   },
@@ -472,7 +513,8 @@
      "setsReps": "4 × 8",
      "load": "=ROUND('Setup'!$B$3*0.72/5,0)*5",
      "rpe": "7–8",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Mon A",
@@ -480,7 +522,8 @@
      "setsReps": "4 × 6",
      "load": "=ROUND('Setup'!$B$6*0.77/5,0)*5",
      "rpe": "7–8",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Mon A",
@@ -488,7 +531,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Kettlebell row"
     },
     {
      "day": "Mon A",
@@ -496,7 +540,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Nordic hamstring curl"
     },
     {
      "day": "Mon A",
@@ -504,7 +549,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Single-leg calf raise"
     },
     {
      "day": "Mon A",
@@ -512,7 +558,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Plate lateral raise"
     },
     {
      "day": "Tue B",
@@ -520,7 +567,8 @@
      "setsReps": "4 × 6",
      "load": "=ROUND('Setup'!$B$7*0.77/5,0)*5",
      "rpe": "7–8",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Tue B",
@@ -528,7 +576,8 @@
      "setsReps": "3 × 5",
      "load": "=ROUND('Setup'!$B$5*0.76/5,0)*5",
      "rpe": "6–7",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Tue B",
@@ -536,7 +585,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Chin-up"
     },
     {
      "day": "Tue B",
@@ -544,7 +594,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Tue B",
@@ -552,7 +603,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Plate reverse fly"
     },
     {
      "day": "Tue B",
@@ -560,7 +612,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Barbell curl"
     },
     {
      "day": "Thu D",
@@ -568,7 +621,8 @@
      "setsReps": "4 × 8",
      "load": "+25",
      "rpe": "8",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Thu D",
@@ -576,7 +630,8 @@
      "setsReps": "3 × 8",
      "load": "=ROUND('Setup'!$B$3*0.72/5,0)*5",
      "rpe": "7–8",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Thu D",
@@ -584,7 +639,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Sissy squat"
     },
     {
      "day": "Thu D",
@@ -592,7 +648,8 @@
      "setsReps": "3 × 8",
      "load": "=ROUND('Setup'!$B$6*0.72/5,0)*5",
      "rpe": "7–8",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Thu D",
@@ -600,7 +657,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Single-leg calf raise"
     },
     {
      "day": "Thu D",
@@ -608,7 +666,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Plate lateral raise"
     },
     {
      "day": "Fri C",
@@ -616,7 +675,8 @@
      "setsReps": "3 × 5",
      "load": "=ROUND('Setup'!$B$4*0.8/5,0)*5",
      "rpe": "8",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Fri C",
@@ -624,7 +684,8 @@
      "setsReps": "3 × 8",
      "load": "=ROUND('Setup'!$B$7*0.72/5,0)*5",
      "rpe": "7–8",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Fri C",
@@ -632,7 +693,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Fri C",
@@ -640,7 +702,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Nordic hamstring curl"
     },
     {
      "day": "Fri C",
@@ -648,7 +711,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Hanging knee raise"
     },
     {
      "day": "Fri C",
@@ -656,7 +720,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Kettlebell overhead triceps extension"
     },
     {
      "day": "Fri C",
@@ -664,7 +729,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Barbell curl"
     }
    ]
   },
@@ -677,7 +743,8 @@
      "setsReps": "4 × 7",
      "load": "=ROUND('Setup'!$B$3*0.75/5,0)*5",
      "rpe": "8",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Mon A",
@@ -685,7 +752,8 @@
      "setsReps": "4 × 6",
      "load": "=ROUND('Setup'!$B$6*0.78/5,0)*5",
      "rpe": "8",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Mon A",
@@ -693,7 +761,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Kettlebell row"
     },
     {
      "day": "Mon A",
@@ -701,7 +770,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Nordic hamstring curl"
     },
     {
      "day": "Mon A",
@@ -709,7 +779,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Single-leg calf raise"
     },
     {
      "day": "Mon A",
@@ -717,7 +788,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": "Last set can go to failure"
+     "notes": "Last set can go to failure",
+     "atHome": "Plate lateral raise"
     },
     {
      "day": "Tue B",
@@ -725,7 +797,8 @@
      "setsReps": "4 × 6",
      "load": "=ROUND('Setup'!$B$7*0.78/5,0)*5",
      "rpe": "8",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Tue B",
@@ -733,7 +806,8 @@
      "setsReps": "3 × 5",
      "load": "=ROUND('Setup'!$B$5*0.77/5,0)*5",
      "rpe": "7",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Tue B",
@@ -741,7 +815,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Chin-up"
     },
     {
      "day": "Tue B",
@@ -749,7 +824,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Tue B",
@@ -757,7 +833,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Plate reverse fly"
     },
     {
      "day": "Tue B",
@@ -765,7 +842,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": "Last set can go to failure"
+     "notes": "Last set can go to failure",
+     "atHome": "Barbell curl"
     },
     {
      "day": "Thu D",
@@ -773,7 +851,8 @@
      "setsReps": "4 × 7",
      "load": "+30",
      "rpe": "8",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Thu D",
@@ -781,7 +860,8 @@
      "setsReps": "3 × 8",
      "load": "=ROUND('Setup'!$B$3*0.73/5,0)*5",
      "rpe": "8",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Thu D",
@@ -789,7 +869,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Sissy squat"
     },
     {
      "day": "Thu D",
@@ -797,7 +878,8 @@
      "setsReps": "3 × 8",
      "load": "=ROUND('Setup'!$B$6*0.73/5,0)*5",
      "rpe": "8",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Thu D",
@@ -805,7 +887,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Single-leg calf raise"
     },
     {
      "day": "Thu D",
@@ -813,7 +896,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": "Last set can go to failure"
+     "notes": "Last set can go to failure",
+     "atHome": "Plate lateral raise"
     },
     {
      "day": "Fri C",
@@ -821,7 +905,8 @@
      "setsReps": "3 × 4",
      "load": "=ROUND('Setup'!$B$4*0.82/5,0)*5",
      "rpe": "8",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Fri C",
@@ -829,7 +914,8 @@
      "setsReps": "3 × 8",
      "load": "=ROUND('Setup'!$B$7*0.73/5,0)*5",
      "rpe": "8",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Fri C",
@@ -837,7 +923,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Fri C",
@@ -845,7 +932,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Nordic hamstring curl"
     },
     {
      "day": "Fri C",
@@ -853,7 +941,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Hanging knee raise"
     },
     {
      "day": "Fri C",
@@ -861,7 +950,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": "Last set can go to failure"
+     "notes": "Last set can go to failure",
+     "atHome": "Kettlebell overhead triceps extension"
     },
     {
      "day": "Fri C",
@@ -869,7 +959,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": "Last set can go to failure"
+     "notes": "Last set can go to failure",
+     "atHome": "Barbell curl"
     }
    ]
   },
@@ -882,7 +973,8 @@
      "setsReps": "4 × 6",
      "load": "=ROUND('Setup'!$B$3*0.79/5,0)*5",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Mon A",
@@ -890,7 +982,8 @@
      "setsReps": "4 × 5",
      "load": "=ROUND('Setup'!$B$6*0.82/5,0)*5",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Mon A",
@@ -898,7 +991,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Kettlebell row"
     },
     {
      "day": "Mon A",
@@ -906,7 +1000,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Nordic hamstring curl"
     },
     {
      "day": "Mon A",
@@ -914,7 +1009,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Single-leg calf raise"
     },
     {
      "day": "Mon A",
@@ -922,7 +1018,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Plate lateral raise"
     },
     {
      "day": "Tue B",
@@ -930,7 +1027,8 @@
      "setsReps": "4 × 5",
      "load": "=ROUND('Setup'!$B$7*0.82/5,0)*5",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Tue B",
@@ -938,7 +1036,8 @@
      "setsReps": "3 × 4",
      "load": "=ROUND('Setup'!$B$5*0.8/5,0)*5",
      "rpe": "7",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Tue B",
@@ -946,7 +1045,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Chin-up"
     },
     {
      "day": "Tue B",
@@ -954,7 +1054,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Tue B",
@@ -962,7 +1063,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Plate reverse fly"
     },
     {
      "day": "Tue B",
@@ -970,7 +1072,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Barbell curl"
     },
     {
      "day": "Thu D",
@@ -978,7 +1081,8 @@
      "setsReps": "4 × 6",
      "load": "+40",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Thu D",
@@ -986,7 +1090,8 @@
      "setsReps": "3 × 7",
      "load": "=ROUND('Setup'!$B$3*0.77/5,0)*5",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Thu D",
@@ -994,7 +1099,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Sissy squat"
     },
     {
      "day": "Thu D",
@@ -1002,7 +1108,8 @@
      "setsReps": "3 × 7",
      "load": "=ROUND('Setup'!$B$6*0.77/5,0)*5",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Thu D",
@@ -1010,7 +1117,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Single-leg calf raise"
     },
     {
      "day": "Thu D",
@@ -1018,7 +1126,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Plate lateral raise"
     },
     {
      "day": "Fri C",
@@ -1026,7 +1135,8 @@
      "setsReps": "3 × 4",
      "load": "=ROUND('Setup'!$B$4*0.84/5,0)*5",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Fri C",
@@ -1034,7 +1144,8 @@
      "setsReps": "3 × 7",
      "load": "=ROUND('Setup'!$B$7*0.77/5,0)*5",
      "rpe": "8–9",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Fri C",
@@ -1042,7 +1153,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Fri C",
@@ -1050,7 +1162,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Nordic hamstring curl"
     },
     {
      "day": "Fri C",
@@ -1058,7 +1171,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Hanging knee raise"
     },
     {
      "day": "Fri C",
@@ -1066,7 +1180,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Kettlebell overhead triceps extension"
     },
     {
      "day": "Fri C",
@@ -1074,7 +1189,8 @@
      "setsReps": "3 × 8–10",
      "load": "↑ if earned",
      "rpe": "9",
-     "notes": ""
+     "notes": "",
+     "atHome": "Barbell curl"
     }
    ]
   },
@@ -1087,7 +1203,8 @@
      "setsReps": "2 × 6",
      "load": "=ROUND('Setup'!$B$3*0.7/5,0)*5",
      "rpe": "6",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Mon A",
@@ -1095,7 +1212,8 @@
      "setsReps": "2 × 5",
      "load": "=ROUND('Setup'!$B$6*0.72/5,0)*5",
      "rpe": "6",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Mon A",
@@ -1103,7 +1221,8 @@
      "setsReps": "2 × 8–10",
      "load": "Wk 5 load",
      "rpe": "7",
-     "notes": ""
+     "notes": "",
+     "atHome": "Kettlebell row"
     },
     {
      "day": "Mon A",
@@ -1111,7 +1230,8 @@
      "setsReps": "2 × 8–10",
      "load": "Wk 5 load",
      "rpe": "7",
-     "notes": ""
+     "notes": "",
+     "atHome": "Nordic hamstring curl"
     },
     {
      "day": "Mon A",
@@ -1119,7 +1239,8 @@
      "setsReps": "2 × 8–10",
      "load": "Wk 5 load",
      "rpe": "7",
-     "notes": ""
+     "notes": "",
+     "atHome": "Single-leg calf raise"
     },
     {
      "day": "Mon A",
@@ -1127,7 +1248,8 @@
      "setsReps": "2 × 8–10",
      "load": "Wk 5 load",
      "rpe": "7",
-     "notes": ""
+     "notes": "",
+     "atHome": "Plate lateral raise"
     },
     {
      "day": "Tue B",
@@ -1135,7 +1257,8 @@
      "setsReps": "2 × 5",
      "load": "=ROUND('Setup'!$B$7*0.72/5,0)*5",
      "rpe": "6",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Tue B",
@@ -1143,7 +1266,8 @@
      "setsReps": "2 × 4",
      "load": "=ROUND('Setup'!$B$5*0.72/5,0)*5",
      "rpe": "6",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Tue B",
@@ -1151,7 +1275,8 @@
      "setsReps": "2 × 8–10",
      "load": "Wk 5 load",
      "rpe": "7",
-     "notes": ""
+     "notes": "",
+     "atHome": "Chin-up"
     },
     {
      "day": "Tue B",
@@ -1159,7 +1284,8 @@
      "setsReps": "2 × 8–10",
      "load": "Wk 5 load",
      "rpe": "7",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Tue B",
@@ -1167,7 +1293,8 @@
      "setsReps": "2 × 8–10",
      "load": "Wk 5 load",
      "rpe": "7",
-     "notes": ""
+     "notes": "",
+     "atHome": "Plate reverse fly"
     },
     {
      "day": "Tue B",
@@ -1175,7 +1302,8 @@
      "setsReps": "2 × 8–10",
      "load": "Wk 5 load",
      "rpe": "7",
-     "notes": ""
+     "notes": "",
+     "atHome": "Barbell curl"
     },
     {
      "day": "Thu D",
@@ -1183,7 +1311,8 @@
      "setsReps": "2 × 6",
      "load": "+20",
      "rpe": "6–7",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Thu D",
@@ -1191,7 +1320,8 @@
      "setsReps": "2 × 8",
      "load": "=ROUND('Setup'!$B$3*0.65/5,0)*5",
      "rpe": "6",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Thu D",
@@ -1199,7 +1329,8 @@
      "setsReps": "2 × 8–10",
      "load": "Wk 5 load",
      "rpe": "7",
-     "notes": ""
+     "notes": "",
+     "atHome": "Sissy squat"
     },
     {
      "day": "Thu D",
@@ -1207,7 +1338,8 @@
      "setsReps": "2 × 8",
      "load": "=ROUND('Setup'!$B$6*0.65/5,0)*5",
      "rpe": "6",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Thu D",
@@ -1215,7 +1347,8 @@
      "setsReps": "2 × 8–10",
      "load": "Wk 5 load",
      "rpe": "7",
-     "notes": ""
+     "notes": "",
+     "atHome": "Single-leg calf raise"
     },
     {
      "day": "Thu D",
@@ -1223,7 +1356,8 @@
      "setsReps": "2 × 8–10",
      "load": "Wk 5 load",
      "rpe": "7",
-     "notes": ""
+     "notes": "",
+     "atHome": "Plate lateral raise"
     },
     {
      "day": "Fri C",
@@ -1231,7 +1365,8 @@
      "setsReps": "2 × 4",
      "load": "=ROUND('Setup'!$B$4*0.75/5,0)*5",
      "rpe": "6",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Fri C",
@@ -1239,7 +1374,8 @@
      "setsReps": "2 × 8",
      "load": "=ROUND('Setup'!$B$7*0.65/5,0)*5",
      "rpe": "6",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Fri C",
@@ -1247,7 +1383,8 @@
      "setsReps": "2 × 8–10",
      "load": "Wk 5 load",
      "rpe": "7",
-     "notes": ""
+     "notes": "",
+     "atHome": ""
     },
     {
      "day": "Fri C",
@@ -1255,7 +1392,8 @@
      "setsReps": "2 × 8–10",
      "load": "Wk 5 load",
      "rpe": "7",
-     "notes": ""
+     "notes": "",
+     "atHome": "Nordic hamstring curl"
     },
     {
      "day": "Fri C",
@@ -1263,7 +1401,8 @@
      "setsReps": "2 × 8–10",
      "load": "Wk 5 load",
      "rpe": "7",
-     "notes": ""
+     "notes": "",
+     "atHome": "Hanging knee raise"
     },
     {
      "day": "Fri C",
@@ -1271,7 +1410,8 @@
      "setsReps": "2 × 8–10",
      "load": "Wk 5 load",
      "rpe": "7",
-     "notes": ""
+     "notes": "",
+     "atHome": "Kettlebell overhead triceps extension"
     },
     {
      "day": "Fri C",
@@ -1279,7 +1419,8 @@
      "setsReps": "2 × 8–10",
      "load": "Wk 5 load",
      "rpe": "7",
-     "notes": ""
+     "notes": "",
+     "atHome": "Barbell curl"
     }
    ]
   }
