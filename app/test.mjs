@@ -48,6 +48,8 @@ for (const [v, fixture] of [['B1', 'block-fixture.json'], ['B2', 'block2-fixture
   check(tag('"How to run it", word for word'), B.howto, FIX.setup.howToRunIt);
   check(tag('"Why it\'s built this way", word for word'),
     B.why.map(w => w.cite ? `${w.t} ${w.cite}` : w.t), FIX.setup.whyItsBuiltThisWay);
+  check(tag('"At your home gym", word for word'),
+    [...B.homeNotes, ...Object.entries(B.homeHow).map(([n, t]) => `${n}: ${t}`)], FIX.setup.atYourHomeGym);
 
   /* ── every week, every row ─────── */
   const e1rm = Object.fromEntries(FIX.setup.lifts.map(l => [LIFT[l.cell], l.e1rm]));
@@ -73,6 +75,9 @@ for (const [v, fixture] of [['B1', 'block-fixture.json'], ['B2', 'block2-fixture
       check(`${name}: sets × reps`, r.sr, s.setsReps);
       check(`${name}: RPE`, r.rpe, s.rpe);
       check(`${name}: notes`, r.note || '', s.notes);
+      check(`${name}: at home`, r.home || '', s.atHome || '');
+      if (r.home) check(`${name}: home swap has its how-to`, typeof B.homeHow[r.home], 'string');
+      if (r.home) check(`${name}: main lifts stay the same at home`, !r.pct && !String(r.load).startsWith('+'), true);
       check(`${name}: load`, appLoad(r), sheetLoad(s.load) ?? s.load);
       // the set rows the app lays out match the sheet's set count
       check(`${name}: set rows`, r.sets, /^Work up to/.test(s.setsReps) ? 1 : +s.setsReps.split('×')[0]);
@@ -86,13 +91,33 @@ for (const [v, fixture] of [['B1', 'block-fixture.json'], ['B2', 'block2-fixture
   });
 }
 
-/* ── block 2's rep caps: 8 on squat, bench and deadlift patterns, 10 elsewhere ─────── */
+/* ── every home exercise the sheets swap in has a way to move on in the app ─────── */
 {
-  const B2 = JSON.parse(html.match(/^const B2 = (\{.*\});$/m)[1]);
+  const kit = new Function(`return ${html.match(/^const HOME_KIT = (\{[\s\S]*?\n\});$/m)[1]}`)();
+  const used = new Set();
+  for (const v of ['B1', 'B2']) {
+    const B = JSON.parse(html.match(new RegExp(`^const ${v} = (\\{.*\\});$`, 'm'))[1]);
+    Object.keys(B.homeHow).forEach(n => used.add(n));
+  }
+  for (const n of used) {
+    const k = kit[n];
+    check(`HOME_KIT has ${n}`, !!k && ['bar', 'kb', 'plate', 'bw'].includes(k.kind), true);
+    if (k && k.kind === 'kb') check(`${n}: starts on one of its bells`, k.bells.includes(k.start), true);
+    if (k && (k.kind === 'kb' || (k.kind === 'bw' && !k.add))) check(`${n}: says how to make it harder`, typeof k.harder, 'string');
+  }
+  check('HOME_KIT has nothing the sheets don\'t use', Object.keys(kit).filter(n => !used.has(n)), []);
+}
+
+/* ── rep caps: 8 on squat, bench and deadlift patterns, 10 elsewhere. Block 1
+      from week 2 (week 1 was run as first written), all of block 2. ─────── */
+{
   const big = /squat|bench|deadlift/i;
-  B2.weeks.flat().forEach(r => {
-    check(`B2 ${r.d} ${r.ex}: top of the rep range within its cap`, r.hi <= (big.test(r.ex) ? 8 : 10), true);
-  });
+  for (const [v, from] of [['B1', 1], ['B2', 0]]) {
+    const B = JSON.parse(html.match(new RegExp(`^const ${v} = (\\{.*\\});$`, 'm'))[1]);
+    B.weeks.slice(from).forEach((rows, i) => rows.forEach(r => {
+      check(`${v} wk ${from + i + 1} ${r.d} ${r.ex}: top of the rep range within its cap`, r.hi <= (big.test(r.ex) ? 8 : 10), true);
+    }));
+  }
 }
 
 console.log(results.join('\n'));
