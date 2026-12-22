@@ -91,21 +91,32 @@ for (const [v, fixture] of [['B1', 'block-fixture.json'], ['B2', 'block2-fixture
   });
 }
 
-/* ── every home exercise the sheets swap in has a way to move on in the app ─────── */
+/* ── swaps: every planned row has a menu, the sheet's home pick is in it, and
+      every exercise on offer says how it moves on ─────── */
 {
-  const kit = new Function(`return ${html.match(/^const HOME_KIT = (\{[\s\S]*?\n\});$/m)[1]}`)();
-  const used = new Set();
-  for (const v of ['B1', 'B2']) {
+  const obj = (name) => new Function(`return ${html.match(new RegExp(`^const ${name} = (\\{[\\s\\S]*?\\n\\});$`, 'm'))[1]}`)();
+  const FAMILY = obj('SWAP_FAMILY'), OPTIONS = obj('SWAP_OPTIONS'), EX = obj('EX');
+  const how = {};
+  for (const [v, from] of [['B1', 1], ['B2', 0]]) {
     const B = JSON.parse(html.match(new RegExp(`^const ${v} = (\\{.*\\});$`, 'm'))[1]);
-    Object.keys(B.homeHow).forEach(n => used.add(n));
+    Object.assign(how, B.homeHow);
+    B.weeks.slice(from).forEach((rows, i) => rows.forEach(r => {
+      const name = `${v} wk ${from + i + 1} ${r.d} ${r.ex}`;
+      check(`${name}: has a swap menu`, !!OPTIONS[FAMILY[r.ex]], true);
+      if (r.home) check(`${name}: the home pick (${r.home}) is on its menu and works at home`,
+        (OPTIONS[FAMILY[r.ex]] || []).includes(r.home) && !!(EX[r.home] || {}).home, true);
+    }));
   }
-  for (const n of used) {
-    const k = kit[n];
-    check(`HOME_KIT has ${n}`, !!k && ['bar', 'kb', 'plate', 'bw'].includes(k.kind), true);
-    if (k && k.kind === 'kb') check(`${n}: starts on one of its bells`, k.bells.includes(k.start), true);
-    if (k && (k.kind === 'kb' || (k.kind === 'bw' && !k.add))) check(`${n}: says how to make it harder`, typeof k.harder, 'string');
+  const offered = new Set(Object.values(OPTIONS).flat());
+  for (const [fam, list] of Object.entries(OPTIONS)) check(`${fam}: no exercise listed twice`, new Set(list).size, list.length);
+  for (const n of offered) {
+    const k = EX[n] || {};
+    check(`${n}: a known kind`, [undefined, 'bar', 'kb', 'plate', 'bw'].includes(k.kind), true);
+    if (k.kind === 'kb') check(`${n}: starts on one of its bells`, k.bells.includes(k.start), true);
+    if (k.kind === 'kb' || (k.kind === 'bw' && !k.add)) check(`${n}: says how to make it harder`, typeof k.harder, 'string');
+    if (k.kind) check(`${n}: says how to do it`, !!(how[n] || k.cue), true);
   }
-  check('HOME_KIT has nothing the sheets don\'t use', Object.keys(kit).filter(n => !used.has(n)), []);
+  check('EX has nothing no menu offers', Object.keys(EX).filter(n => !offered.has(n)), []);
 }
 
 /* ── rep caps: 8 on squat, bench and deadlift patterns, 10 elsewhere. Block 1

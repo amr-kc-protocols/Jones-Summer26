@@ -1,5 +1,5 @@
 /* Service worker: offline-first shell, network-first page updates */
-const CACHE = 'hyp2-v21';
+const CACHE = 'hyp2-v22';
 const ASSETS = [
   './',
   './index.html',
